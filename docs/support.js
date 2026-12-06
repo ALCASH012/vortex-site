@@ -246,6 +246,27 @@
       font-size: 23px;
       cursor: pointer;
     }
+    .vx-vihor-voice-toggle {
+      min-height: 38px;
+      padding: 6px 9px;
+      border: 1px solid rgba(163,196,226,.3);
+      border-radius: 11px;
+      color: inherit;
+      background: rgba(255,255,255,.06);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .vx-vihor-voice-toggle[aria-pressed="true"] {
+      border-color: #78baff;
+      background: rgba(42,112,177,.28);
+    }
+    .vx-vihor-voice-toggle:disabled {
+      cursor: not-allowed;
+      opacity: .65;
+    }
     .vx-vihor-intro,
     .vx-vihor-content {
       overflow-y: auto;
@@ -348,6 +369,16 @@
     body.light-theme .vx-vihor-header {
       background: linear-gradient(110deg,#e5f1fc,#f7fafc);
     }
+    body.light-theme .vx-vihor-voice-toggle {
+      color: #253549;
+      border-color: #c7d6e4;
+      background: #fff;
+    }
+    body.light-theme .vx-vihor-voice-toggle[aria-pressed="true"] {
+      color: #155e9a;
+      border-color: #4a96d1;
+      background: #e5f2ff;
+    }
     body.light-theme .vx-vihor-intro p,
     body.light-theme .vx-vihor-note,
     body.light-theme .vx-vihor-disclaimer,
@@ -443,6 +474,9 @@
           <span class="vx-vihor-eyebrow">ПОМОЩНИК ВОРТЕКСА</span>
           <h2 id="vx-vihor-title">Вихрь</h2>
         </div>
+        <button type="button" class="vx-vihor-voice-toggle" data-vx-voice-toggle aria-pressed="false">
+          Голос: выкл.
+        </button>
         <button type="button" class="vx-vihor-close" data-vx-close aria-label="Закрыть">×</button>
       </header>
 
@@ -543,6 +577,7 @@
   const intro = dialog.querySelector("#vx-vihor-intro");
   const content = dialog.querySelector("#vx-vihor-content");
   const closeButton = dialog.querySelector("[data-vx-close]");
+  const voiceToggleButton = dialog.querySelector("[data-vx-voice-toggle]");
   const startButton = dialog.querySelector("[data-vx-start]");
   const answerPanel = dialog.querySelector("#vx-vihor-answer");
   const answerTitle = dialog.querySelector("#vx-vihor-answer-title");
@@ -566,6 +601,119 @@
     }
   }
 
+  const voicePreferenceKey = "vortex-vihor-voice-v1";
+  const voiceFiles = Object.freeze({
+    intro: "./audio/vihor/robotized/intro.mp3",
+    account: "./audio/vihor/robotized/account.mp3",
+    message: "./audio/vihor/robotized/message.mp3",
+    clear: "./audio/vihor/robotized/clear.mp3",
+    publish: "./audio/vihor/robotized/publish.mp3",
+    find: "./audio/vihor/robotized/find.mp3",
+    manage: "./audio/vihor/robotized/manage.mp3"
+  });
+  const voiceAudio =
+    typeof window.Audio === "function" ? new window.Audio() : null;
+  const voiceSupported = Boolean(
+    voiceAudio &&
+    typeof voiceAudio.canPlayType === "function" &&
+    voiceAudio.canPlayType("audio/mpeg")
+  );
+  if (voiceAudio) {
+    voiceAudio.preload = "none";
+    voiceAudio.volume = 1;
+  }
+
+  function getVoicePreference() {
+    try {
+      return window.localStorage.getItem(voicePreferenceKey) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  let voiceEnabled = voiceSupported && getVoicePreference();
+
+  function updateVoiceToggle() {
+    voiceToggleButton.disabled = !voiceSupported;
+    voiceToggleButton.setAttribute("aria-pressed", String(voiceEnabled));
+
+    if (!voiceSupported) {
+      voiceToggleButton.textContent = "Голос недоступен";
+      voiceToggleButton.setAttribute(
+        "aria-label",
+        "Воспроизведение аудио недоступно в этом браузере"
+      );
+      return;
+    }
+
+    voiceToggleButton.textContent = voiceEnabled ? "Голос: вкл." : "Голос: выкл.";
+    voiceToggleButton.setAttribute(
+      "aria-label",
+      voiceEnabled ? "Выключить голос Вихря" : "Включить голос Вихря"
+    );
+  }
+
+  function stopSpeaking() {
+    if (!voiceAudio) return;
+    voiceAudio.pause();
+    try {
+      voiceAudio.currentTime = 0;
+    } catch {
+      // Аудио может ещё не успеть загрузиться.
+    }
+  }
+
+  function playVoice(key) {
+    const file = voiceFiles[key];
+    if (!voiceEnabled || !voiceSupported || !file) return;
+
+    stopSpeaking();
+    try {
+      voiceAudio.src = new URL(file, document.baseURI).href;
+      voiceAudio.load();
+      const playback = voiceAudio.play();
+      if (playback && typeof playback.catch === "function") {
+        playback.catch(error => {
+          if (error?.name !== "AbortError") {
+            console.warn("Вихрь: не удалось воспроизвести аудиозапись.", error);
+          }
+        });
+      }
+    } catch (error) {
+      console.warn("Вихрь: не удалось воспроизвести аудиозапись.", error);
+    }
+  }
+
+  function playCurrentAnswer() {
+    const selected = questionButtons.find(
+      button => button.getAttribute("aria-pressed") === "true"
+    );
+    if (selected) playVoice(selected.dataset.vxQuestion);
+  }
+
+  updateVoiceToggle();
+
+  voiceToggleButton.addEventListener("click", () => {
+    if (!voiceSupported) return;
+
+    voiceEnabled = !voiceEnabled;
+    try {
+      window.localStorage.setItem(voicePreferenceKey, voiceEnabled ? "1" : "0");
+    } catch {
+      // Без хранилища настройка действует до перезагрузки страницы.
+    }
+
+    updateVoiceToggle();
+
+    if (!voiceEnabled) {
+      stopSpeaking();
+    } else if (!intro.hidden) {
+      playVoice("intro");
+    } else {
+      playCurrentAnswer();
+    }
+  });
+
   let activeTrigger = trigger;
   triggers.forEach(item => {
     item.addEventListener("click", () => {
@@ -574,11 +722,13 @@
       intro.hidden = seen;
       content.hidden = !seen;
       dialog.showModal();
+      if (voiceEnabled && !seen) playVoice("intro");
       requestAnimationFrame(() => (seen ? closeButton : startButton).focus());
     });
   });
 
   function finishIntro() {
+    stopSpeaking();
     markIntroSeen();
     intro.hidden = true;
     content.hidden = false;
@@ -592,7 +742,10 @@
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener("close", () => activeTrigger.focus());
+  dialog.addEventListener("close", () => {
+    stopSpeaking();
+    activeTrigger.focus();
+  });
 
   questionButtons.forEach(button => {
     button.addEventListener("click", () => {
@@ -605,6 +758,7 @@
       answerTitle.textContent = answer.title;
       answerCopy.textContent = answer.text;
       answerPanel.hidden = false;
+      if (voiceEnabled) playVoice(button.dataset.vxQuestion);
     });
   });
 
