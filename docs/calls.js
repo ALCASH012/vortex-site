@@ -49,6 +49,26 @@
       border-color:#773333; background:#492323;
     }
   `;
+  style.textContent += `
+    #vx-chat-dialog .vx-call-actions .vx-call-start {
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      min-height: 40px;
+      padding: 8px;
+      color: #07140e;
+      border-color: #20c997;
+      background: #20c997;
+    }
+    #vx-chat-dialog .vx-call-start svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+  `;
   document.head.append(style);
 
   const bar = document.createElement("section");
@@ -56,7 +76,11 @@
   bar.innerHTML = `
     <p class="vx-call-status" role="status" aria-live="polite"></p>
     <div class="vx-call-actions">
-      <button type="button" class="vx-call-start">☎ Позвонить</button>
+      <button type="button" class="vx-call-start" aria-label="Позвонить" title="Позвонить">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.02z"/>
+        </svg>
+      </button>
       <button type="button" class="vx-call-accept" hidden>Принять</button>
       <button type="button" class="vx-call-reject" hidden>Отклонить</button>
       <button type="button" class="vx-call-end" hidden>Завершить</button>
