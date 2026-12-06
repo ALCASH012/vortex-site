@@ -54,7 +54,7 @@ let notificationChannelUserId = null;
         event: "INSERT",
         schema: "public",
         table: "messages"
-      }, payload => {
+      }, async payload => {
         const message = payload.new;
         if (!message || message.sender_id === userId) return;
         if (!notificationsAreEnabled()) {
@@ -69,6 +69,19 @@ let notificationChannelUserId = null;
         const body = String(message.body || "").trim().slice(0, 180)
           || "Откройте Вортекс, чтобы прочитать сообщение.";
 
+        let hasPushSubscription = false;
+        try {
+          const registration = "serviceWorker" in navigator
+            ? await navigator.serviceWorker.getRegistration()
+            : null;
+          hasPushSubscription = Boolean(
+            await registration?.pushManager?.getSubscription()
+          );
+        } catch (error) {
+          console.warn("Не удалось проверить push-подписку ВОРТЕКС:", error);
+        }
+        if (hasPushSubscription) return;
+
         try {
           new window.Notification(title, {
             body,
@@ -82,6 +95,14 @@ let notificationChannelUserId = null;
   }
   const conversationCache = new Map();
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const pushCallParams = new URLSearchParams(window.location.search);
+  const pushCallConversationId = pushCallParams.get("vxConversation") || "";
+  const pushCallId = pushCallParams.get("vxCall") || "";
+  let pendingPushCallRoute =
+    UUID_RE.test(pushCallConversationId) && UUID_RE.test(pushCallId)
+      ? { conversationId: pushCallConversationId, callId: pushCallId }
+      : null;
+  let pushCallOpenPromise = null;
 
   const style = document.createElement("style");
   style.textContent = `
@@ -527,7 +548,9 @@ let notificationChannelUserId = null;
       updateCardButtons();
       updateListingNotice();
       startNotificationChannel(currentSession.user.id);
-      if (pendingListing) {
+      if (pendingPushCallRoute) {
+        void openPushCallConversation();
+      } else if (pendingListing) {
         const queued = pendingListing;
         pendingListing = null;
         startConversation(queued);
@@ -543,6 +566,10 @@ let notificationChannelUserId = null;
       inboxListPanel.hidden = false;
       updateCardButtons();
       updateListingNotice();
+      if (pendingPushCallRoute && !chatDialog.open) {
+        chatDialog.showModal();
+        setStatus("Войдите в аккаунт, чтобы открыть входящий звонок.");
+      }
     }
   }
 
@@ -916,7 +943,7 @@ let notificationChannelUserId = null;
     }
   }
 
-  function openThread(conversation) {
+  function openThread(conversation, callId = "") {
     activeConversation = conversation;
     inboxListPanel.hidden = true;
     threadPanel.hidden = false;
@@ -960,7 +987,7 @@ let notificationChannelUserId = null;
     void loadPeerProfile(conversation.id, currentUserId, peerId, profileRequest);
 
     window.dispatchEvent(new CustomEvent("vortex:chat-thread-open", {
-      detail: { conversationId: conversation.id, currentUserId, peerId }
+      detail: { conversationId: conversation.id, currentUserId, peerId, callId: callId || "" }
     }));
 
     stopRealtime();
@@ -975,6 +1002,62 @@ let notificationChannelUserId = null;
       .subscribe();
 
     loadMessages();
+  }
+
+  async function openPushCallConversation() {
+    if (!pendingPushCallRoute || !currentSession || pushCallOpenPromise) return;
+
+    const target = pendingPushCallRoute;
+    const userId = currentSession.user.id;
+
+    pushCallOpenPromise = (async () => {
+      if (!chatDialog.open) chatDialog.showModal();
+
+      const { data, error } = await client
+        .from("conversations")
+        .select("id,listing_id,buyer_id,seller_id,last_message_at,created_at")
+        .eq("id", target.conversationId)
+        .maybeSingle();
+
+      if (currentSession?.user?.id !== userId) return;
+
+      if (error) {
+        setStatus("Не удалось открыть переписку для звонка: " + error.message);
+        return;
+      }
+
+      if (!data || (data.buyer_id !== userId && data.seller_id !== userId)) {
+        setStatus("Переписка для звонка недоступна. Возможно, приглашение истекло.");
+        return;
+      }
+
+      openThread({
+        ...data,
+        listingTitle: "Объявление",
+        listingPrice: "",
+        listingImage: ""
+      }, target.callId);
+
+      pendingPushCallRoute = null;
+
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("vxConversation");
+      cleanUrl.searchParams.delete("vxCall");
+      window.history.replaceState(
+        window.history.state,
+        "",
+        cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+      );
+    })();
+
+    try {
+      await pushCallOpenPromise;
+    } catch (error) {
+      console.warn("Не удалось открыть переписку из push:", error);
+      setStatus("Не удалось открыть входящий звонок. Попробуйте обновить страницу.");
+    } finally {
+      pushCallOpenPromise = null;
+    }
   }
 
   async function startConversation(listing) {

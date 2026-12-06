@@ -204,7 +204,7 @@
         </label>
 
         <label class="vx-row"><span>Уведомления
-          <small>Сохраняется предпочтение; push пока не подключены</small></span>
+          <small>Push о сообщениях и звонках. Чтобы принять звонок, откройте уведомление; доставка зависит от браузера и ОС.</small></span>
           <input id="vx-notifications" type="checkbox">
         </label>
 

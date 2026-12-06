@@ -185,32 +185,70 @@
   }
 
   async function sendSignal(type, details = {}, signalCallId = callId) {
-    const targetThread = thread;
-    const targetChannel = channel;
+  const targetThread = thread;
+  const targetChannel = channel;
 
-    if (!targetThread || !targetChannel || !channelReady || !signalCallId) {
-      return false;
+  if (!targetThread || !targetChannel || !channelReady || !signalCallId) {
+    return false;
+  }
+
+  const payload = {
+    ...details,
+    type,
+    conversationId: targetThread.conversationId,
+    callId: signalCallId,
+    from: targetThread.currentUserId,
+    to: targetThread.peerId
+  };
+
+  try {
+    if (type === "offer") {
+      const { error } = await client.from("vortex_call_invites").insert({
+        call_id: signalCallId,
+        conversation_id: targetThread.conversationId,
+        caller_id: targetThread.currentUserId,
+        callee_id: targetThread.peerId,
+        offer: details.description
+      });
+
+      if (error) {
+        console.error("Не удалось сохранить приглашение звонка:", error.message);
+        return false;
+      }
+
+      void window.VORTEX_PUSH?.notifyCall?.(signalCallId);
     }
 
-    const payload = {
-      ...details,
-      type,
-      conversationId: targetThread.conversationId,
-      callId: signalCallId,
-      from: targetThread.currentUserId,
-      to: targetThread.peerId
-    };
+    const result = await targetChannel.send({
+      type: "broadcast",
+      event: "signal",
+      payload
+    });
+
+    return result === "ok";
+  } catch (error) {
+    console.error("Звонки ВОРТЕКС: не удалось отправить сигнал.", error);
+    return false;
+  }
+}
+
+  async function deleteCallInvite(inviteCallId) {
+    if (!isUuid(inviteCallId)) return;
 
     try {
-      const result = await targetChannel.send({
-        type: "broadcast",
-        event: "signal",
-        payload
-      });
-      return result === "ok";
+      const { error } = await client
+        .from("vortex_call_invites")
+        .delete()
+        .eq("call_id", inviteCallId);
+
+      if (error) {
+        console.warn("Не удалось удалить приглашение звонка:", error.message);
+      }
     } catch (error) {
-      console.error("Звонки ВОРТЕКС: не удалось отправить сигнал.", error);
-      return false;
+      console.warn(
+        "Не удалось удалить приглашение звонка:",
+        error?.message || error
+      );
     }
   }
 
@@ -230,6 +268,7 @@
     if (signalType && endingCallId) {
       await sendSignal(signalType, {}, endingCallId);
     }
+    if (endingCallId) void deleteCallInvite(endingCallId);
   }
 
   async function detachChannel() {
@@ -269,8 +308,46 @@
     }
   }
 
+  function waitForIceGatheringComplete(connection, timeoutMs = 12000) {
+    if (connection.iceGatheringState === "complete") {
+      return Promise.resolve();
+    }
+
+    return new Promise((resolve, reject) => {
+      let timer = null;
+
+      const cleanup = () => {
+        if (timer !== null) {
+          window.clearTimeout(timer);
+          timer = null;
+        }
+        connection.removeEventListener(
+          "icegatheringstatechange",
+          onStateChange
+        );
+      };
+
+      const onStateChange = () => {
+        if (connection.iceGatheringState !== "complete") return;
+        cleanup();
+        resolve();
+      };
+
+      connection.addEventListener(
+        "icegatheringstatechange",
+        onStateChange
+      );
+
+      timer = window.setTimeout(() => {
+        cleanup();
+        reject(new Error("Не удалось дождаться сбора ICE-кандидатов."));
+      }, timeoutMs);
+
+      onStateChange();
+    });
+  }
+
   function createPeer() {
-    const peerCallId = callId;
     const connection = new RTCPeerConnection({
       iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
     });
@@ -280,13 +357,6 @@
       stream.getTracks().forEach(track => connection.addTrack(track, stream));
     }
 
-    connection.onicecandidate = event => {
-      if (event.candidate) {
-        void sendSignal("ice-candidate", {
-          candidate: event.candidate.toJSON()
-        }, peerCallId);
-      }
-    };
 
     connection.ontrack = event => {
       audio.srcObject = event.streams?.[0] || new MediaStream([event.track]);
@@ -394,7 +464,7 @@
         if (callId === incomingId && callState === "incoming") {
           void finishCall("Пропущенный звонок.");
         }
-      }, 45000);
+      }, 60000);
       setStatus("Входящий голосовой звонок.");
       updateControls();
       return;
@@ -437,6 +507,10 @@
     await flushQueuedCandidates();
     const answer = await connection.createAnswer();
     await connection.setLocalDescription(answer);
+    await waitForIceGatheringComplete(connection);
+    if (callId !== expectedCallId) {
+      throw new Error("Звонок уже завершён.");
+    }
     return connection.localDescription.toJSON();
   }
 
@@ -461,6 +535,7 @@
 
       const sent = await sendSignal("answer", { description }, acceptedCallId);
       if (!sent) throw new Error("Ответ не отправлен.");
+      void deleteCallInvite(acceptedCallId);
       setStatus("Ответ отправлен. Соединяем…");
     } catch (error) {
       console.error("Звонки ВОРТЕКС: не удалось принять звонок.", error);
@@ -501,6 +576,7 @@
       const offer = await connection.createOffer();
       if (callId !== outgoingId) return;
       await connection.setLocalDescription(offer);
+      await waitForIceGatheringComplete(connection);
       if (callId !== outgoingId) return;
 
       const localDescription = connection.localDescription;
@@ -520,7 +596,7 @@
             ? "Собеседник не ответил."
             : "Не удалось соединить звонок.";
           void finishCall(reason, "hangup");
-        }, 45000);
+        }, 60000);
       }
     } catch (error) {
       console.error("Звонки ВОРТЕКС: не удалось начать звонок.", error);
@@ -611,18 +687,62 @@
         console.warn("Звонки ВОРТЕКС: ошибка входящего сигнала.", error);
       });
     });
+let inviteLoadStarted = false;
 
-    callChannel.subscribe((state, error) => {
-      if (revision !== threadRevision || channel !== callChannel) return;
-      channelReady = state === "SUBSCRIBED";
+callChannel.subscribe((state, error) => {
+  if (revision !== threadRevision || channel !== callChannel) return;
+  channelReady = state === "SUBSCRIBED";
 
-      if (channelReady && callState === "idle") {
-        setStatus("Голосовые звонки готовы.");
-      } else if (["CHANNEL_ERROR", "TIMED_OUT", "CLOSED"].includes(state)) {
-        setStatus("Не удалось подключить голосовые звонки. Проверьте сеть.");
-        if (error) console.warn("Звонки ВОРТЕКС: ошибка канала.", error);
-      }
+  if (channelReady && callState === "idle") {
+    setStatus("Голосовые звонки готовы.");
+  } else if (["CHANNEL_ERROR", "TIMED_OUT", "CLOSED"].includes(state)) {
+    setStatus("Не удалось подключить голосовые звонки. Проверьте сеть.");
+    if (error) console.warn("Звонки ВОРТЕКС: ошибка канала.", error);
+  }
+
+  if (
+    !channelReady
+    || !isUuid(detail.callId)
+    || inviteLoadStarted
+  ) return;
+
+  inviteLoadStarted = true;
+  const inviteCallId = detail.callId;
+
+  void (async () => {
+    const { data, error: inviteError } = await client
+      .from("vortex_call_invites")
+      .select("call_id,conversation_id,caller_id,callee_id,offer")
+      .eq("call_id", inviteCallId)
+      .eq("conversation_id", thread.conversationId)
+      .eq("callee_id", thread.currentUserId)
+      .maybeSingle();
+
+    if (revision !== threadRevision || channel !== callChannel) return;
+
+    if (inviteError) {
+      console.warn("Не удалось загрузить приглашение звонка:", inviteError.message);
+      return;
+    }
+
+    if (!data) {
+      setStatus("Приглашение на звонок уже истекло или недоступно.");
+      return;
+    }
+
+    await handleSignal({
+      type: "offer",
+      conversationId: data.conversation_id,
+      callId: data.call_id,
+      from: data.caller_id,
+      to: data.callee_id,
+      description: data.offer
     });
+  })().catch(error => {
+    console.warn("Ошибка восстановления входящего звонка:", error);
+  });
+});
+
   }
 
   window.addEventListener("vortex:chat-thread-open", event => {

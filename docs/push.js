@@ -147,7 +147,6 @@
 
   async function notifyMessage(messageId) {
     if (!messageId) return;
-
     try {
       const { error } = await client.functions.invoke("send-push", {
         body: { messageId }
@@ -160,7 +159,23 @@
     }
   }
 
-  window.VORTEX_PUSH = { notifyMessage, disableCurrent };
+  async function notifyCall(callId) {
+    if (!callId) return;
+
+    try {
+      const { error } = await client.functions.invoke("send-call-push", {
+        body: { callId }
+      });
+
+      if (error) {
+        console.warn("Не удалось отправить push о звонке:", error.message);
+      }
+    } catch (error) {
+      console.warn("Ошибка отправки push о звонке:", error?.message || error);
+    }
+  }
+
+  window.VORTEX_PUSH = { notifyMessage, notifyCall, disableCurrent };
 
   window.addEventListener("vortex:notifications-changed", event => {
     if (event.detail?.enabled === true) {

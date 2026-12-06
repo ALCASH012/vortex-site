@@ -13,27 +13,41 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("push", event => {
   let payload = {};
-
   if (event.data) {
     const text = event.data.text();
     try {
-      payload = JSON.parse(text);
+      const parsed = JSON.parse(text);
+      if (parsed && typeof parsed === "object") {
+        payload = parsed;
+      } else {
+        payload = { body: String(parsed ?? "") };
+      }
     } catch {
       payload = { body: text };
     }
   }
 
-  const title = String(payload.title || "Новое сообщение в Вортекс");
+  const isCall = payload.type === "call" || Boolean(payload.callId);
+  const title = isCall
+    ? "Входящий звонок в ВОРТЕКС"
+    : String(payload.title || "Новое сообщение в Вортекс");
   const body = String(
-    payload.body || "Откройте ВОРТЕКС, чтобы прочитать сообщение."
+    payload.body || (
+      isCall
+        ? "Откройте ВОРТЕКС, чтобы принять звонок."
+        : "Откройте ВОРТЕКС, чтобы прочитать сообщение."
+    )
   );
+  const tag = isCall
+    ? `vortex-call-${String(payload.callId || "incoming")}`
+    : payload.messageId
+      ? `vortex-message-${String(payload.messageId)}`
+      : "vortex-message";
 
   event.waitUntil(self.registration.showNotification(title, {
     body,
-    tag: payload.messageId
-      ? `vortex-message-${payload.messageId}`
-      : "vortex-message",
-    data: { url: payload.url || APP_URL }
+    tag,
+    data: { url: String(payload.url || APP_URL) }
   }));
 });
 
