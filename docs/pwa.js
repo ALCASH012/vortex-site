@@ -1,11 +1,14 @@
 "use strict";
 
-const APP_ORIGIN = "https://alcash012.github.io";
-const APP_PATH = "/vortex-site/";
+const APP_PATHS = new Map([
+  ["https://alcash012.github.io", "/vortex-site/"],
+  ["https://vortex-site.ru", "/"]
+]);
+const APP_PATH = APP_PATHS.get(location.origin);
 
 if (
   "serviceWorker" in navigator
-  && location.origin === APP_ORIGIN
+  && APP_PATH
   && location.pathname.startsWith(APP_PATH)
 ) {
   window.addEventListener("load", () => {

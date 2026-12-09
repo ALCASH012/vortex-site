@@ -1,7 +1,7 @@
 "use strict";
 
-const APP_URL = "https://alcash012.github.io/vortex-site/";
-const APP_PATH = "/vortex-site/";
+const APP_URL = self.registration.scope;
+const APP_PATH = new URL(APP_URL).pathname;
 
 self.addEventListener("install", event => {
   event.waitUntil(self.skipWaiting());
@@ -44,8 +44,13 @@ self.addEventListener("push", event => {
       ? `vortex-message-${String(payload.messageId)}`
       : "vortex-message";
 
+  const iconUrl = new URL("icons/vortex-192.png", self.registration.scope).href;
+
   event.waitUntil(self.registration.showNotification(title, {
     body,
+    icon: iconUrl,
+    vibrate: isCall ? [300, 100, 300, 100, 700] : [120, 80, 120],
+    requireInteraction: isCall,
     tag,
     data: { url: String(payload.url || APP_URL) }
   }));

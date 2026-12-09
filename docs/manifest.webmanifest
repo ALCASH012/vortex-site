@@ -1,23 +1,23 @@
 {
-  "id": "/vortex-site/",
+  "id": "./",
   "name": "ВОРТЕКС — объявления",
   "short_name": "ВОРТЕКС",
   "description": "Объявления о работе, жилье, питомцах и товарах",
   "lang": "ru",
-  "start_url": "/vortex-site/",
-  "scope": "/vortex-site/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f7f9f7",
   "theme_color": "#101316",
   "icons": [
     {
-      "src": "/vortex-site/icons/vortex-192.png",
+      "src": "icons/vortex-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/vortex-site/icons/vortex-512.png",
+      "src": "icons/vortex-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

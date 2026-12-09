@@ -1,14 +1,14 @@
 (() => {
   "use strict";
 
-  const LIVE_ORIGIN = "https://alcash012.github.io";
-  const APP_PATH = "/vortex-site/";
+  const APP_PATHS = new Map([
+    ["https://alcash012.github.io", "/vortex-site/"],
+    ["https://vortex-site.ru", "/"]
+  ]);
+  const APP_PATH = APP_PATHS.get(window.location.origin);
 
-  // Push-код работает только на живом сайте, не в Preview.
-  if (
-    window.location.origin !== LIVE_ORIGIN
-    || !window.location.pathname.startsWith(APP_PATH)
-  ) return;
+  // Push-код работает только на живых адресах сайта, не в Preview.
+  if (!APP_PATH || !window.location.pathname.startsWith(APP_PATH)) return;
 
   const client = window.VORTEX_SUPABASE;
   if (!client) {
