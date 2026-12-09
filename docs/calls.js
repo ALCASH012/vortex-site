@@ -541,7 +541,8 @@
       console.error("Звонки ВОРТЕКС: не удалось принять звонок.", error);
       if (callId === acceptedCallId) {
         const denied = ["NotAllowedError", "PermissionDeniedError"].includes(error?.name);
-        await finishCall(denied ? "Нет доступа к микрофону." : "Не удалось принять звонок.", "reject");
+        const reason = `${error?.name || "Error"}: ${error?.message || error}`.slice(0, 160);
+        await finishCall(denied ? "Нет доступа к микрофону." : `Не удалось принять звонок (${reason})`, "reject");
       }
     }
   }
