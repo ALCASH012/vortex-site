@@ -308,7 +308,7 @@
     }
   }
 
-  function waitForIceGatheringComplete(connection, timeoutMs = 12000) {
+  function waitForIceGatheringComplete(connection, timeoutMs = 2500) {
     if (connection.iceGatheringState === "complete") {
       return Promise.resolve();
     }
@@ -340,7 +340,8 @@
 
       timer = window.setTimeout(() => {
         cleanup();
-        reject(new Error("Не удалось дождаться сбора ICE-кандидатов."));
+        console.warn("Звонки ВОРТЕКС: сбор ICE не завершился за " + timeoutMs + " мс, продолжаем с уже собранными кандидатами.", connection.iceGatheringState);
+        resolve();
       }, timeoutMs);
 
       onStateChange();
