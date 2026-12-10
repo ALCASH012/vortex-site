@@ -604,12 +604,12 @@
   const voicePreferenceKey = "vortex-vihor-voice-v1";
   const voiceFiles = Object.freeze({
     intro: "./audio/vihor/robotized/intro-sir.mp3",
-    account: "./audio/vihor/robotized/account.mp3",
-    message: "./audio/vihor/robotized/message.mp3",
-    clear: "./audio/vihor/robotized/clear.mp3",
-    publish: "./audio/vihor/robotized/publish.mp3",
-    find: "./audio/vihor/robotized/find.mp3",
-    manage: "./audio/vihor/robotized/manage.mp3"
+    account: "./audio/vihor/robotized/account-sir.mp3",
+    message: "./audio/vihor/robotized/message-sir.mp3",
+    clear: "./audio/vihor/robotized/clear-sir.mp3",
+    publish: "./audio/vihor/robotized/publish-sir.mp3",
+    find: "./audio/vihor/robotized/find-sir.mp3",
+    manage: "./audio/vihor/robotized/manage-sir.mp3"
   });
   const voiceAudio =
     typeof window.Audio === "function" ? new window.Audio() : null;
