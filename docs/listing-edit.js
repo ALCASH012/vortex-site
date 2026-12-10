@@ -107,6 +107,7 @@
     if (!editingId) return;
 
     editingId = "";
+    delete form.dataset.vxListingEditing;
     editingOwnerId = "";
     existingImagePath = "";
     removeExistingImage = false;
@@ -154,6 +155,7 @@
 
       editingId = String(listing.id);
       editingOwnerId = userId;
+      form.dataset.vxListingEditing = "true";
       existingImagePath =
         typeof listing.image_path === "string" ? listing.image_path : "";
       removeExistingImage = false;

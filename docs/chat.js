@@ -1326,6 +1326,11 @@ let notificationChannelUserId = null;
     }
 
     listingForm.addEventListener("submit", async event => {
+      if (listingForm.dataset.vxListingEditing === "true") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
       if (!currentSession) return;
 
       event.preventDefault();

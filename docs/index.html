@@ -2052,6 +2052,16 @@ if (roomsFilterPicker) {
     }
 
     form.addEventListener("submit", event => {
+      if (form.dataset.vxListingEditing === "true") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const noteText = form.querySelector("[data-chat-listing-note-text]");
+        if (noteText) {
+          noteText.textContent =
+            "Сохранение остановлено, чтобы не создать дубль. Закрой и заново открой редактор.";
+        }
+        return;
+      }
       event.preventDefault();
 
       const data = new FormData(form);
@@ -2178,12 +2188,12 @@ if (roomsFilterPicker) {
   <script src="./supabase-config.js?v=2" defer></script>
   <script src="./supabase-read.js?v=4" defer></script>
   <script src="./profile-cloud.js?v=2" defer></script>
-  <script src="./chat.js?v=10" defer></script>
+  <script src="./chat.js?v=11" defer></script>
   <script src="./profile-listing-limit.js?v=1" defer></script>
   <script src="./calls.js?v=6" defer></script>
   <script src="./listing-details.js?v=2" defer></script>
   <script src="./push.js?v=2" defer></script>
   <script src="./pwa.js?v=1" defer></script>
-  <script src="./listing-edit.js?v=1" defer></script>
+  <script src="./listing-edit.js?v=2" defer></script>
 </body>
 </html>
