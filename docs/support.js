@@ -483,7 +483,7 @@
       <section class="vx-vihor-intro" id="vx-vihor-intro">
         <div class="vx-vihor-intro-stage">
           <span class="vx-vihor-orb vx-vihor-orb-large" aria-hidden="true"><span class="vx-vihor-face"><i></i><i></i></span></span>
-          <div class="vx-vihor-speech"><strong>Я Вихрь.</strong><br>Готов помочь!</div>
+          <div class="vx-vihor-speech"><strong>К вашим услугам, сэр.</strong></div>
         </div>
         <h3>Привет! Давай познакомимся.</h3>
         <p>Я помогу разобраться с аккаунтом, сообщениями, поиском и созданием понятного объявления. Нажми «Начать» и выбери вопрос.</p>
@@ -603,7 +603,7 @@
 
   const voicePreferenceKey = "vortex-vihor-voice-v1";
   const voiceFiles = Object.freeze({
-    intro: "./audio/vihor/robotized/intro.mp3",
+    intro: "./audio/vihor/robotized/intro-sir.mp3",
     account: "./audio/vihor/robotized/account.mp3",
     message: "./audio/vihor/robotized/message.mp3",
     clear: "./audio/vihor/robotized/clear.mp3",
