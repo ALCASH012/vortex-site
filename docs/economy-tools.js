@@ -184,7 +184,7 @@
 
     if (note && !note.dataset.economyDemoNote) {
       note.textContent +=
-        " Поднятие в Экономе работает в деморежиме только в этом браузере.";
+        " Поднятие в тарифе «Эконом» сохраняется только в этом браузере.";
       note.dataset.economyDemoNote = "true";
     }
   }
@@ -232,7 +232,7 @@
         const hours = Math.max(1, Math.ceil((until - Date.now()) / 3600000));
         button.textContent = "⚡ Продвигается";
         button.disabled = true;
-        info.textContent = `Демо-поднятие активно ещё примерно ${hours} ч.`;
+        info.textContent = `Поднятие активно в этом браузере ещё примерно ${hours} ч.`;
       } else if (boosts.used >= 1) {
         button.textContent = "Поднятие на этот месяц использовано";
         button.disabled = true;
@@ -262,7 +262,7 @@
     if (!button) return;
 
     if (!isEconomy()) {
-      alert("Поднятие объявления доступно в демотарифе Эконом.");
+      alert("Чтобы использовать поднятие, выберите тариф «Эконом».");
       return;
     }
 
@@ -288,7 +288,7 @@
     try {
       localStorage.setItem(BOOST_KEY, JSON.stringify(boosts));
     } catch {
-      alert("Не удалось сохранить демо-поднятие в браузере.");
+      alert("Не удалось сохранить поднятие в этом браузере.");
       return;
     }
 

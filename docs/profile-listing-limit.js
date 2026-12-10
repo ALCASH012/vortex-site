@@ -59,8 +59,8 @@
 
       const used = Number(count) || 0;
       panel.textContent =
-        `Тариф «${planName}» (демо): за последние 7 дней — ${used} из ${limit}. ` +
-        `Осталось: ${Math.max(0, limit - used)}.`;
+        `Тариф «${planName}»: за последние 7 дней — ${used} из ${limit} объявлений (справочный счётчик). ` +
+        `Осталось по счётчику: ${Math.max(0, limit - used)}. Выбор тарифа хранится только в этом браузере; сервер не ограничивает количество публикаций.`;
     } catch (error) {
       console.warn("ВОРТЕКС: не удалось загрузить счётчик объявлений.", error);
       if (currentRequest === requestId) {

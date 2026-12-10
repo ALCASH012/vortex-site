@@ -356,12 +356,12 @@
 
   const clearCard = make("div", "vx-glass-card");
   clearCard.append(
-    make("strong", "vx-glass-card-title", "Локальные демо-объявления"),
+    make("strong", "vx-glass-card-title", "Объявления в этом браузере"),
     make("small", "vx-glass-hint", "Удаляются только объявления из браузера этого устройства; объявления на сервере не затрагиваются."),
     controls.clear
   );
   controls.clear.classList.add("vx-glass-danger");
-  controls.clear.textContent = "Очистить локальные демо-объявления";
+  controls.clear.textContent = "Очистить объявления в этом браузере";
   panels.listings.append(clearCard);
 
   panels.notifications.append(toggleRow(

@@ -200,9 +200,9 @@
     if (list) {
       const features = [
         "До 5 поднятий объявлений в месяц — каждое на 24 часа",
-        "Статистика просмотров и избранного — демо",
+        "Статистика просмотров и избранного пока не подключена",
         "Премиум-значок в профиле и своих объявлениях",
-        "Приоритетное обращение в поддержку — демо"
+        "Приоритетная поддержка пока не подключена"
       ];
 
       features.forEach(feature => {
@@ -222,7 +222,7 @@
     );
     if (note && !note.dataset.premiumDemoNote) {
       note.textContent +=
-        " Premium-функции, аналитика и продвижение сейчас работают в деморежиме только в этом браузере.";
+        " Выбор тарифа, значок и продвижение сохраняются только в этом браузере; аналитика и приоритетная поддержка пока не подключены.";
       note.dataset.premiumDemoNote = "true";
     }
   }
@@ -279,7 +279,7 @@
         if (!badge) {
           badge = document.createElement("span");
           badge.className = "vx-premium-badge vx-premium-listing-badge";
-          badge.textContent = "✦ ПРЕМИУМ · ДЕМО";
+          badge.textContent = "✦ ПРЕМИУМ · ЛОКАЛЬНО";
           card.querySelector(".card-top")?.append(badge);
         }
       } else {
@@ -311,8 +311,8 @@
         } else if (until) {
           button.textContent = "⚡ Продвигается";
           button.disabled = true;
-          button.title = "Поднятие активно 24 часа";
-          info.textContent = "Демо-продвижение активно";
+          button.title = "Поднятие действует только в этом браузере";
+          info.textContent = "Продвижение активно в этом браузере";
           card.classList.add("vx-boosted-card");
         } else if (remaining === 0) {
           button.textContent = "Лимит на месяц исчерпан";
@@ -323,7 +323,7 @@
         } else {
           button.textContent = "⚡ Поднять на 24 часа";
           button.disabled = false;
-          button.title = "В демоверсии карточка поднимется только в этом браузере";
+          button.title = "Поднятие карточки отображается только в этом браузере";
           info.textContent = `Осталось поднятий: ${remaining} из 5`;
           card.classList.remove("vx-boosted-card");
         }
@@ -371,7 +371,7 @@
     try {
       localStorage.setItem(BOOST_KEY, JSON.stringify(boosts));
     } catch {
-      alert("Не удалось сохранить демо-продвижение в браузере.");
+      alert("Не удалось сохранить продвижение в этом браузере.");
       return;
     }
 
@@ -387,7 +387,7 @@
       const badge = document.createElement("span");
       badge.id = "vx-premium-profile-badge";
       badge.className = "vx-premium-badge";
-      badge.textContent = "✦ ПРЕМИУМ · ДЕМО";
+      badge.textContent = "✦ ПРЕМИУМ · ЛОКАЛЬНО";
       heading.insertAdjacentElement("afterend", badge);
     }
 
@@ -409,8 +409,8 @@
       </div>
       <div id="vx-premium-list" class="vx-premium-list"></div>
       <p>
-        Демо-статистика видна только в этом браузере и не показывает активность
-        других пользователей. Реальная аналитика и продвижение требуют общей базы и сервера.
+        Счётчик доступен только в этом браузере и не показывает активность
+        других пользователей. Для общей аналитики требуется серверный учёт.
       </p>
     `;
 
@@ -429,7 +429,7 @@
     const button = document.getElementById("vx-premium-plans");
     if (status) {
       status.textContent = isPremium()
-        ? "Премиум выбран в деморежиме. Оплата не производится."
+        ? "Премиум выбран на этом устройстве. Оплата не подключена."
         : "Премиум-статус доступен после выбора тарифа Премиум.";
     }
     if (button) button.hidden = isPremium();

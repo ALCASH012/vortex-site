@@ -208,7 +208,7 @@
     if (list) {
       const features = [
         "До 2 поднятий объявлений в месяц — каждое на 12 часов",
-        "Простая статистика просмотров — демо",
+        "Счётчик просмотров только в этом браузере",
         "Рамка для одного объявления"
       ];
 
@@ -231,7 +231,7 @@
 
     if (note && !note.dataset.deluxeDemoNote) {
       note.textContent +=
-        " Инструменты Делюкс работают в деморежиме только в этом браузере.";
+        " Продвижение и рамка сохраняются только в этом браузере; общей статистики пока нет.";
       note.dataset.deluxeDemoNote = "true";
     }
   }
@@ -250,7 +250,7 @@
       <div class="vx-premium-metrics">
         <div class="vx-premium-metric">
           <strong id="vx-deluxe-total-views">0</strong>
-          <small>просмотров своих объявлений · демо</small>
+          <small>просмотров своих объявлений · только в этом браузере</small>
         </div>
       </div>
       <div id="vx-deluxe-list" class="vx-premium-list"></div>
@@ -285,7 +285,7 @@
     );
 
     document.getElementById("vx-deluxe-status").textContent =
-      "Делюкс выбран в деморежиме. Оплата не производится.";
+      "Тариф «Делюкс» выбран на этом устройстве. Оплата не подключена.";
 
     document.getElementById("vx-deluxe-total-views").textContent =
       String(totalViews);
@@ -392,7 +392,7 @@
           boostButton.textContent = "⚡ Продвигается";
           boostButton.disabled = true;
           boostInfo.textContent =
-            `Демо-поднятие активно ещё примерно ${Math.max(1, Math.ceil((until - Date.now()) / 3600000))} ч.`;
+            `Поднятие активно в этом браузере ещё примерно ${Math.max(1, Math.ceil((until - Date.now()) / 3600000))} ч.`;
         } else if (remaining === 0) {
           boostButton.textContent = "Лимит на месяц исчерпан";
           boostButton.disabled = true;
@@ -445,7 +445,7 @@
     if (!button) return;
 
     if (!isDeluxe()) {
-      alert("Эти возможности доступны на демотарифе Делюкс.");
+      alert("Чтобы использовать эти возможности, выберите тариф «Делюкс».");
       return;
     }
 
@@ -473,7 +473,7 @@
       try {
         localStorage.setItem(BOOST_KEY, JSON.stringify(boosts));
       } catch {
-        alert("Не удалось сохранить демо-поднятие в браузере.");
+        alert("Не удалось сохранить поднятие в этом браузере.");
         return;
       }
 
