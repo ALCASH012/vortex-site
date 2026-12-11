@@ -569,7 +569,7 @@
       title: "Как управлять своим объявлением после публикации?",
       text: [
         "Открой карточку своего объявления. В текущем интерфейсе предусмотрены действия «Поднять объявление» и «Удалить объявление».",
-        "Кнопки редактирования сейчас нет. Если нужно изменить текст или условия, обратись в поддержку до удаления объявления."
+        "Чтобы изменить объявление, войди в аккаунт, с которого ты его разместил, нажми «Редактировать объявление», внеси правки и выбери «Сохранить изменения»."
       ].join("\n")
     }
   };
@@ -609,7 +609,7 @@
     clear: "./audio/vihor/robotized/clear-sir.mp3",
     publish: "./audio/vihor/robotized/publish-sir.mp3",
     find: "./audio/vihor/robotized/find-sir.mp3",
-    manage: "./audio/vihor/robotized/manage-sir.mp3"
+    manage: "./audio/vihor/robotized/manage-sir-v2.mp3"
   });
   const voiceAudio =
     typeof window.Audio === "function" ? new window.Audio() : null;
