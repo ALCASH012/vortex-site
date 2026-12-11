@@ -686,6 +686,293 @@ dialog form { color: var(--ink); }
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/vortex-192.png">
   <meta name="theme-color" content="#101316">
+<style id="vx-listing-dialog-glass-v1">
+html:has(#listingDialog[open]),
+body:has(#listingDialog[open]) {
+  overflow: hidden;
+}
+
+#listingDialog {
+  box-sizing: border-box;
+  width: min(760px, calc(100vw - 32px));
+  max-width: 760px;
+  max-height: min(820px, calc(100vh - 28px));
+  max-height: min(820px, calc(100dvh - 28px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(208, 222, 235, .2);
+  border-radius: 23px;
+  color: #f1f4f7;
+  color-scheme: dark;
+  background: linear-gradient(145deg, #181e23fa, #11161bfa);
+  box-shadow: 0 30px 100px #0009, inset 0 1px 1px #ffffff18;
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+}
+
+#listingDialog[open] {
+  display: block;
+}
+
+#listingDialog::backdrop {
+  background: #05080dcc;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+#listingDialog form {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: min(818px, calc(100vh - 30px));
+  max-height: min(818px, calc(100dvh - 30px));
+  margin: 0;
+  padding: clamp(18px, 3vw, 28px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #f1f4f7;
+  scrollbar-color: #46515b #171c21;
+  scrollbar-width: thin;
+}
+
+#listingDialog .dialog-head {
+  margin: 0 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ffffff14;
+}
+
+#listingDialog .eyebrow {
+  color: #62d7b2;
+  letter-spacing: .1em;
+}
+
+#listingDialog .dialog-head h2 {
+  margin: 5px 0 0;
+  color: #f1f4f7;
+  font-size: clamp(20px, 2.6vw, 25px);
+  line-height: 1.2;
+}
+
+#listingDialog .close-button {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #ffffff1b;
+  border-radius: 12px;
+  color: #f1f4f7;
+  background: #ffffff09;
+}
+
+#listingDialog .dialog-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#listingDialog .field {
+  min-width: 0;
+  gap: 8px;
+  color: #dbe2e8;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#listingDialog #listingForm input:not([type="checkbox"]),
+#listingDialog #listingForm select:not(.vx-category-native),
+#listingDialog #listingForm textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #ffffff1c;
+  border-radius: 12px;
+  color: #f1f4f7;
+  background: #ffffff0a;
+  font: inherit;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+#listingDialog #listingForm textarea {
+  min-height: 128px;
+  line-height: 1.5;
+}
+
+#listingDialog #listingForm input::placeholder,
+#listingDialog #listingForm textarea::placeholder {
+  color: #929da6;
+}
+
+#listingDialog #listingForm select option {
+  color: #f1f4f7 !important;
+  background-color: #20262c !important;
+}
+
+#listingDialog #listingForm input[type="checkbox"] {
+  accent-color: #18c997;
+}
+
+#listingDialog #listingForm input[type="file"] {
+  padding: 7px;
+}
+
+#listingDialog #listingForm input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 9px;
+  color: #10251f;
+  background: #18c997;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#listingDialog #listingForm input:not([type="checkbox"]):focus-visible,
+#listingDialog #listingForm select:focus-visible,
+#listingDialog #listingForm textarea:focus-visible,
+#listingDialog .close-button:focus-visible,
+#listingDialog .dialog-actions button:focus-visible {
+  outline: 2px solid #18c997;
+  outline-offset: 2px;
+}
+
+#listingDialog .dialog-actions {
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff14;
+}
+
+#listingDialog .dialog-actions button[type="submit"] {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid #18c997;
+  border-radius: 12px;
+  color: #10251f;
+  background: linear-gradient(135deg, #31d9a8, #18c997);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#listingDialog .dialog-actions button[type="submit"]:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+#listingDialog .hint {
+  color: #a3a8ad;
+}
+
+#listingDialog form::-webkit-scrollbar {
+  width: 10px;
+}
+
+#listingDialog form::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#listingDialog form::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: #46515b;
+  background-clip: padding-box;
+}
+
+body.light-theme #listingDialog {
+  color: #18231f;
+  color-scheme: light;
+  border-color: #dce5de;
+  background: linear-gradient(145deg, #fffefa, #f1f7f4);
+  box-shadow: 0 24px 80px #13251c30, inset 0 1px 1px #ffffff;
+}
+
+body.light-theme #listingDialog form,
+body.light-theme #listingDialog .field,
+body.light-theme #listingDialog .dialog-head h2 {
+  color: #18231f;
+}
+
+body.light-theme #listingDialog .dialog-head,
+body.light-theme #listingDialog .dialog-actions {
+  border-color: #e1e8e3;
+}
+
+body.light-theme #listingDialog #listingForm input:not([type="checkbox"]),
+body.light-theme #listingDialog #listingForm select:not(.vx-category-native),
+body.light-theme #listingDialog #listingForm textarea {
+  border-color: #d6ded8;
+  color: #18231f;
+  background: #ffffff;
+}
+
+body.light-theme #listingDialog #listingForm select option {
+  color: #18231f !important;
+  background-color: #ffffff !important;
+}
+
+body.light-theme #listingDialog #listingForm input::placeholder,
+body.light-theme #listingDialog #listingForm textarea::placeholder,
+body.light-theme #listingDialog .hint {
+  color: #68756e;
+}
+
+body.light-theme #listingDialog .close-button {
+  border-color: #dce5de;
+  color: #34443b;
+  background: #ffffff;
+}
+
+body.light-theme #listingDialog form {
+  scrollbar-color: #aebbb3 #eef2ef;
+}
+
+@media (max-width: 560px) {
+  #listingDialog {
+    width: calc(100vw - 16px);
+    max-width: none;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 18px;
+  }
+
+  #listingDialog form {
+    max-height: calc(100vh - 18px);
+    max-height: calc(100dvh - 18px);
+    padding: 16px;
+  }
+
+  #listingDialog .dialog-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  #listingDialog .full {
+    grid-column: auto;
+  }
+
+  #listingDialog .dialog-head {
+    margin-bottom: 16px;
+  }
+
+  #listingDialog .dialog-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #listingDialog .dialog-actions button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #listingDialog * {
+    transition: none !important;
+  }
+}
+</style>
 </head>
 <style>
 #filterRooms option,
