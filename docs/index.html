@@ -1045,14 +1045,14 @@ body.light-theme #listingDialog form {
 
       <div class="filters">
 
-        <label class="field">
+        <div class="field vx-sort-field">
   <span>Сортировка</span>
   <select id="priceSort">
     <option value="default">Обычный порядок</option>
     <option value="price-asc">Сначала дешевле</option>
     <option value="price-desc">Сначала дороже</option>
   </select>
-</label>
+</div>
         <label class="field">
           <span>Что ищете?</span>
           <input id="query" type="search" placeholder="Должность, квартира, питомец...">
@@ -2483,5 +2483,6 @@ if (roomsFilterPicker) {
   <script src="./pwa.js?v=1" defer></script>
   <script src="./listing-edit.js?v=2" defer></script>
   <script src="./listing-select-picker.js?v=1" defer></script>
+  <script src="./sort-select-picker.js?v=1" defer></script>
 </body>
 </html>
