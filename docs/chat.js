@@ -525,11 +525,13 @@ let notificationChannelUserId = null;
 
     const text = notice.querySelector("[data-chat-listing-note-text]");
     const button = notice.querySelector("[data-chat-login-from-form]");
+    const saveLocalButton = notice.querySelector("[data-chat-save-local]");
 
     if (currentSession) {
       text.textContent =
         "Вы вошли. Объявление будет опубликовано на сервере; сообщения останутся внутри приложения. Фотографии пока не загружаются в Supabase.";
       button.hidden = true;
+      saveLocalButton.hidden = true;
     } else {
       text.textContent =
         "Без входа объявление сохраняется только на этом устройстве. Войдите, чтобы опубликовать его для всех и пользоваться чатом.";
@@ -1287,6 +1289,7 @@ let notificationChannelUserId = null;
       <span data-chat-listing-note-text></span>
       <br>
       <button type="button" data-chat-login-from-form>Войти или создать аккаунт</button>
+      <button type="submit" class="vx-chat-secondary" data-chat-save-local hidden>Сохранить только в этом браузере</button>
     `;
     listingForm.append(notice);
 
@@ -1329,7 +1332,19 @@ let notificationChannelUserId = null;
       if (listingForm.dataset.vxListingEditing === "true") {
         return;
       }
-      if (!currentSession) return;
+      if (event.submitter === notice.querySelector("[data-chat-save-local]")) {
+        return;
+      }
+      if (!currentSession) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        notice.querySelector("[data-chat-listing-note-text]").textContent =
+          "Объявления без входа сохраняются только в этом браузере. "
+          + "Войдите, чтобы опубликовать объявление на сервере.";
+        notice.querySelector("[data-chat-login-from-form]").hidden = false;
+        notice.querySelector("[data-chat-save-local]").hidden = false;
+        return;
+      }
 
       event.preventDefault();
       event.stopImmediatePropagation();
