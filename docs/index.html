@@ -396,6 +396,47 @@
     }
 
     .price { font-weight: 750; }
+
+    #listingForm .vx-sale-check { width:fit-content; cursor:pointer; }
+    #listingDialog #listingForm .vx-sale-check > span {
+      display:flex; align-items:center; gap:10px;
+      min-height:42px; padding:0 14px;
+      background:#18c99710; border:1px solid #18c99755;
+      border-radius:11px;
+    }
+    #listingDialog #listingForm .vx-sale-check input {
+      width:16px; height:16px; margin:0; flex:none;
+    }
+
+    .vx-sale-price {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 3px 8px;
+    }
+    .vx-sale-price-old {
+      color: var(--muted);
+      font-size: .88em;
+      font-weight: 500;
+    }
+    .vx-sale-price-arrow {
+      color: var(--muted);
+      font-size: .85em;
+    }
+    .vx-sale-price-current {
+      color: var(--green);
+      font-weight: 800;
+    }
+    .vx-sale-price-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #fff;
+      background: #c43232;
+      font-size: .75em;
+      font-weight: 800;
+      white-space: nowrap;
+    }
     .contact-link { color: var(--green); font-weight: 750; text-decoration: none; }
 
     .empty {
@@ -1528,9 +1569,16 @@ body.light-theme .site-update time { color: #557b62; }
           <textarea name="description" required maxlength="600" placeholder="Добавьте подробности"></textarea>
         </label>
 
+        <label class="field full vx-sale-check vx-category-field" data-category-field="sales" data-category-edit-only="true" hidden>
+          <span><input type="checkbox" name="hasDiscount"> Добавить скидку</span>
+        </label>
         <label class="field">
           <span id="listingPriceLabel">Зарплата</span>
-          <input name="price" maxlength="50" placeholder="Необязательно">
+          <input name="price" maxlength="50" autocomplete="off" placeholder="Необязательно">
+        </label>
+        <label class="field vx-category-field" data-category-field="sales" data-category-edit-only="true" data-category-discount-only="true" hidden>
+          <span>Цена до скидки</span>
+          <input name="originalPrice" maxlength="50" autocomplete="off" placeholder="Например, 12 000 ₽">
         </label>
         <div class="field vx-category-field" data-category-field="housing" hidden>
           <span>Комнаты</span>
@@ -1848,16 +1896,107 @@ body.light-theme .site-update time { color: #557b62; }
           <p class="description">${escapeHTML(cardDescription)}</p>
                     ${highlightsBlock}
           <div class="card-bottom">
-            <span class="price">${escapeHTML(item.price || "")}</span>
+            <span class="price">${priceMarkup(item)}</span>
             ${contact}
           </div>
         </article>
       `;
     }
 
+    function salePriceParts(value) {
+      const raw = String(value || "").trim();
+      const match = raw.match(/^(.*?)\s+\(было:\s*([\s\S]*?)\)\s*$/i);
+      return match
+        ? { current: match[1].trim(), original: match[2].trim() }
+        : { current: raw, original: "" };
+    }
+
+    function salePriceAmount(value) {
+      let compact = String(value || "")
+        .replace(/\s/g, "")
+        .replace(/[^\d.,-]/g, "");
+      if (!/[0-9]/.test(compact)) return NaN;
+
+      const commaCount = (compact.match(/,/g) || []).length;
+      const dotCount = (compact.match(/\./g) || []).length;
+
+      if (commaCount && dotCount) {
+        if (compact.lastIndexOf(",") > compact.lastIndexOf(".")) {
+          compact = compact.replace(/\./g, "").replace(/,/g, ".");
+        } else {
+          compact = compact.replace(/,/g, "");
+        }
+      } else if (commaCount) {
+        if (commaCount > 1 || /,\d{3}$/.test(compact)) {
+          compact = compact.replace(/,/g, "");
+        } else {
+          compact = compact.replace(",", ".");
+        }
+      } else if (dotCount > 1 || /\.\d{3}$/.test(compact)) {
+        compact = compact.replace(/\./g, "");
+      }
+
+      const parsed = Number(compact);
+      return Number.isFinite(parsed) && parsed >= 0 ? parsed : NaN;
+    }
+
+    function makeStoredSalePrice(currentValue, originalValue) {
+      const current = String(currentValue || "").trim();
+      const original = String(originalValue || "").trim();
+      if (!original) return current;
+
+      const currentAmount = salePriceAmount(current);
+      const originalAmount = salePriceAmount(original);
+      if (
+        !Number.isFinite(currentAmount) ||
+        !Number.isFinite(originalAmount) ||
+        currentAmount <= 0 ||
+        originalAmount <= currentAmount
+      ) return null;
+
+      return `${current} (было: ${original})`;
+    }
+
+    function priceMarkup(item) {
+      const raw = String(item.price || "");
+      if (item.category !== "sales") return escapeHTML(raw);
+
+      const parts = salePriceParts(raw);
+      if (!parts.original) return escapeHTML(parts.current);
+
+      const currentAmount = salePriceAmount(parts.current);
+      const originalAmount = salePriceAmount(parts.original);
+      if (
+        !Number.isFinite(currentAmount) ||
+        !Number.isFinite(originalAmount) ||
+        currentAmount <= 0 ||
+        originalAmount <= currentAmount
+      ) return escapeHTML(raw);
+
+      const discount = Math.max(
+        1,
+        Math.round((originalAmount - currentAmount) / originalAmount * 100)
+      );
+
+      return `
+        <span class="vx-sale-price">
+          <s class="vx-sale-price-old">${escapeHTML(parts.original)}</s>
+          <span class="vx-sale-price-arrow" aria-hidden="true">→</span>
+          <strong class="vx-sale-price-current">${escapeHTML(parts.current)}</strong>
+          <span class="vx-sale-price-badge">−${discount}%</span>
+        </span>
+      `;
+    }
+
+    window.VORTEX_SALE_PRICE = {
+      parse: salePriceParts,
+      format: makeStoredSalePrice
+    };
+
     function render() {
-          function priceValue(value) {
-      const raw = String(value || "");
+          function priceValue(value, category) {
+      const price = category === "sales" ? salePriceParts(value).current : value;
+      const raw = String(price || "");
       if (raw.includes("₽") && !/[0-9]/.test(raw)) return Infinity;
       if (/договор|бесплатно|обмен/i.test(raw) && !/[0-9]/.test(raw)) return Infinity;
       const digits = raw.replace(/\s/g, "").replace(/[^\d.,-]/g, "");
@@ -1902,7 +2041,7 @@ const filtered = listings.filter(item => {
     item.title,
     item.description,
     item.location,
-    item.price,
+    item.category === "sales" ? salePriceParts(item.price).current : item.price,
     categoryLabels[item.category]
   ].join(" ").toLocaleLowerCase("ru");
 
@@ -1929,7 +2068,7 @@ const filtered = listings.filter(item => {
       const priceDescending = priceSort === "price-desc";
 
       const ordered = filtered
-        .map((item, index) => ({ item, index, price: priceValue(item.price) }))
+        .map((item, index) => ({ item, index, price: priceValue(item.price, item.category) }))
         .sort((a, b) => {
           if (priceSort === "price-asc" || priceDescending) {
             const aHasPrice = a.price !== Infinity;
@@ -1978,20 +2117,38 @@ const filtered = listings.filter(item => {
 
     function updateCategoryFormFields() {
       const selectedCategory = listingCategory.value;
+      const discountToggle = form.elements.namedItem("hasDiscount");
+      const hasDiscount =
+        selectedCategory === "sales"
+        && form.dataset.vxListingEditing === "true"
+        && discountToggle?.checked === true;
       const priceCopy = {
         jobs: ["Зарплата", "Например, 120 000 ₽/мес."],
         housing: ["Стоимость жилья / аренды", "Например, 35 000 ₽/мес. или 4 500 000 ₽"],
         pets: ["Стоимость / условия передачи", "Бесплатно или, например, 5 000 ₽"],
-        sales: ["Цена товара", "Например, 12 000 ₽"]
+        sales: [
+          hasDiscount ? "Цена со скидкой" : "Цена товара",
+          hasDiscount ? "Например, 9 000 ₽" : "Например, 12 000 ₽"
+        ]
       }[selectedCategory] || ["Стоимость", "Необязательно"];
 
       const priceLabel = form.querySelector("#listingPriceLabel");
       const priceInput = form.querySelector('[name="price"]');
 
+      const originalPriceInput = form.elements.namedItem("originalPrice");
       if (priceLabel) priceLabel.textContent = priceCopy[0];
-      if (priceInput) priceInput.placeholder = priceCopy[1];
+      if (priceInput) {
+        priceInput.placeholder = priceCopy[1];
+        priceInput.required = hasDiscount;
+      }
+      if (originalPriceInput) originalPriceInput.required = hasDiscount;
       categoryFormFields.forEach(field => {
-        const isVisible = field.dataset.categoryField === selectedCategory;
+        const isEditOnly = field.dataset.categoryEditOnly === "true";
+        const isDiscountOnly =
+          field.dataset.categoryDiscountOnly === "true";
+        const isVisible = field.dataset.categoryField === selectedCategory
+          && (!isEditOnly || form.dataset.vxListingEditing === "true")
+          && (!isDiscountOnly || hasDiscount);
         field.hidden = !isVisible;
 
                 if (!isVisible) {
@@ -2004,7 +2161,30 @@ const filtered = listings.filter(item => {
       });
     }
 
+    const saleDiscountToggle = form.elements.namedItem("hasDiscount");
+    saleDiscountToggle?.addEventListener("change", () => {
+      const priceInput = form.elements.namedItem("price");
+      const originalPriceInput = form.elements.namedItem("originalPrice");
+
+      if (saleDiscountToggle.checked) {
+        if (priceInput && originalPriceInput && !originalPriceInput.value.trim()) {
+          originalPriceInput.value = priceInput.value.trim();
+          priceInput.value = "";
+        }
+      } else {
+        if (priceInput && originalPriceInput && originalPriceInput.value.trim()) {
+          priceInput.value = originalPriceInput.value.trim();
+        }
+        if (originalPriceInput) originalPriceInput.value = "";
+      }
+      updateCategoryFormFields();
+    });
+
     listingCategory.addEventListener("change", updateCategoryFormFields);
+    form.elements.namedItem("originalPrice")?.addEventListener(
+      "input",
+      updateCategoryFormFields
+    );
     form.addEventListener("reset", () => {
       setTimeout(updateCategoryFormFields, 0);
     });
@@ -2528,7 +2708,7 @@ if (roomsFilterPicker) {
   <script src="./listing-details.js?v=2" defer></script>
   <script src="./push.js?v=2" defer></script>
   <script src="./pwa.js?v=1" defer></script>
-  <script src="./listing-edit.js?v=2" defer></script>
+  <script src="./listing-edit.js?v=4" defer></script>
   <script src="./listing-select-picker.js?v=1" defer></script>
   <script src="./sort-select-picker.js?v=1" defer></script>
   <script src="./site-news.js?v=1" defer></script>

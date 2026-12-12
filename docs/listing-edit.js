@@ -185,6 +185,25 @@
         }
       }
 
+      const priceParts = window.VORTEX_SALE_PRICE?.parse(listing.price) || {
+        current: listing.price == null ? "" : String(listing.price),
+        original: ""
+      };
+      const currentPriceField = form.elements.namedItem("price");
+      if (currentPriceField) currentPriceField.value = priceParts.current;
+      const discountToggle = form.elements.namedItem("hasDiscount");
+      if (discountToggle) {
+        discountToggle.checked =
+          listing.category === "sales" && Boolean(priceParts.original);
+      }
+      const originalPriceField = form.elements.namedItem("originalPrice");
+      if (originalPriceField) {
+        originalPriceField.value =
+          listing.category === "sales" ? priceParts.original : "";
+        originalPriceField.dispatchEvent(
+          new Event("input", { bubbles: true })
+        );
+      }
       const highlights = new Set(
         Array.isArray(listing.highlights) ? listing.highlights : []
       );
@@ -277,12 +296,39 @@
     }
 
     const imageData = get("image");
+    let storedPrice = get("price");
+
+    if (
+      category === "sales" &&
+      form.elements.namedItem("hasDiscount")?.checked === true
+    ) {
+      const originalPrice = get("originalPrice");
+      if (originalPrice) {
+        const formatSalePrice = window.VORTEX_SALE_PRICE?.format;
+        const discountedPrice =
+          typeof formatSalePrice === "function"
+            ? formatSalePrice(storedPrice, originalPrice)
+            : null;
+
+        if (discountedPrice === null) {
+          if (noticeText) {
+            noticeText.textContent =
+              "Укажи обе цены числами; цена до скидки должна быть выше текущей.";
+          }
+          form.elements.namedItem("price")?.focus();
+          return;
+        }
+
+        storedPrice = discountedPrice;
+      }
+    }
+
     const patch = {
       category,
       location: get("location"),
       title: get("title"),
       description: get("description"),
-      price: get("price"),
+      price: storedPrice,
       contact: get("contact"),
       highlights: data.getAll("highlights"),
       rooms: category === "housing" ? (get("rooms") || null) : null,
