@@ -1013,6 +1013,11 @@ body.light-theme #listingDialog form {
   z-index: 40;
 }
 
+/* Открытая сортировка должна перекрывать следующие фильтры. */
+.filters .vx-sort-picker.is-open {
+  z-index: 60 !important;
+}
+
 .filters .vx-category-picker .vx-category-menu {
   position: absolute;
   top: calc(100% + 8px);
