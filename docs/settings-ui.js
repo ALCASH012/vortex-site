@@ -199,6 +199,136 @@
       #vx-dialog .vx-glass-theme { flex-direction:column; gap:2px; font-size:9px; }
     }
   `;
+  style.textContent += `
+    /* Палитра настроек по референсу */
+    #vx-dialog {
+      border-color:#243b50;
+      color:#edf6fb;
+      background:linear-gradient(145deg,#101d2a,#09141f);
+      box-shadow:0 30px 100px #000a,inset 0 1px 1px #ffffff12;
+    }
+    #vx-dialog::backdrop { background:#020812df; backdrop-filter:blur(7px); }
+    #vx-dialog button:focus-visible,
+    #vx-dialog input:focus-visible,
+    #vx-dialog select:focus-visible { outline-color:#13b9e8; }
+    .vx-glass-sidebar {
+      border-color:#1e3549;
+      background:linear-gradient(180deg,#102131,#0b1722);
+    }
+    .vx-glass-icon {
+      border-color:#24516b; color:#28c7f3; background:#0b2537;
+    }
+    .vx-glass-eyebrow { color:#32c8f5; }
+    .vx-glass-tab-icon { border-color:#294155; background:#102133; }
+    #vx-dialog .vx-glass-tab { color:#c7d6e3; }
+    #vx-dialog .vx-glass-tab[aria-selected="true"] {
+      color:#39cafa; border-color:#13b4e244;
+      background:linear-gradient(110deg,#12b7ec25,#12b7ec09);
+    }
+    #vx-dialog .vx-glass-card {
+      border-color:#20384d;
+      background:linear-gradient(145deg,#112537,#0c1b28);
+    }
+    #vx-dialog .vx-glass-row {
+      border-color:#20384d; background:#0e2030;
+    }
+    #vx-dialog .vx-glass-control {
+      color:#edf6fb; border-color:#29445a; background:#0a1926;
+    }
+    #vx-dialog .vx-glass-control option {
+      color:#edf6fb; background:#0a1926;
+    }
+    #vx-dialog .vx-glass-theme {
+      color:#c7d6e3; border-color:#294155; background:#102133;
+    }
+    #vx-dialog .vx-glass-theme[aria-checked="true"] {
+      color:#32c8f5; border-color:#13b9e8; background:#13b9e81a;
+    }
+    #vx-dialog .vx-glass-switch:checked {
+      border-color:#08b5e5; background:#08b5e5;
+    }
+    #vx-dialog #vx-save { color:#061722; background:#08b5e5; }
+
+    body.light-theme #vx-dialog {
+      color:#172b3b; border-color:#d7e4ec;
+      background:linear-gradient(145deg,#fff,#f3f8fb);
+    }
+    body.light-theme #vx-dialog .vx-glass-sidebar {
+      border-color:#dbe6ee; background:#f2f7fa;
+    }
+    body.light-theme #vx-dialog .vx-glass-icon {
+      color:#087eaf; border-color:#d5e4ed; background:#fff;
+    }
+    body.light-theme #vx-dialog .vx-glass-eyebrow { color:#087eaf; }
+    body.light-theme #vx-dialog .vx-glass-card,
+    body.light-theme #vx-dialog .vx-glass-row {
+      border-color:#dce6ed; background:#fff;
+    }
+    body.light-theme #vx-dialog .vx-glass-tab { color:#3b5365; }
+    body.light-theme #vx-dialog .vx-glass-tab[aria-selected="true"] {
+      color:#007cae; border-color:#abdff0;
+      background:linear-gradient(110deg,#08aade16,#08aade08);
+    }
+    body.light-theme #vx-dialog .vx-glass-control {
+      color:#172b3b; border-color:#d4e1e8; background:#fff;
+    }
+    body.light-theme #vx-dialog .vx-glass-control option {
+      color:#172b3b; background:#fff;
+    }
+    body.light-theme #vx-dialog .vx-glass-theme {
+      color:#344d5d; border-color:#d5e2e9; background:#fff;
+    }
+    body.light-theme #vx-dialog .vx-glass-theme[aria-checked="true"] {
+      color:#007caf; border-color:#159bc5; background:#e8f8fc;
+    }
+    body.light-theme #vx-dialog .vx-glass-switch:not(:checked) {
+      border-color:#c5d1d9; background:#e0e6eb;
+    }
+    body.light-theme #vx-dialog .vx-glass-switch::before {
+      background:#fff;
+    }
+    body.light-theme #vx-dialog .vx-glass-danger {
+      color:#bf2937; border-color:#e7a4aa; background:#fff5f5;
+    }
+    body.light-theme #vx-dialog .vx-glass-reset,
+    body.light-theme #vx-dialog .vx-glass-close {
+      color:#344d5d; border-color:#d5e2e9; background:#fff;
+    }
+    body.light-theme #vx-dialog .vx-glass-header p,
+    body.light-theme #vx-dialog .vx-glass-hint,
+    body.light-theme #vx-dialog .vx-note { color:#647889; }
+    body.light-theme #vx-dialog .vx-glass-footer { border-color:#dbe6ed; }
+    body.light-theme #vx-dialog #vx-save { color:#fff; background:#087eae; }
+
+    @media(max-width:760px) {
+      #vx-dialog {
+        width:calc(100vw - 12px);
+        height:calc(100dvh - 12px);
+        max-height:calc(100dvh - 12px);
+        border-radius:16px;
+      }
+      .vx-glass-content { overscroll-behavior:contain; }
+      .vx-glass-tabs {
+        scrollbar-width:none; scroll-snap-type:x proximity;
+      }
+      .vx-glass-tabs::-webkit-scrollbar { display:none; }
+      #vx-dialog .vx-glass-tab {
+        scroll-snap-align:start; white-space:nowrap;
+      }
+      .vx-glass-footer {
+        padding-bottom:calc(12px + env(safe-area-inset-bottom));
+      }
+    }
+    @media(max-width:400px) {
+      .vx-glass-header { padding-left:11px; padding-right:11px; }
+      .vx-glass-content { padding-left:10px; padding-right:10px; }
+      #vx-dialog .vx-glass-tab { gap:4px; padding:5px 7px; }
+      #vx-dialog .vx-glass-card { padding:12px; }
+      .vx-glass-footer .vx-note { flex:1; min-width:0; }
+      #vx-dialog #vx-save { min-width:108px; }
+    }
+
+  `;
   document.head.append(style);
 
   const make = (tag, className, text) => {
@@ -365,8 +495,8 @@
   panels.listings.append(clearCard);
 
   panels.notifications.append(toggleRow(
-    "Предпочтение уведомлений",
-    "Системные уведомления о новых сообщениях работают, пока Вортекс открыт в этом браузере и выполнен вход; требуется разрешение браузера.",
+    "Push-уведомления",
+    "Push о новых сообщениях и звонках. Для получения нужны вход в аккаунт, поддержка push и разрешение браузера; доставка зависит от браузера и устройства.",
     controls.notifications
   ));
 
