@@ -70,16 +70,11 @@ highlights: Array.isArray(item.highlights) ? item.highlights : [],
       : "Соединение с Supabase работает. Общих объявлений пока нет.";
   }
 
-  function reportLoadError(error) {
+  window.VORTEX_RELOAD_LISTINGS = loadListings;
+
+  loadListings().catch(error => {
     console.error("Ошибка загрузки объявлений из Supabase:", error);
     status.textContent =
       "Не удалось загрузить объявления с сервера. Локальные объявления доступны.";
-    window.dispatchEvent(new Event("vortex:supabase-listings-error"));
-  }
-  window.VORTEX_RELOAD_LISTINGS = loadListings;
-  loadListings().catch(reportLoadError);
-  window.setInterval(() => {
-    if (document.visibilityState !== "visible") return;
-    loadListings().catch(reportLoadError);
-  }, 60_000);
+  });
 })();
