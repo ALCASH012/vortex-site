@@ -1,6 +1,6 @@
 "use strict";
 
-const VORTEX_PWA_CACHE = "vortex-pwa-static-v1";
+const VORTEX_PWA_CACHE = "vortex-pwa-static-v4";
 const VORTEX_PWA_BASE = new URL("/vortex-site/", self.location.origin);
 const VORTEX_PWA_INDEX = new URL("index.html", VORTEX_PWA_BASE).href;
 const VORTEX_PWA_STATIC = /\.(?:css|js|webmanifest|png|jpe?g|svg|ico|woff2?)$/i;
@@ -11,7 +11,7 @@ self.addEventListener("install", event => {
     new URL("manifest.webmanifest", VORTEX_PWA_BASE).href,
     new URL("icons/vortex-192.png", VORTEX_PWA_BASE).href,
     new URL("icons/vortex-512.png", VORTEX_PWA_BASE).href,
-    new URL("vortex-logo.jpg", VORTEX_PWA_BASE).href
+    new URL("vortex-logo.png", VORTEX_PWA_BASE).href
   ])));
 });
 
