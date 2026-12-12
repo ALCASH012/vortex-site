@@ -4,11 +4,18 @@
   const nav = document.getElementById("vortex-mobile-nav");
   if (!nav || document.getElementById("vx-mobile-more-menu")) return;
 
-  const primary = new Set(
-    ["home", "search", "pets", "profile"]
-      .map(action => nav.querySelector(`:scope > [data-vortex-action="${action}"]`))
-      .filter(Boolean)
-  );
+  const home = nav.querySelector(':scope > [data-vortex-action="home"]');
+  const profile = nav.querySelector(':scope > [data-vortex-action="profile"]');
+  const vihor = nav.querySelector("#vx-vihor-trigger-mobile");
+
+  // Эти ярлыки больше не входят в нижнюю панель или меню «Ещё».
+  for (const action of ["search", "pets", "add"]) {
+    nav.querySelectorAll(`:scope > [data-vortex-action="${action}"]`)
+      .forEach(button => button.remove());
+  }
+
+  if (vihor) vihor.dataset.vortexAction = "vihor";
+  const primary = new Set([home, profile, vihor].filter(Boolean));
 
   const more = document.createElement("button");
   more.type = "button";
@@ -24,33 +31,20 @@
   menu.setAttribute("role", "group");
   menu.setAttribute("aria-label", "Дополнительные разделы");
 
-  let add = nav.querySelector(':scope > [data-vortex-action="add"]');
-  if (!add) {
-    add = document.createElement("button");
-    add.type = "button";
-    add.dataset.vortexAction = "add";
-    add.innerHTML = '<span aria-hidden="true">＋</span><small>Подать</small>';
-    add.addEventListener("click", () => {
-      document.getElementById("openDialog")?.click();
-    });
-  }
-
   const selectors = [
     '[data-vortex-action="favorites"]',
     '[data-vortex-action="subscriptions"]',
     '[data-vortex-action="settings"]',
-    ".vx-support-mobile",
-    "#vx-vihor-trigger-mobile"
+    ".vx-support-mobile"
   ];
   const moved = new Set();
 
-  for (const item of [add, ...selectors.map(selector => nav.querySelector(selector))]) {
+  for (const item of selectors.map(selector => nav.querySelector(selector))) {
     if (item && !primary.has(item) && !moved.has(item)) {
       menu.append(item);
       moved.add(item);
     }
   }
-
   for (const item of [...nav.children]) {
     if (item.matches("button, a") && !primary.has(item) && !moved.has(item)) {
       menu.append(item);
@@ -59,25 +53,41 @@
   }
 
   const chatLaunch = document.querySelector(".vx-chat-launch");
+  let chatButton = null;
   if (chatLaunch) {
-    const chat = document.createElement("button");
-    chat.type = "button";
-    chat.className = "vx-mobile-more-chat";
-    chat.setAttribute("aria-label", "Открыть сообщения ВОРТЕКС");
-    chat.setAttribute("aria-haspopup", "dialog");
-    chat.setAttribute("aria-controls", "vx-chat-dialog");
-    chat.innerHTML = '<span aria-hidden="true">✉</span><small>Сообщения</small>';
-    chat.addEventListener("click", () => chatLaunch.click());
-    menu.append(chat);
+    chatButton = document.createElement("button");
+    chatButton.type = "button";
+    chatButton.className = "vx-mobile-nav-messages";
+    chatButton.dataset.vortexAction = "messages";
+    chatButton.setAttribute("aria-label", "Открыть сообщения ВОРТЕКС");
+    chatButton.setAttribute("aria-haspopup", "dialog");
+    chatButton.setAttribute("aria-controls", "vx-chat-dialog");
+    chatButton.innerHTML =
+      '<span aria-hidden="true">✉</span><small>Сообщения</small>';
+    chatButton.addEventListener("click", () => chatLaunch.click());
   }
 
   nav.append(more, menu);
+  if (chatButton) nav.insertBefore(chatButton, profile || more);
+  if (vihor) nav.insertBefore(vihor, chatButton || profile || more);
 
   function closeMenu(keepMoreActive = false) {
     menu.hidden = true;
     more.setAttribute("aria-expanded", "false");
     more.classList.toggle("active", keepMoreActive);
   }
+  function activatePrimaryAction(button) {
+    const profilePage = document.getElementById("vx-profile-page");
+    if (profilePage && !profilePage.hidden) {
+      document.getElementById("vx-profile-back")?.click();
+    }
+    nav.querySelectorAll(":scope > button").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+    closeMenu();
+  }
+  vihor?.addEventListener("click", () => activatePrimaryAction(vihor));
+  chatButton?.addEventListener("click", () => activatePrimaryAction(chatButton));
 
   more.addEventListener("click", () => {
     const opening = menu.hidden;
@@ -135,10 +145,7 @@
         flex-wrap: nowrap !important;
         overflow: visible !important;
       }
-      #vortex-mobile-nav > button[data-vortex-action="home"],
-      #vortex-mobile-nav > button[data-vortex-action="search"],
-      #vortex-mobile-nav > button[data-vortex-action="pets"],
-      #vortex-mobile-nav > button[data-vortex-action="profile"],
+      #vortex-mobile-nav > button[data-vortex-action],
       #vortex-mobile-nav > button[data-vx-more-toggle] {
         box-sizing: border-box !important;
         flex: 1 1 0 !important;
@@ -157,11 +164,42 @@
         border-radius: 14px !important;
         background: transparent !important;
       }
-      #vortex-mobile-nav > button[data-vortex-action="home"] > small,
-      #vortex-mobile-nav > button[data-vortex-action="search"] > small,
-      #vortex-mobile-nav > button[data-vortex-action="pets"] > small,
-      #vortex-mobile-nav > button[data-vortex-action="profile"] > small,
+      #vortex-mobile-nav > button[data-vortex-action] > small,
       #vortex-mobile-nav > button[data-vx-more-toggle] > small {
+        display: block !important;
+        font-size: 9px !important;
+        line-height: 1.1 !important;
+        white-space: nowrap !important;
+      }
+      #vortex-mobile-nav > .vx-vihor-nav-trigger {
+        position: static !important;
+        inset: auto !important;
+        transform: none !important;
+        z-index: auto !important;
+        box-sizing: border-box !important;
+        flex: 1 1 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 60px !important;
+        min-height: 60px !important;
+        margin: 0 !important;
+        padding: 4px 1px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 2px !important;
+        border: 0 !important;
+        border-radius: 14px !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        font: inherit !important;
+      }
+      #vortex-mobile-nav > .vx-vihor-nav-trigger .vx-vihor-orb {
+        --orb-size: 23px !important;
+      }
+      #vortex-mobile-nav > .vx-vihor-nav-trigger .vx-vihor-nav-trigger-label {
         display: block !important;
         font-size: 9px !important;
         line-height: 1.1 !important;
