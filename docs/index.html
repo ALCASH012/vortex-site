@@ -1420,6 +1420,22 @@ body.light-theme .site-update time { color: #557b62; }
         </article>
       </div>
     </section>
+    <section class="site-updates latest-listings"
+             aria-labelledby="latestListingsTitle">
+      <div class="site-updates__heading">
+        <div class="eyebrow">Свежие предложения</div>
+        <h2 id="latestListingsTitle">Новые объявления</h2>
+        <p class="site-updates__intro">
+          Пять последних объявлений, опубликованных на сервере.
+          Список обновляется примерно раз в минуту.
+        </p>
+      </div>
+      <div class="cards latest-listings__cards"
+           id="latestListingsCards" aria-live="polite"></div>
+      <p class="site-updates__intro" id="latestListingsEmpty" role="status">
+        Подключаемся к серверу…
+      </p>
+    </section>
     <section>
       <div class="section-head">
         <div>
@@ -1748,6 +1764,7 @@ body.light-theme .site-update time { color: #557b62; }
     let listings = readListings();
 
     let remoteListings = [];
+    let serverListings = [];
 
     function listingFeedKey(item) {
       return JSON.stringify([
@@ -1762,6 +1779,7 @@ body.light-theme .site-update time { color: #557b62; }
       const received = Array.isArray(event.detail?.listings)
         ? event.detail.listings
         : [];
+      serverListings = received;
       const localListings = readListings();
       const localKeys = new Set(localListings.map(listingFeedKey));
 
@@ -1770,7 +1788,17 @@ body.light-theme .site-update time { color: #557b62; }
       );
       listings = [...localListings, ...remoteListings];
       render();
+      renderLatestListings();
     });
+    window.addEventListener("vortex:supabase-listings-error", () => {
+      const empty = document.getElementById("latestListingsEmpty");
+      if (empty && !serverListings.length) {
+        empty.textContent =
+          "Не удалось загрузить новые объявления с сервера. "
+          + "Попробуйте обновить страницу.";
+      }
+    });
+
 
 
     function escapeHTML(value) {
@@ -1846,6 +1874,29 @@ body.light-theme .site-update time { color: #557b62; }
           </div>
         </article>
       `;
+    }
+
+    function renderLatestListings() {
+      const cards = document.getElementById("latestListingsCards");
+      const empty = document.getElementById("latestListingsEmpty");
+      if (!cards || !empty) return;
+
+      const latest = serverListings
+        .slice()
+        .sort((a, b) => {
+          const timeA = Date.parse(a?.createdAt || "");
+          const timeB = Date.parse(b?.createdAt || "");
+          return (Number.isFinite(timeB) ? timeB : 0)
+            - (Number.isFinite(timeA) ? timeA : 0);
+        })
+        .slice(0, 5);
+
+      cards.innerHTML = latest.map(renderCard).join("");
+      empty.hidden = latest.length > 0;
+      if (!latest.length) {
+        empty.textContent =
+          "Пока нет объявлений, опубликованных на сервере.";
+      }
     }
 
     function render() {
@@ -2515,9 +2566,9 @@ if (roomsFilterPicker) {
   <script src="./usual-tools.js?v=1" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="./supabase-config.js?v=2" defer></script>
-  <script src="./supabase-read.js?v=4" defer></script>
+  <script src="./supabase-read.js?v=5" defer></script>
   <script src="./profile-cloud.js?v=2" defer></script>
-  <script src="./chat.js?v=13" defer></script>
+  <script src="./chat.js?v=14" defer></script>
   <script src="./profile-listing-limit.js?v=1" defer></script>
   <script src="./calls.js?v=6" defer></script>
   <script src="./listing-details.js?v=2" defer></script>

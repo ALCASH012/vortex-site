@@ -494,31 +494,31 @@ let notificationChannelUserId = null;
   }
 
   function updateCardButtons() {
-    if (!cardsRoot) return;
+    const roots = [
+      cardsRoot,
+      document.getElementById("latestListingsCards")
+    ].filter(Boolean);
 
-    cardsRoot.querySelectorAll(":scope > .card[data-vx-listing-id]").forEach(card => {
-      const listingId = card.dataset.vxListingId || "";
-      if (!UUID_RE.test(listingId)) return;
-
-      const ownerId = card.dataset.vxOwnerId || "";
-      const existing = card.querySelector(".vx-chat-listing-button");
-
-      if (currentSession?.user?.id && ownerId === currentSession.user.id) {
-        existing?.remove();
-        return;
-      }
-
-      if (existing) return;
-
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "vx-chat-listing-button";
-      button.textContent = "Написать в чат";
-      button.dataset.vxListingId = listingId;
-      card.append(button);
+    roots.forEach(root => {
+      root.querySelectorAll(":scope > .card[data-vx-listing-id]").forEach(card => {
+        const listingId = card.dataset.vxListingId || "";
+        if (!UUID_RE.test(listingId)) return;
+        const ownerId = card.dataset.vxOwnerId || "";
+        const existing = card.querySelector(".vx-chat-listing-button");
+        if (currentSession?.user?.id && ownerId === currentSession.user.id) {
+          existing?.remove();
+          return;
+        }
+        if (existing) return;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "vx-chat-listing-button";
+        button.textContent = "Написать в чат";
+        button.dataset.vxListingId = listingId;
+        card.append(button);
+      });
     });
   }
-
   function updateListingNotice() {
     const notice = document.getElementById("vx-chat-listing-note");
     if (!notice) return;
@@ -1250,7 +1250,7 @@ let notificationChannelUserId = null;
   });
 
   if (cardsRoot) {
-    cardsRoot.addEventListener("click", event => {
+    document.addEventListener("click", event => {
       const target = event.target instanceof Element ? event.target : null;
       const button = target?.closest(".vx-chat-listing-button");
       if (!button) return;
@@ -1275,6 +1275,11 @@ let notificationChannelUserId = null;
       }
     });
 
+    const latestCardsRoot = document.getElementById("latestListingsCards");
+    if (latestCardsRoot) {
+      new MutationObserver(updateCardButtons)
+        .observe(latestCardsRoot, { childList: true });
+    }
     new MutationObserver(updateCardButtons)
       .observe(cardsRoot, { childList: true });
 
