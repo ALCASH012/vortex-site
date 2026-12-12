@@ -722,7 +722,7 @@
       intro.hidden = seen;
       content.hidden = !seen;
       dialog.showModal();
-      if (voiceEnabled && !seen) playVoice("intro");
+      if (voiceEnabled) playVoice("intro");
       requestAnimationFrame(() => (seen ? closeButton : startButton).focus());
     });
   });
