@@ -973,6 +973,8 @@ body.light-theme #listingDialog form {
   }
 }
 </style>
+
+
 </head>
 <style>
 #filterRooms option,
@@ -2527,5 +2529,89 @@ if (roomsFilterPicker) {
   <script src="./listing-select-picker.js?v=1" defer></script>
   <script src="./sort-select-picker.js?v=1" defer></script>
   <script src="./site-news.js?v=1" defer></script>
+<style id="vx-mobile-card-layout">
+@media (max-width: 760px) {
+  html body #cards.cards {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    align-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding-bottom: 8px !important;
+    scroll-snap-type: none !important;
+  }
+  html body #cards.cards > .card {
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    flex: 0 0 calc(50% - 4px) !important;
+    width: calc(50% - 4px) !important;
+    max-width: calc(50% - 4px) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+  }
+  #cards > .card::before {
+    box-sizing: border-box !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+    aspect-ratio: 6 / 5 !important;
+  }
+  #cards > .card.has-custom-image::before {
+    display: none !important;
+  }
+  #cards > .card > .card-image {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+    aspect-ratio: 6 / 5 !important;
+    object-fit: cover !important;
+  }
+  #cards > .card h3 {
+    margin: 8px 9px 4px !important;
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+  }
+  #cards > .card .description {
+    margin: 0 9px 6px !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+  }
+  #cards > .card .card-bottom {
+    margin: auto 9px 9px !important;
+    padding: 7px 0 9px !important;
+    gap: 6px !important;
+  }
+  #cards > .card .vx-card-highlights {
+    display: none !important;
+  }
+  #cards > .card .price {
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+  }
+}
+</style>
+
+
 </body>
 </html>
