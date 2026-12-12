@@ -604,6 +604,11 @@
   const voicePreferenceKey = "vortex-vihor-voice-v1";
   const voiceFiles = Object.freeze({
     intro: "./audio/vihor/robotized/intro-sir.mp3",
+    greeting1: "./audio/vihor/robotized/greeting-01.mp3",
+    greeting2: "./audio/vihor/robotized/greeting-02.mp3",
+    greeting3: "./audio/vihor/robotized/greeting-03.mp3",
+    greeting4: "./audio/vihor/robotized/greeting-04.mp3",
+    greeting5: "./audio/vihor/robotized/greeting-05.mp3",
     account: "./audio/vihor/robotized/account-sir.mp3",
     message: "./audio/vihor/robotized/message-sir.mp3",
     clear: "./audio/vihor/robotized/clear-sir.mp3",
@@ -611,6 +616,17 @@
     find: "./audio/vihor/robotized/find-sir.mp3",
     manage: "./audio/vihor/robotized/manage-sir-v2.mp3"
   });
+  const greetingKeys = Object.freeze([
+    "intro", "greeting1", "greeting2", "greeting3",
+    "greeting4", "greeting5"
+  ]);
+  let lastGreetingKey = "";
+  function randomGreetingKey() {
+    const candidates = greetingKeys.filter(key => key !== lastGreetingKey);
+    const selected = candidates[Math.floor(Math.random() * candidates.length)];
+    lastGreetingKey = selected;
+    return selected;
+  }
   const voiceAudio =
     typeof window.Audio === "function" ? new window.Audio() : null;
   const voiceSupported = Boolean(
@@ -708,7 +724,7 @@
     if (!voiceEnabled) {
       stopSpeaking();
     } else if (!intro.hidden) {
-      playVoice("intro");
+      playVoice(randomGreetingKey());
     } else {
       playCurrentAnswer();
     }
@@ -722,7 +738,7 @@
       intro.hidden = seen;
       content.hidden = !seen;
       dialog.showModal();
-      if (voiceEnabled) playVoice("intro");
+      if (voiceEnabled) playVoice(randomGreetingKey());
       requestAnimationFrame(() => (seen ? closeButton : startButton).focus());
     });
   });
