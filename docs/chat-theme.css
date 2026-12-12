@@ -1,5 +1,31 @@
 /* Тёмное оформление чата ВОРТЕКС */
-body .vx-chat-launch { color:#fff; border-color:#333; background:#171717; }
+body .vx-chat-launch {
+  color:#f3f0e9;
+  border-color:rgba(255,255,255,.17);
+  border-radius:13px;
+  background:#262c31;
+  box-shadow:0 8px 24px rgba(0,0,0,.30);
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+body .vx-chat-launch:hover {
+  border-color:rgba(255,255,255,.28);
+  background:#30363c;
+  transform:translateY(-1px);
+}
+body .vx-chat-launch:focus-visible {
+  outline:2px solid #f0e3c9;
+  outline-offset:3px;
+}
+body.light-theme .vx-chat-launch {
+  color:#18231f;
+  border-color:rgba(37,61,47,.17);
+  background:#f6f8f6;
+  box-shadow:0 8px 24px rgba(24,48,33,.14);
+}
+body.light-theme .vx-chat-launch:hover {
+  border-color:rgba(37,61,47,.26);
+  background:#e8efea;
+}
 
 #vx-chat-dialog .vx-chat-message {
   max-width:82%; padding:11px 14px; color:#f3f3f3;
