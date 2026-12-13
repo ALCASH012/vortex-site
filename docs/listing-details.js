@@ -22,6 +22,7 @@
     </section>
     <p class="vx-detail-dates" data-dates></p>
     <div class="vx-detail-contact" data-contact></div>
+    <button type="button" data-seller-profile hidden>Профиль продавца</button>
     <div class="vx-detail-actions" data-actions hidden>
       <button type="button" data-bump>⚡ Поднять объявление</button>
       <button type="button" data-delete>Удалить объявление</button>
@@ -205,6 +206,17 @@
         card.querySelector(".card-bottom .muted")?.textContent.trim()
         || "Связаться с автором можно через чат ВОРТЕКС.";
     }
+
+    const sellerProfileButton = $("[data-seller-profile]");
+    const sellerId = item?.ownerId ? String(item.ownerId) : "";
+    sellerProfileButton.hidden =
+      !sellerId || window.VORTEX_SELLER_REVIEWS_READY !== true;
+    sellerProfileButton.onclick = () => {
+      if (!sellerId) return;
+      window.dispatchEvent(new CustomEvent("vortex:open-seller-profile", {
+        detail: { sellerId }
+      }));
+    };
 
     const isOwner = Boolean(
       item && userId && String(item.ownerId) === String(userId)
