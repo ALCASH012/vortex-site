@@ -1,5 +1,12 @@
 (() => {
   "use strict";
+  window.VORTEX_LISTINGS_READY = false;
+  function signalListingsReady(success) {
+    window.VORTEX_LISTINGS_READY = true;
+    window.dispatchEvent(new CustomEvent("vortex:supabase-listings-ready", {
+      detail: { success }
+    }));
+  }
 
   const cardsRoot = document.getElementById("cards");
   const status = document.createElement("p");
@@ -20,6 +27,7 @@
     status.textContent =
       "Не удалось загрузить настройки Supabase. Локальные объявления доступны.";
     console.error("Supabase: не загружены конфигурация или библиотека.");
+    signalListingsReady(false);
     return;
   }
 
@@ -68,6 +76,7 @@ highlights: Array.isArray(item.highlights) ? item.highlights : [],
     status.textContent = listings.length
       ? `С сервера загружено общих объявлений: ${listings.length}.`
       : "Соединение с Supabase работает. Общих объявлений пока нет.";
+    signalListingsReady(true);
   }
 
   window.VORTEX_RELOAD_LISTINGS = loadListings;
@@ -76,5 +85,6 @@ highlights: Array.isArray(item.highlights) ? item.highlights : [],
     console.error("Ошибка загрузки объявлений из Supabase:", error);
     status.textContent =
       "Не удалось загрузить объявления с сервера. Локальные объявления доступны.";
+    signalListingsReady(false);
   });
 })();

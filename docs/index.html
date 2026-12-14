@@ -725,6 +725,7 @@ dialog form { color: var(--ink); }
   <link rel="stylesheet" href="./highlights.css?v=1">
   <link rel="stylesheet" href="./listing-details-theme.css?v=dialog-fix">
   <link rel="stylesheet" href="./seller-reviews.css?v=3">
+  <link rel="stylesheet" href="./loading-screen.css?v=5">
   <link rel="manifest" href="./manifest.webmanifest?v=2">
   <link rel="icon" type="image/png" href="./icons/vortex-192.png?v=3">
   <meta name="theme-color" content="#101316">
@@ -1094,6 +1095,17 @@ body.light-theme .site-update time { color: #557b62; }
 @media (max-width: 700px) { .site-updates__grid { grid-template-columns: 1fr; } }
 </style>
 <body>
+  <div id="vx-loading-screen" class="vx-loading-screen" aria-busy="true">
+    <img src="./vortex-loading-screen.png" alt="" aria-hidden="true"
+         width="952" height="1652" fetchpriority="high">
+    <div class="vx-loading-live" role="status">
+      <span class="vx-loading-message" data-loading-message>Загружаем объявления…</span>
+      <div class="vx-loading-progress" role="progressbar"
+           aria-label="Загрузка объявлений">
+        <span aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
   <header class="topbar">
     <div class="container nav">
       <a class="brand" href="./">
@@ -2701,7 +2713,7 @@ if (roomsFilterPicker) {
   <script src="./usual-tools.js?v=1" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="./supabase-config.js?v=2" defer></script>
-  <script src="./supabase-read.js?v=4" defer></script>
+  <script src="./supabase-read.js?v=5" defer></script>
   <script src="./profile-cloud.js?v=2" defer></script>
   <script src="./chat.js?v=13" defer></script>
   <script src="./profile-listing-limit.js?v=1" defer></script>
@@ -2717,6 +2729,7 @@ if (roomsFilterPicker) {
   <script src="./mobile-nav-more.js?v=2" defer></script>
   <script src="./mobile-filters.js?v=1" defer></script>
   <script src="./mobile-home-layout.js?v=1" defer></script>
+  <script src="./loading-screen.js?v=2" defer></script>
 <style id="vx-mobile-card-layout">
 @media (max-width: 760px) {
   html body #cards.cards {
