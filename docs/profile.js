@@ -31,6 +31,47 @@
     }
     .vx-profile-page[hidden] { display:none !important; }
     .vx-profile-heading { display:flex; align-items:center; gap:16px; margin-bottom:22px; }
+    .vx-profile-identity { min-width:0; flex:1; }
+    .vx-profile-rating {
+      min-width:172px; flex:0 0 auto; margin-left:auto; padding:13px 16px;
+      border:1px solid rgba(240,227,201,.24); border-radius:15px;
+      background:rgba(14,18,22,.35); text-align:right;
+    }
+    .vx-profile-rating-main {
+      display:flex; align-items:center; justify-content:flex-end; gap:10px;
+    }
+    .vx-profile-rating-main strong {
+      color:#f3f0e9; font-size:28px; line-height:1;
+      font-variant-numeric:tabular-nums;
+    }
+    .vx-profile-rating-stars {
+      position:relative; display:inline-block; color:#58616a;
+      font-size:21px; letter-spacing:1px; line-height:1;
+      white-space:nowrap; --rating-fill:0%;
+    }
+    .vx-profile-rating-stars::before {
+      content:"★★★★★"; position:absolute; inset:0 auto auto 0;
+      width:var(--rating-fill); overflow:hidden; color:#f1bb57;
+      white-space:nowrap;
+    }
+    .vx-profile-rating p {
+      margin:7px 0 0; color:#a3a8ad; font-size:12px; line-height:1.35;
+    }
+    .vx-profile-rating button {
+      margin-top:7px; padding:6px 9px; border:1px solid #687078;
+      border-radius:9px; color:#f3f0e9; background:#30363c;
+      font:inherit; font-size:12px; cursor:pointer;
+    }
+    .vx-profile-rating button[hidden] { display:none; }
+    body.light-theme .vx-profile-rating {
+      border-color:#d6ded8; background:#f3f6f4;
+    }
+    body.light-theme .vx-profile-rating-main strong { color:#18231f; }
+    body.light-theme .vx-profile-rating-stars { color:#c6ced0; }
+    body.light-theme .vx-profile-rating p { color:#68756e; }
+    body.light-theme .vx-profile-rating button {
+      border-color:#d6ded8; color:#18231f; background:#edf1ee;
+    }
     .vx-avatar {
       width:68px; height:68px; flex:0 0 68px; display:grid; place-items:center;
       border-radius:20px; color:#17191b; background:#f0e3c9;
@@ -71,6 +112,14 @@
     body.light-theme #vx-profile-add { color:#fff; background:#155e4b; }
     @media (max-width:520px) {
       .vx-profile-page { padding:19px; }
+      .vx-profile-heading { flex-wrap:wrap; }
+      .vx-profile-rating {
+        width:100%; min-width:0; flex:1 0 100%; margin-left:0;
+        display:flex; flex-direction:row; align-items:center;
+        justify-content:space-between; gap:10px; text-align:left;
+      }
+      .vx-profile-rating-main { justify-content:flex-start; gap:8px; }
+      .vx-profile-rating p, .vx-profile-rating button { margin:0; }
       .vx-profile-fields, .vx-profile-actions { grid-template-columns:1fr; }
       .vx-profile-fields .vx-wide { grid-column:auto; }
       .vx-profile-top span { display:none; }
@@ -126,11 +175,23 @@
   page.innerHTML = `
     <div class="vx-profile-heading">
       <div class="vx-avatar" id="vx-profile-avatar">В</div>
-      <div>
+      <div class="vx-profile-identity">
         <div class="vx-kicker">ЛИЧНЫЙ ПРОФИЛЬ</div>
         <h2 id="vx-profile-heading">Мой профиль</h2>
         <p>Контакты для ваших объявлений</p>
       </div>
+      <section class="vx-profile-rating" id="vx-profile-rating"
+               aria-label="Рейтинг продавца" aria-busy="true">
+        <div class="vx-profile-rating-main">
+          <strong data-profile-rating-score>—</strong>
+          <span class="vx-profile-rating-stars" data-profile-rating-stars
+                role="img" aria-label="Рейтинг ещё загружается">★★★★★</span>
+        </div>
+        <p data-profile-rating-count>Загружаем рейтинг…</p>
+        <button type="button" data-profile-rating-login hidden>
+          Войдите, чтобы увидеть рейтинг
+        </button>
+      </section>
     </div>
 
     <div class="vx-profile-fields">
