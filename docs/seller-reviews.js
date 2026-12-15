@@ -218,10 +218,27 @@
         return;
       }
 
-      const { error } = await client.from("seller_reviews").upsert(
-        { seller_id: sellerId, rating, comment_text: commentText },
-        { onConflict: "seller_id,reviewer_id" }
-      );
+      const { data: existingReview, error: lookupError } = await client
+        .from("seller_reviews")
+        .select("seller_id")
+        .eq("seller_id", sellerId)
+        .maybeSingle();
+
+      if (lookupError) {
+        console.error("Не удалось проверить существующий отзыв:", lookupError);
+        $("[data-status]").textContent =
+          "Не удалось проверить отзыв. Попробуйте позже.";
+        return;
+      }
+
+      const writeRequest = existingReview
+        ? client.from("seller_reviews")
+            .update({ rating, comment_text: commentText })
+            .eq("seller_id", sellerId)
+        : client.from("seller_reviews")
+            .insert({ seller_id: sellerId, rating, comment_text: commentText });
+
+      const { error } = await writeRequest;
       if (!dialog.open || sellerId !== currentSellerId) return;
       if (error) {
         console.error("Не удалось сохранить отзыв:", error);
