@@ -683,3 +683,81 @@ body:has(#vx-chat-dialog[open]) {
     display:none !important;
   }
 }
+
+/* ВОРТЕКС: пузыри сообщений по референсу */
+@media (min-width: 900px) {
+  #vx-chat-dialog .vx-chat-message {
+    padding: 12px 17px 10px;
+    border: 1px solid rgba(103, 141, 211, .27);
+    border-radius: 19px 19px 19px 5px;
+    color: #f4f7ff;
+    background: linear-gradient(
+      145deg,
+      rgba(26, 39, 68, .97),
+      rgba(13, 22, 42, .97)
+    );
+    box-shadow:
+      0 5px 18px rgba(0, 0, 0, .30),
+      inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+
+  #vx-chat-dialog .vx-chat-message-body {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  #vx-chat-dialog .vx-chat-message:not(.mine)::after {
+    bottom: 2px;
+    left: -5px;
+    width: 12px;
+    height: 12px;
+    background: #111b32;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  #vx-chat-dialog .vx-chat-message:not(.mine) .vx-chat-message-time {
+    display: block;
+    margin-top: 6px;
+    color: #a8b7d5;
+    font-size: 11px;
+    line-height: 1.2;
+    text-align: right;
+  }
+
+  #vx-chat-dialog .vx-chat-message.mine {
+    border: 1px solid #167bff;
+    border-radius: 19px 19px 5px 19px;
+    color: #fff;
+    background: linear-gradient(135deg, #126bff 0%, #073ba9 100%);
+    box-shadow:
+      0 6px 20px rgba(0, 84, 255, .24),
+      inset 0 1px 0 rgba(255, 255, 255, .12);
+  }
+
+  #vx-chat-dialog .vx-chat-message.mine::after {
+    right: -5px;
+    left: auto;
+    bottom: 2px;
+    width: 12px;
+    height: 12px;
+    background: #073ba9;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+  }
+
+  /* В исходящем сообщении время стоит рядом с текстом */
+  #vx-chat-dialog .vx-chat-message.mine .vx-chat-message-body {
+    display: inline;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  #vx-chat-dialog .vx-chat-message.mine .vx-chat-message-time {
+    display: inline-block;
+    margin: 0 0 0 8px;
+    color: #b5ccff;
+    font-size: 11px;
+    line-height: 1;
+    vertical-align: baseline;
+    white-space: nowrap;
+  }
+}
