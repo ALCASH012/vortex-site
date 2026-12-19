@@ -79,6 +79,43 @@ highlights: Array.isArray(item.highlights) ? item.highlights : [],
     signalListingsReady(true);
   }
 
+  window.VORTEX_FETCH_MY_LISTINGS = async userId => {
+    if (!userId) throw new Error("Не удалось определить аккаунт.");
+    const { data, error } = await client
+      .from("listings")
+      .select("id,owner_id,category,location,title,description,price,image_path,created_at,expires_at,bumped_at,bump_expires_at,rooms,area_sqm,employment,salary,pet_kind,condition,highlights")
+      .eq("owner_id", userId)
+      .eq("status", "published")
+      .gt("expires_at", new Date().toISOString())
+      .order("created_at", { ascending: false })
+      .limit(100);
+    if (error) throw error;
+    return (Array.isArray(data) ? data : []).map(item => ({
+      id: item.id,
+      ownerId: item.owner_id,
+      category: item.category,
+      location: item.location,
+      title: item.title,
+      description: item.description,
+      price: item.price || "",
+      rooms: item.rooms || "",
+      areaSqm: item.area_sqm ?? "",
+      employment: item.employment || "",
+      salary: item.salary ?? "",
+      petKind: item.pet_kind || "",
+      condition: item.condition || "",
+      highlights: Array.isArray(item.highlights) ? item.highlights : [],
+      contact: "",
+      image: item.image_path
+        ? client.storage.from("listing-images").getPublicUrl(item.image_path).data.publicUrl
+        : "",
+      createdAt: item.created_at,
+      expiresAt: item.expires_at,
+      bumpedAt: item.bumped_at,
+      bumpExpiresAt: item.bump_expires_at
+    }));
+  };
+
   window.VORTEX_RELOAD_LISTINGS = loadListings;
 
   loadListings().catch(error => {

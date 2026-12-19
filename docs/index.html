@@ -1487,6 +1487,8 @@ body.light-theme .site-update time { color: #557b62; }
           <h2>Объявления</h2>
           <p class="result-count" id="resultCount"></p>
         </div>
+        <button class="button dark" id="myListingsButton" type="button"
+                aria-pressed="false">Мои объявления</button>
       </div>
       <div class="cards" id="cards"></div>
       <p class="empty" id="emptyState" hidden>Ничего не найдено. Попробуйте изменить запрос.</p>
@@ -1816,6 +1818,8 @@ body.light-theme .site-update time { color: #557b62; }
     let listings = readListings();
 
     let remoteListings = [];
+    let myListings = [];
+    let showingMyListings = false;
 
     function listingFeedKey(item) {
       return JSON.stringify([
@@ -2049,7 +2053,7 @@ const inRange = (value, min, max) => {
     (!max || number <= Number(max));
 };
 
-const filtered = listings.filter(item => {
+const filtered = (showingMyListings ? myListings : listings).filter(item => {
   const searchable = [
     item.title,
     item.description,
@@ -2110,13 +2114,65 @@ const filtered = listings.filter(item => {
         .map(entry => entry.item);
 
       document.getElementById("cards").innerHTML = ordered.map(renderCard).join("");
-      document.getElementById("emptyState").hidden = filtered.length !== 0;
+      const emptyState = document.getElementById("emptyState");
+      emptyState.textContent = showingMyListings
+        ? (myListings.length
+          ? "По выбранным условиям ваших объявлений не найдено."
+          : "У вас пока нет активных объявлений.")
+        : "Ничего не найдено. Попробуйте изменить запрос.";
+      emptyState.hidden = filtered.length !== 0;
     }
 
     document.getElementById("query").addEventListener("input", render);
     document.getElementById("city").addEventListener("input", render);
     document.getElementById("categoryFilter").addEventListener("change", render);
     document.getElementById("priceSort").addEventListener("change", render);
+    const myListingsButton = document.getElementById("myListingsButton");
+    myListingsButton.addEventListener("click", async () => {
+      if (showingMyListings) {
+        showingMyListings = false;
+        myListings = [];
+        myListingsButton.textContent = "Мои объявления";
+        myListingsButton.setAttribute("aria-pressed", "false");
+        render();
+        return;
+      }
+
+      const client = window.VORTEX_SUPABASE;
+      const fetchMyListings = window.VORTEX_FETCH_MY_LISTINGS;
+      if (!client || typeof fetchMyListings !== "function") {
+        window.alert("Сервис объявлений ещё загружается. Попробуйте ещё раз.");
+        return;
+      }
+
+      myListingsButton.disabled = true;
+      myListingsButton.textContent = "Загрузка…";
+      try {
+        const { data, error } = await client.auth.getSession();
+        if (error) throw error;
+        const userId = data?.session?.user?.id;
+        if (!userId) {
+          const loginButton = document.querySelector(".vx-chat-launch");
+          if (loginButton) loginButton.click();
+          else window.alert("Войдите в аккаунт, чтобы увидеть свои объявления.");
+          return;
+        }
+        myListings = await fetchMyListings(userId);
+        showingMyListings = true;
+        render();
+      } catch (error) {
+        console.error("Не удалось загрузить мои объявления:", error);
+        window.alert("Не удалось загрузить ваши объявления. Попробуйте позже.");
+      } finally {
+        myListingsButton.disabled = false;
+        myListingsButton.textContent =
+          showingMyListings ? "Все объявления" : "Мои объявления";
+        myListingsButton.setAttribute(
+          "aria-pressed",
+          String(showingMyListings)
+        );
+      }
+    });
     document.querySelectorAll(
   "#filterRooms, #filterAreaMin, #filterAreaMax, #filterEmployment, #filterSalaryMin, #filterSalaryMax, #filterPetKind, #filterCondition"
 ).forEach(field => {
@@ -2713,7 +2769,7 @@ if (roomsFilterPicker) {
   <script src="./usual-tools.js?v=1" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="./supabase-config.js?v=2" defer></script>
-  <script src="./supabase-read.js?v=5" defer></script>
+  <script src="./supabase-read.js?v=6" defer></script>
   <script src="./profile-rating.js?v=1" defer></script>
   <script src="./profile-cloud.js?v=2" defer></script>
   <script src="./chat.js?v=13" defer></script>
