@@ -850,3 +850,10 @@ body:has(#vx-chat-dialog[open]) {
     );
   }
 }
+
+/* ВОРТЕКС: убираем хвостики у пузырей сообщений */
+#vx-chat-dialog .vx-chat-message::after,
+#vx-chat-dialog .vx-chat-message.mine::after {
+  display: none !important;
+  content: none !important;
+}
