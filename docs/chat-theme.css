@@ -798,3 +798,55 @@ body:has(#vx-chat-dialog[open]) {
     background: rgba(7, 59, 169, .74);
   }
 }
+
+/* ВОРТЕКС: плавные хвостики сообщений вместо треугольников */
+@media (min-width: 900px) {
+  #vx-chat-dialog .vx-chat-message::after {
+    position: absolute;
+    left: -6px;
+    right: auto;
+    bottom: -6px;
+    width: 17px;
+    height: 16px;
+    content: "";
+    background: linear-gradient(
+      145deg,
+      rgba(32, 48, 79, .70),
+      rgba(10, 19, 38, .64)
+    );
+    -webkit-clip-path: path(
+      "M 17 0 C 16 7 11 12 4 15 C 2 16 0 15 1 13 C 5 10 4 4 0 0 Z"
+    );
+    clip-path: path(
+      "M 17 0 C 16 7 11 12 4 15 C 2 16 0 15 1 13 C 5 10 4 4 0 0 Z"
+    );
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    filter: drop-shadow(0 0 1px rgba(120, 160, 235, .30));
+    pointer-events: none;
+  }
+
+  #vx-chat-dialog .vx-chat-message.mine::after {
+    left: auto;
+    right: -6px;
+    transform: scaleX(-1);
+    background: linear-gradient(
+      135deg,
+      rgba(18, 107, 255, .80),
+      rgba(7, 59, 169, .74)
+    );
+    filter: drop-shadow(0 0 1px rgba(49, 140, 255, .55));
+  }
+}
+
+/* Применяем изогнутую форму и к хвостику исходящего сообщения */
+@media (min-width: 900px) {
+  #vx-chat-dialog .vx-chat-message.mine::after {
+    -webkit-clip-path: path(
+      "M 17 0 C 16 7 11 12 4 15 C 2 16 0 15 1 13 C 5 10 4 4 0 0 Z"
+    );
+    clip-path: path(
+      "M 17 0 C 16 7 11 12 4 15 C 2 16 0 15 1 13 C 5 10 4 4 0 0 Z"
+    );
+  }
+}
