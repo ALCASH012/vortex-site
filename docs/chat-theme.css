@@ -761,3 +761,40 @@ body:has(#vx-chat-dialog[open]) {
     white-space: nowrap;
   }
 }
+
+/* ВОРТЕКС: прозрачные стеклянные пузыри по референсу */
+@media (min-width: 900px) {
+  #vx-chat-dialog .vx-chat-message {
+    border-color: rgba(120, 160, 235, .30);
+    background: linear-gradient(
+      145deg,
+      rgba(32, 48, 79, .70),
+      rgba(10, 19, 38, .64)
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+      0 5px 18px rgba(0, 0, 0, .22),
+      inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+
+  #vx-chat-dialog .vx-chat-message:not(.mine)::after {
+    background: rgba(10, 19, 38, .64);
+  }
+
+  #vx-chat-dialog .vx-chat-message.mine {
+    border-color: rgba(49, 140, 255, .82);
+    background: linear-gradient(
+      135deg,
+      rgba(18, 107, 255, .80),
+      rgba(7, 59, 169, .74)
+    );
+    box-shadow:
+      0 6px 20px rgba(0, 84, 255, .22),
+      inset 0 1px 0 rgba(255, 255, 255, .14);
+  }
+
+  #vx-chat-dialog .vx-chat-message.mine::after {
+    background: rgba(7, 59, 169, .74);
+  }
+}
