@@ -318,3 +318,368 @@ body:has(#vx-chat-dialog[open]) {
   position: absolute; inset: 0; display: block;
   width: 100%; height: 100%; border-radius: inherit; object-fit: cover;
 }
+
+/* Десктопный экран переписки по макету */
+.vx-chat-desktop-nav { display: none; }
+.vx-chat-brand { display:flex; align-items:center; gap:14px; min-width:0; }
+.vx-chat-brand-logo {
+  display:block; width:48px; height:48px; object-fit:contain;
+  border:1px solid #263b62; border-radius:50%; background:#030918;
+}
+.vx-chat-mobile-title { display:inline; }
+.vx-chat-desktop-title { display:none; }
+.vx-chat-header-tools { display:flex; align-items:center; gap:10px; }
+.vx-chat-user-avatar {
+  display:grid; place-items:center; width:42px; height:42px;
+  border:1px solid #3179ff; border-radius:50%;
+  color:#fff; background:linear-gradient(145deg,#167aff,#063baf);
+  font-size:17px; font-weight:800;
+}
+@media (min-width:900px) {
+  #vx-chat-dialog {
+    position:fixed; inset:0; width:100vw; height:100dvh;
+    max-width:none; max-height:none; margin:0; padding:0;
+    border:0; border-radius:0; overflow:hidden; color:#eef4ff;
+    background:#020611;
+  }
+  #vx-chat-dialog::backdrop { background:#000; }
+  #vx-chat-dialog .vx-chat-shell {
+    position:relative; display:grid;
+    grid-template-columns:68px minmax(245px,30vw) minmax(0,1fr);
+    grid-template-rows:96px minmax(0,1fr); gap:10px;
+    width:100%; height:100%; max-height:none; box-sizing:border-box;
+    padding:12px;
+    background:
+      radial-gradient(ellipse at 72% 48%,#06316b66,transparent 43%),
+      radial-gradient(ellipse at 35% 0%,#071c3b99,transparent 35%),
+      #020611;
+  }
+  #vx-chat-dialog .vx-chat-head {
+    grid-column:1/-1; grid-row:1; display:flex;
+    justify-content:space-between; align-items:center;
+    min-width:0; padding:0 10px; border:0; background:transparent;
+  }
+  #vx-chat-dialog .vx-chat-brand-logo { width:72px; height:72px; }
+  #vx-chat-dialog .vx-chat-desktop-title { display:inline; }
+  #vx-chat-dialog .vx-chat-mobile-title { display:none; }
+  #vx-chat-dialog .vx-chat-eyebrow { color:#66baff; }
+  #vx-chat-dialog .vx-chat-head h2 { margin:2px 0; color:#f6f9ff; }
+  #vx-chat-dialog .vx-chat-desktop-nav {
+    grid-column:1; grid-row:2; display:flex; flex-direction:column;
+    gap:8px; min-height:0; padding:8px 2px;
+  }
+  #vx-chat-dialog .vx-chat-nav-item {
+    display:flex; justify-content:center; align-items:center; gap:10px;
+    min-height:46px; padding:8px; border:1px solid transparent;
+    border-radius:14px; color:#aebbd2; background:transparent;
+    font:inherit; font-size:0; text-align:left; cursor:pointer;
+  }
+  #vx-chat-dialog .vx-chat-nav-item span { font-size:21px; }
+  #vx-chat-dialog .vx-chat-nav-item.is-active,
+  #vx-chat-dialog .vx-chat-nav-item:hover {
+    border-color:#2879ff88; color:#fff;
+    background:linear-gradient(110deg,#1268ff77,#08214b99);
+    box-shadow:0 0 22px #075fff33;
+  }
+  #vx-chat-dialog .vx-chat-nav-spacer { flex:1; }
+  #vx-chat-dialog .vx-chat-nav-promo { display:none; }
+  #vx-chat-dialog .vx-chat-inbox:not([hidden]) { display:contents !important; }
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-head,
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-status {
+    display:flex !important;
+  }
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-list-panel[hidden] {
+    display:flex !important;
+  }
+  #vx-chat-dialog .vx-chat-list-panel,
+  #vx-chat-dialog .vx-chat-thread {
+    min-width:0; min-height:0; overflow:hidden;
+    border:1px solid #283b5c; border-radius:18px;
+    background:linear-gradient(150deg,#080f1df2,#030710f5);
+    box-shadow:0 14px 38px #0007;
+  }
+  #vx-chat-dialog .vx-chat-list-panel {
+    grid-column:2; grid-row:2; display:flex;
+    flex-direction:column; padding:14px;
+  }
+  #vx-chat-dialog .vx-chat-thread:not([hidden]) {
+    grid-column:3; grid-row:2; display:flex !important;
+    flex-direction:column;
+  }
+  #vx-chat-dialog .vx-chat-conversation {
+    border-color:#263756; border-radius:14px;
+    color:#e9f1ff; background:#091326;
+  }
+  #vx-chat-dialog .vx-chat-message.mine {
+    border:1px solid #167bff; color:#fff;
+    background:linear-gradient(135deg,#126bff,#073ba9);
+  }
+  #vx-chat-dialog .vx-chat-compose {
+    border-color:#1c2d49; background:#050b17;
+  }
+  #vx-chat-dialog .vx-chat-compose textarea {
+    border-color:#293c5f; color:#f3f7ff; background:#090f1c;
+  }
+  #vx-chat-dialog .vx-chat-send {
+    color:#fff; background:linear-gradient(145deg,#2588ff,#0751df);
+  }
+}
+@media (min-width:1280px) {
+  #vx-chat-dialog .vx-chat-shell {
+    grid-template-columns:164px minmax(300px,26vw) minmax(430px,1fr) minmax(250px,19vw);
+  }
+  #vx-chat-dialog .vx-chat-nav-item {
+    justify-content:flex-start; padding:9px 12px; font-size:14px;
+  }
+  #vx-chat-dialog .vx-chat-nav-promo {
+    display:flex; flex-direction:column; gap:8px; padding:14px;
+    border:1px solid #176dff99; border-radius:18px;
+    color:#fff; background:linear-gradient(145deg,#08152b,#063986);
+    font-size:12px; line-height:1.4;
+  }
+}
+
+/* Правая панель собеседника и объявления на широком экране */
+.vx-chat-details { display:none; }
+
+@media (max-width:899px) {
+  #vx-chat-dialog .vx-chat-brand-logo,
+  #vx-chat-dialog .vx-chat-user-avatar {
+    display:none !important;
+  }
+  #vx-chat-dialog .vx-chat-brand { gap:0; }
+  #vx-chat-dialog .vx-chat-details { display:none !important; }
+}
+
+@media (min-width:1280px) {
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-details {
+    grid-column:4;
+    grid-row:2;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    min-height:0;
+    overflow:auto;
+    padding:18px;
+    border:1px solid #283b5c;
+    border-radius:18px;
+    color:#eaf1ff;
+    background:linear-gradient(150deg,#080f1df5,#030710f7);
+    box-shadow:0 14px 38px #0007;
+  }
+  #vx-chat-dialog .vx-chat-details-person {
+    display:flex;
+    align-items:center;
+    flex-direction:column;
+    gap:8px;
+    padding:20px 8px 24px;
+    border-bottom:1px solid #243451;
+    text-align:center;
+  }
+  #vx-chat-dialog .vx-chat-details-avatar {
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:96px;
+    height:96px;
+    overflow:hidden;
+    border:1px solid #31538a;
+    border-radius:50%;
+    color:#fff;
+    background:radial-gradient(circle at 35% 30%,#126aff,#04102b 72%);
+    box-shadow:0 0 30px #075fff44;
+    font-size:32px;
+    font-weight:800;
+  }
+  #vx-chat-dialog .vx-chat-details-avatar img {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border-radius:inherit;
+    object-fit:cover;
+  }
+  #vx-chat-dialog .vx-chat-details-avatar img[hidden],
+  #vx-chat-dialog .vx-chat-details-listing-image img[hidden] {
+    display:none !important;
+  }
+  #vx-chat-dialog .vx-chat-details-person strong {
+    margin-top:6px;
+    color:#f6f9ff;
+    font-size:18px;
+  }
+  #vx-chat-dialog .vx-chat-details-person > span {
+    color:#9aaaca;
+    font-size:13px;
+  }
+  #vx-chat-dialog .vx-chat-details-section {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    padding:17px 0;
+    border-bottom:1px solid #243451;
+  }
+  #vx-chat-dialog .vx-chat-details-section h3 {
+    margin:0;
+    color:#dce7fb;
+    font-size:15px;
+  }
+  #vx-chat-dialog .vx-chat-details-section p {
+    margin:0;
+    color:#aebbd2;
+    font-size:13px;
+  }
+  #vx-chat-dialog .vx-chat-details-listing-image {
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:100%;
+    height:132px;
+    overflow:hidden;
+    border:1px solid #263b5c;
+    border-radius:13px;
+    color:#5ca7ff;
+    background:linear-gradient(145deg,#0c1d38,#050b18);
+    font-size:34px;
+  }
+  #vx-chat-dialog .vx-chat-details-listing-image img {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  #vx-chat-dialog #vx-chat-detail-listing-title {
+    color:#f2f6ff;
+    font-size:14px;
+    line-height:1.4;
+    overflow-wrap:anywhere;
+  }
+  #vx-chat-dialog #vx-chat-detail-listing-price {
+    color:#75b6ff;
+    font-size:14px;
+    font-weight:700;
+  }
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-listing-card {
+    display:none;
+  }
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-thread {
+    position:relative;
+    isolation:isolate;
+    background:linear-gradient(160deg,#050b18,#020611);
+  }
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-thread::before {
+    position:absolute;
+    z-index:-1;
+    inset:72px 0 70px;
+    background:
+      linear-gradient(90deg,rgba(2,6,17,.28),rgba(2,6,17,.04) 48%,rgba(2,6,17,.2)),
+      url("./chat-wallpaper.svg?v=1") center / cover no-repeat;
+    opacity:.78;
+    filter:none;
+    pointer-events:none;
+    content:"";
+  }
+}
+
+
+/* Выравнивание служебных элементов в компьютерном чате */
+@media (min-width:900px) {
+  #vx-chat-dialog .vx-chat-account {
+    display:none !important;
+  }
+  #vx-chat-dialog .vx-chat-status {
+    position:absolute;
+    z-index:20;
+    top:102px;
+    right:24px;
+    width:min(460px, calc(100vw - 48px));
+    min-height:0;
+    margin:0;
+    padding:6px 10px;
+    border-radius:10px;
+    color:#a9c6ef;
+    background:#071329dd;
+    text-align:right;
+    pointer-events:none;
+  }
+  #vx-chat-dialog .vx-chat-status:empty {
+    display:none;
+  }
+  #vx-chat-dialog .vx-chat-auth:not([hidden]) {
+    grid-column:2/-1;
+    grid-row:2;
+    align-self:center;
+    justify-self:center;
+    width:min(440px, calc(100% - 32px));
+    box-sizing:border-box;
+    padding:26px;
+    border:1px solid #283b5c;
+    border-radius:20px;
+    color:#eaf1ff;
+    background:linear-gradient(150deg,#080f1df5,#030710f7);
+    box-shadow:0 14px 38px #0007;
+  }
+  #vx-chat-dialog .vx-chat-auth .vx-chat-primary {
+    color:#fff;
+    background:linear-gradient(145deg,#2588ff,#0751df);
+  }
+}
+
+/* На компьютере открытая переписка занимает весь экран */
+@media (min-width:900px) {
+  #vx-chat-dialog.vx-chat-thread-open {
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    height:100dvh;
+    max-width:none;
+    max-height:none;
+    margin:0;
+    border:0;
+    border-radius:0;
+    overflow:hidden;
+  }
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-status:empty {
+    display:none !important;
+  }
+}
+
+
+/* Показываем фон за сообщениями в десктопном чате */
+@media (min-width:1280px) {
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-messages {
+    background: transparent !important;
+  }
+}
+
+/* Оригинальная картинка — фон всего десктопного чата */
+@media (min-width:900px) {
+  #vx-chat-dialog .vx-chat-shell {
+    background:url("./chat-wallpaper-original.png?v=1") center / cover no-repeat !important;
+  }
+  #vx-chat-dialog .vx-chat-desktop-nav {
+    background:transparent !important;
+  }
+  #vx-chat-dialog .vx-chat-list-panel,
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-thread,
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-details {
+    background:rgba(2,7,19,.76) !important;
+    backdrop-filter:blur(7px);
+    -webkit-backdrop-filter:blur(7px);
+  }
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-messages {
+    background:rgba(2,6,17,.22) !important;
+  }
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-thread::before {
+    display:none !important;
+  }
+}
+
+/* На компьютере оставляем только загруженный фон */
+@media (min-width:900px) {
+  #vx-chat-dialog.vx-chat-thread-open .vx-chat-thread::before {
+    display:none !important;
+  }
+}

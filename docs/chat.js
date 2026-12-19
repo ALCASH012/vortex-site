@@ -283,9 +283,31 @@ let notificationChannelUserId = null;
   chatDialog.innerHTML = `
     <div class="vx-chat-shell">
       <header class="vx-chat-head">
-        <div><span class="vx-chat-eyebrow">ВОРТЕКС</span><h2>Сообщения</h2></div>
-        <button type="button" class="vx-chat-close" data-chat-close aria-label="Закрыть">×</button>
+        <div class="vx-chat-brand">
+          <img class="vx-chat-brand-logo" src="./vortex-logo.png?v=1" alt="">
+          <div>
+            <span class="vx-chat-eyebrow">ВОРТЕКС</span>
+            <h2><span class="vx-chat-desktop-title">Переписка</span><span class="vx-chat-mobile-title">Сообщения</span></h2>
+          </div>
+        </div>
+        <div class="vx-chat-header-tools">
+          <span class="vx-chat-user-avatar" id="vx-chat-user-avatar" aria-hidden="true">В</span>
+          <button type="button" class="vx-chat-close" data-chat-close aria-label="Закрыть">×</button>
+        </div>
       </header>
+      <nav class="vx-chat-desktop-nav" aria-label="Навигация">
+        <button type="button" class="vx-chat-nav-item is-active" data-vx-chat-nav="chats"><span>▣</span>Чаты</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="listings"><span>▱</span>Объявления</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="jobs"><span>▤</span>Работа</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="housing"><span>⌂</span>Жильё</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="pets"><span>♧</span>Питомцы</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="sales"><span>▣</span>Продажи</button>
+        <div class="vx-chat-nav-spacer"></div>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="settings"><span>⚙</span>Настройки</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="help"><span>?</span>Помощь</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="signout"><span>⇥</span>Выход</button>
+        <div class="vx-chat-nav-promo"><strong>ВОРТЕКС</strong><span>Объявления и переписки — рядом</span></div>
+      </nav>
       <p id="vx-chat-status" class="vx-chat-status" role="status" aria-live="polite"></p>
 
       <section id="vx-chat-auth" class="vx-chat-auth">
@@ -357,6 +379,30 @@ let notificationChannelUserId = null;
             <button type="submit" class="vx-chat-send">Отправить</button>
           </form>
         </section>
+        <aside id="vx-chat-details" class="vx-chat-details"
+          aria-label="Информация о переписке">
+          <div class="vx-chat-details-person">
+            <div class="vx-chat-details-avatar">
+              <span id="vx-chat-detail-peer-initial">В</span>
+              <img id="vx-chat-detail-peer-image" alt="" hidden>
+            </div>
+            <strong id="vx-chat-detail-peer-name">Собеседник</strong>
+            <span>Переписка в ВОРТЕКС</span>
+          </div>
+          <section class="vx-chat-details-section">
+            <h3>Информация</h3>
+            <p>Переписка по объявлению</p>
+          </section>
+          <section class="vx-chat-details-section">
+            <h3>Объявление</h3>
+            <div class="vx-chat-details-listing-image">
+              <span id="vx-chat-detail-listing-placeholder" aria-hidden="true">◇</span>
+              <img id="vx-chat-detail-listing-image" alt="" hidden>
+            </div>
+            <strong id="vx-chat-detail-listing-title">Объявление</strong>
+            <span id="vx-chat-detail-listing-price" hidden></span>
+          </section>
+        </aside>
       </section>
     </div>
   `;
@@ -373,6 +419,13 @@ let notificationChannelUserId = null;
   const peerNameElement = document.getElementById("vx-chat-peer-name");
   const peerAvatarInitial = document.getElementById("vx-chat-peer-initial");
   const peerAvatarImage = document.getElementById("vx-chat-peer-image");
+  const peerDetailName = document.getElementById("vx-chat-detail-peer-name");
+  const peerDetailInitial = document.getElementById("vx-chat-detail-peer-initial");
+  const peerDetailImage = document.getElementById("vx-chat-detail-peer-image");
+  const detailListingTitle = document.getElementById("vx-chat-detail-listing-title");
+  const detailListingPrice = document.getElementById("vx-chat-detail-listing-price");
+  const detailListingImage = document.getElementById("vx-chat-detail-listing-image");
+  const detailListingPlaceholder = document.getElementById("vx-chat-detail-listing-placeholder");
   let peerProfile = { displayName: "", avatarUrl: "" };
   let peerProfileRequest = 0;
   let peerAvatarRenderRequest = 0;
@@ -389,8 +442,30 @@ let notificationChannelUserId = null;
 
     peerNameElement.textContent = displayName;
     peerAvatarInitial.textContent = initial || "В";
+    if (peerDetailName) peerDetailName.textContent = displayName;
+    if (peerDetailInitial) peerDetailInitial.textContent = initial || "В";
 
     const renderRequest = ++peerAvatarRenderRequest;
+    if (peerDetailImage && peerDetailInitial) {
+      peerDetailImage.onload = null;
+      peerDetailImage.onerror = null;
+      if (!peerProfile.avatarUrl) {
+        peerDetailImage.hidden = true;
+        peerDetailImage.removeAttribute("src");
+        peerDetailInitial.hidden = false;
+      } else {
+        peerDetailInitial.hidden = true;
+        peerDetailImage.hidden = false;
+        peerDetailImage.onerror = () => {
+          if (renderRequest !== peerAvatarRenderRequest) return;
+          peerDetailImage.hidden = true;
+          peerDetailImage.removeAttribute("src");
+          peerDetailInitial.hidden = false;
+        };
+        peerDetailImage.src = peerProfile.avatarUrl;
+      }
+    }
+
     peerAvatarImage.onload = null;
     peerAvatarImage.onerror = null;
 
@@ -952,8 +1027,15 @@ let notificationChannelUserId = null;
     chatDialog.classList.add("vx-chat-thread-open");
     document.getElementById("vx-chat-thread-title").textContent =
       conversation.listingTitle || "Объявление";
+    if (detailListingTitle) {
+      detailListingTitle.textContent = conversation.listingTitle || "Объявление";
+    }
     const priceElement = document.getElementById("vx-chat-listing-price");
     const priceText = String(conversation.listingPrice || "").trim();
+    if (detailListingPrice) {
+      detailListingPrice.textContent = priceText;
+      detailListingPrice.hidden = !priceText;
+    }
     if (priceElement) {
       priceElement.textContent = priceText;
       priceElement.hidden = !priceText;
@@ -976,6 +1058,22 @@ let notificationChannelUserId = null;
         listingImageElement.removeAttribute("src");
         listingImageElement.hidden = true;
         listingPlaceholder.hidden = false;
+      }
+    }
+    if (detailListingImage && detailListingPlaceholder) {
+      if (listingImage) {
+        detailListingImage.onerror = () => {
+          detailListingImage.hidden = true;
+          detailListingPlaceholder.hidden = false;
+        };
+        detailListingImage.src = listingImage;
+        detailListingImage.hidden = false;
+        detailListingPlaceholder.hidden = true;
+      } else {
+        detailListingImage.onerror = null;
+        detailListingImage.removeAttribute("src");
+        detailListingImage.hidden = true;
+        detailListingPlaceholder.hidden = false;
       }
     }
 
@@ -1172,6 +1270,51 @@ let notificationChannelUserId = null;
   });
 
   document.getElementById("vx-chat-refresh").addEventListener("click", loadInbox);
+  const desktopChatNav = chatDialog.querySelector(".vx-chat-desktop-nav");
+  desktopChatNav?.addEventListener("click", event => {
+    const button = event.target.closest("[data-vx-chat-nav]");
+    if (!button) return;
+
+    const action = button.dataset.vxChatNav;
+    if (action === "chats") return;
+
+    if (action === "settings" || action === "help") {
+      chatDialog.close();
+      const targetId = action === "settings" ? "vx-open" : "vx-support-top";
+      document.getElementById(targetId)?.click();
+      return;
+    }
+
+    if (action === "signout") {
+      document.getElementById("vx-chat-signout")?.click();
+      return;
+    }
+
+    const categoryByAction = {
+      listings: "all",
+      jobs: "jobs",
+      housing: "housing",
+      pets: "pets",
+      sales: "sales"
+    };
+    const category = categoryByAction[action];
+    const categoryFilter = document.getElementById("categoryFilter");
+    if (!category || !categoryFilter) return;
+
+    const query = document.getElementById("query");
+    const city = document.getElementById("city");
+    if (query) query.value = "";
+    if (city) city.value = "";
+    categoryFilter.value = category;
+    categoryFilter.dispatchEvent(new Event("change", { bubbles: true }));
+
+    chatDialog.close();
+    document.getElementById("cards")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+
 
   document.getElementById("vx-chat-back").addEventListener("click", () => {
     stopRealtime();
