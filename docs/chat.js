@@ -372,11 +372,67 @@ let notificationChannelUserId = null;
           <div id="vx-chat-call-mount" class="vx-chat-call-mount"></div>
           <div id="vx-chat-messages" class="vx-chat-messages" aria-live="polite"></div>
           <form id="vx-chat-send-form" class="vx-chat-compose">
-            <textarea id="vx-chat-message-input" maxlength="4000" required
-              placeholder="Напишите сообщение…"
-              title="Enter — отправить, Shift+Enter — новая строка"
-              aria-label="Текст сообщения"></textarea>
-            <button type="submit" class="vx-chat-send">Отправить</button>
+            <input id="vx-chat-attachment-input" class="vx-chat-file-input"
+              type="file" accept="image/jpeg,image/png,image/webp,application/pdf"
+              aria-label="Выбрать файл для отправки" hidden>
+            <div id="vx-chat-attachment-preview"
+              class="vx-chat-attachment-preview" aria-live="polite" hidden></div>
+
+            <button id="vx-chat-attach" type="button" class="vx-chat-attach"
+              aria-label="Прикрепить файл" title="Прикрепить файл">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.82-2.83l8.49-8.48"/>
+              </svg>
+            </button>
+
+            <div class="vx-chat-compose-field">
+              <textarea id="vx-chat-message-input" maxlength="4000"
+                placeholder="Напишите сообщение…"
+                title="Enter — отправить, Shift+Enter — новая строка"
+                aria-label="Текст сообщения"></textarea>
+
+              <button id="vx-chat-emoji" type="button" class="vx-chat-emoji"
+                aria-label="Выбрать смайлик" title="Смайлики"
+                aria-expanded="false" aria-controls="vx-chat-emoji-picker">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="9" cy="10" r="1" class="vx-chat-emoji-eye"/>
+                  <circle cx="15" cy="10" r="1" class="vx-chat-emoji-eye"/>
+                  <path d="M8 14s1.4 2 4 2 4-2 4-2"/>
+                </svg>
+              </button>
+
+              <div id="vx-chat-emoji-picker" class="vx-chat-emoji-picker"
+                role="group" aria-label="Смайлики" hidden>
+                <button type="button" data-vx-chat-emoji="😀" aria-label="😀">😀</button>
+                <button type="button" data-vx-chat-emoji="😃" aria-label="😃">😃</button>
+                <button type="button" data-vx-chat-emoji="😄" aria-label="😄">😄</button>
+                <button type="button" data-vx-chat-emoji="😁" aria-label="😁">😁</button>
+                <button type="button" data-vx-chat-emoji="😅" aria-label="😅">😅</button>
+                <button type="button" data-vx-chat-emoji="😂" aria-label="😂">😂</button>
+                <button type="button" data-vx-chat-emoji="🙂" aria-label="🙂">🙂</button>
+                <button type="button" data-vx-chat-emoji="😉" aria-label="😉">😉</button>
+                <button type="button" data-vx-chat-emoji="😊" aria-label="😊">😊</button>
+                <button type="button" data-vx-chat-emoji="😍" aria-label="😍">😍</button>
+                <button type="button" data-vx-chat-emoji="🥰" aria-label="🥰">🥰</button>
+                <button type="button" data-vx-chat-emoji="😎" aria-label="😎">😎</button>
+                <button type="button" data-vx-chat-emoji="🤔" aria-label="🤔">🤔</button>
+                <button type="button" data-vx-chat-emoji="😢" aria-label="😢">😢</button>
+                <button type="button" data-vx-chat-emoji="😡" aria-label="😡">😡</button>
+                <button type="button" data-vx-chat-emoji="👍" aria-label="👍">👍</button>
+                <button type="button" data-vx-chat-emoji="👎" aria-label="👎">👎</button>
+                <button type="button" data-vx-chat-emoji="👋" aria-label="👋">👋</button>
+                <button type="button" data-vx-chat-emoji="🙏" aria-label="🙏">🙏</button>
+                <button type="button" data-vx-chat-emoji="❤️" aria-label="❤️">❤️</button>
+                <button type="button" data-vx-chat-emoji="💙" aria-label="💙">💙</button>
+                <button type="button" data-vx-chat-emoji="🔥" aria-label="🔥">🔥</button>
+                <button type="button" data-vx-chat-emoji="🎉" aria-label="🎉">🎉</button>
+                <button type="button" data-vx-chat-emoji="✅" aria-label="✅">✅</button>
+              </div>
+            </div>
+
+            <button type="submit" class="vx-chat-send"
+              aria-label="Отправить сообщение">Отправить</button>
           </form>
         </section>
         <aside id="vx-chat-details" class="vx-chat-details"
@@ -416,6 +472,19 @@ let notificationChannelUserId = null;
   const inboxList = document.getElementById("vx-chat-list");
   const messagesBox = document.getElementById("vx-chat-messages");
   const messageInput = document.getElementById("vx-chat-message-input");
+  const attachmentInput = document.getElementById("vx-chat-attachment-input");
+  const attachmentPreview = document.getElementById("vx-chat-attachment-preview");
+  const attachButton = document.getElementById("vx-chat-attach");
+  const emojiButton = document.getElementById("vx-chat-emoji");
+  const emojiPicker = document.getElementById("vx-chat-emoji-picker");
+  const sendForm = document.getElementById("vx-chat-send-form");
+  const chatAttachmentExtensions = new Map([
+    ["image/jpeg", "jpg"],
+    ["image/png", "png"],
+    ["image/webp", "webp"],
+    ["application/pdf", "pdf"]
+  ]);
+  let selectedChatAttachment = null;
   const peerNameElement = document.getElementById("vx-chat-peer-name");
   const peerAvatarInitial = document.getElementById("vx-chat-peer-initial");
   const peerAvatarImage = document.getElementById("vx-chat-peer-image");
@@ -890,7 +959,7 @@ let notificationChannelUserId = null;
     const conversationId = activeConversation.id;
     const { data, error } = await client
       .from("messages")
-      .select("id,sender_id,body,created_at")
+      .select("id,sender_id,body,created_at,attachment_path,attachment_name,attachment_mime,attachment_size")
       .eq("conversation_id", conversationId)
       .order("created_at", { ascending: false })
       .limit(200);
@@ -902,8 +971,41 @@ let notificationChannelUserId = null;
 
     if (!activeConversation || activeConversation.id !== conversationId) return;
 
-    messagesBox.replaceChildren();
     const messages = (Array.isArray(data) ? data : []).reverse();
+    const attachmentMessages = messages.filter(message => message.attachment_path);
+    const signedAttachmentUrls = new Map();
+
+    for (let offset = 0; offset < attachmentMessages.length; offset += 20) {
+      const batch = attachmentMessages.slice(offset, offset + 20);
+      const results = await Promise.all(batch.map(async message => {
+        try {
+          const { data: signedData, error: signedError } = await client
+            .storage
+            .from("chat-attachments")
+            .createSignedUrl(message.attachment_path, 3600);
+
+          if (signedError) throw signedError;
+
+          return {
+            path: message.attachment_path,
+            url: signedData?.signedUrl || ""
+          };
+        } catch (signedError) {
+          console.warn(
+            "Не удалось открыть вложение чата:",
+            signedError?.message || signedError
+          );
+          return { path: message.attachment_path, url: "" };
+        }
+      }));
+
+      results.forEach(result => {
+        signedAttachmentUrls.set(result.path, result.url);
+      });
+    }
+
+    if (!activeConversation || activeConversation.id !== conversationId) return;
+    messagesBox.replaceChildren();
 
     if (!messages.length) {
       const empty = document.createElement("p");
@@ -924,7 +1026,7 @@ let notificationChannelUserId = null;
     const yesterdayKey = makeDateKey(yesterday);
     let previousDateKey = "";
 
-    messages.forEach(message => {
+    for (const message of messages) {
       const messageDate = message.created_at ? new Date(message.created_at) : null;
       if (messageDate && Number.isFinite(messageDate.getTime())) {
         const dateKey = makeDateKey(messageDate);
@@ -992,9 +1094,70 @@ let notificationChannelUserId = null;
         item.append(avatar);
       }
 
-      item.append(author, body, time);
+      item.append(author, body);
+
+      if (message.attachment_path) {
+        item.classList.add("has-attachment");
+
+        const attachmentName = String(message.attachment_name || "Вложение");
+        const attachmentUrl = signedAttachmentUrls.get(message.attachment_path) || "";
+        const attachment = document.createElement("div");
+        attachment.className = "vx-chat-message-attachment";
+
+        if (
+          attachmentUrl &&
+          ["image/jpeg", "image/png", "image/webp"].includes(message.attachment_mime)
+        ) {
+          const link = document.createElement("a");
+          link.className = "vx-chat-message-attachment-link";
+          link.href = attachmentUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.setAttribute("aria-label", "Открыть изображение: " + attachmentName);
+
+          const image = document.createElement("img");
+          image.className = "vx-chat-message-attachment-image";
+          image.src = attachmentUrl;
+          image.alt = attachmentName;
+          image.loading = "lazy";
+          image.decoding = "async";
+
+          const caption = document.createElement("span");
+          caption.className = "vx-chat-message-attachment-name";
+          caption.textContent = attachmentName;
+
+          link.append(image);
+          attachment.append(link, caption);
+        } else if (attachmentUrl && message.attachment_mime === "application/pdf") {
+          const link = document.createElement("a");
+          link.className = "vx-chat-message-attachment-pdf";
+          link.href = attachmentUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+
+          const badge = document.createElement("span");
+          badge.className = "vx-chat-message-attachment-badge";
+          badge.textContent = "PDF";
+
+          const name = document.createElement("span");
+          name.className = "vx-chat-message-attachment-name";
+          name.textContent = attachmentName;
+
+          link.append(badge, name);
+          attachment.append(link);
+        } else {
+          const unavailable = document.createElement("span");
+          unavailable.className = "vx-chat-message-attachment-unavailable";
+          unavailable.textContent = "Вложение недоступно: " + attachmentName;
+          attachment.append(unavailable);
+        }
+
+        item.append(attachment);
+      }
+
+      item.append(time);
       messagesBox.append(item);
-    });
+    }
 
     messagesBox.scrollTop = messagesBox.scrollHeight;
         const latestMessage = messages[messages.length - 1];
@@ -1021,6 +1184,8 @@ let notificationChannelUserId = null;
   }
 
   function openThread(conversation, callId = "") {
+    clearSelectedChatAttachment();
+    setEmojiPickerOpen(false);
     activeConversation = conversation;
     inboxListPanel.hidden = true;
     threadPanel.hidden = false;
@@ -1336,8 +1501,124 @@ let notificationChannelUserId = null;
     messageInput.style.overflowY = contentHeight > maxHeight ? "auto" : "hidden";
   }
 
-  messageInput.addEventListener("input", resizeChatMessageInput);
+  let rememberedSelectionStart = 0;
+  let rememberedSelectionEnd = 0;
+
+  function rememberMessageSelection() {
+    rememberedSelectionStart = messageInput.selectionStart;
+    rememberedSelectionEnd = messageInput.selectionEnd;
+  }
+
+  messageInput.addEventListener("input", () => {
+    resizeChatMessageInput();
+    rememberMessageSelection();
+  });
+  messageInput.addEventListener("click", rememberMessageSelection);
+  messageInput.addEventListener("keyup", rememberMessageSelection);
+  messageInput.addEventListener("select", rememberMessageSelection);
   resizeChatMessageInput();
+
+  function getSafeChatAttachmentName(name) {
+    const cleaned = String(name || "attachment")
+      .replace(/[\u0000-\u001f\u007f]/g, " ")
+      .replace(/[\\/]/g, "_")
+      .trim();
+
+    return Array.from(cleaned).slice(0, 255).join("") || "attachment";
+  }
+
+  function formatChatFileSize(size) {
+    if (size >= 1024 * 1024) {
+      return `${(size / (1024 * 1024)).toFixed(1)} МБ`;
+    }
+    return `${Math.max(1, Math.ceil(size / 1024))} КБ`;
+  }
+
+  function clearSelectedChatAttachment() {
+    selectedChatAttachment = null;
+    attachmentInput.value = "";
+    attachmentPreview.replaceChildren();
+    attachmentPreview.hidden = true;
+  }
+
+  attachButton.addEventListener("click", () => {
+    if (!attachButton.disabled) attachmentInput.click();
+  });
+
+  attachmentInput.addEventListener("change", () => {
+    const file = attachmentInput.files?.[0] || null;
+    clearSelectedChatAttachment();
+    if (!file) return;
+
+    if (!chatAttachmentExtensions.has(file.type)) {
+      setStatus("Поддерживаются только JPG, PNG, WebP и PDF.");
+      return;
+    }
+
+    if (file.size < 1 || file.size > 10 * 1024 * 1024) {
+      setStatus("Размер файла должен быть не более 10 МБ.");
+      return;
+    }
+
+    selectedChatAttachment = file;
+
+    const icon = document.createElement("span");
+    icon.className = "vx-chat-attachment-preview-icon";
+    icon.textContent = file.type === "application/pdf" ? "PDF" : "IMG";
+
+    const name = document.createElement("span");
+    name.className = "vx-chat-attachment-preview-name";
+    name.textContent =
+      `${getSafeChatAttachmentName(file.name)} · ${formatChatFileSize(file.size)}`;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "vx-chat-attachment-preview-remove";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Убрать вложение");
+    remove.addEventListener("click", () => {
+      clearSelectedChatAttachment();
+      messageInput.focus();
+    });
+
+    attachmentPreview.append(icon, name, remove);
+    attachmentPreview.hidden = false;
+  });
+
+  function setEmojiPickerOpen(isOpen) {
+    emojiPicker.hidden = !isOpen;
+    emojiButton.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  emojiButton.addEventListener("click", () => {
+    setEmojiPickerOpen(emojiPicker.hidden);
+  });
+
+  emojiPicker.querySelectorAll("[data-vx-chat-emoji]").forEach(button => {
+    button.addEventListener("click", () => {
+      const emoji = button.dataset.vxChatEmoji || "";
+      const valueLength = messageInput.value.length;
+      const start = Math.max(0, Math.min(rememberedSelectionStart, valueLength));
+      const end = Math.max(start, Math.min(rememberedSelectionEnd, valueLength));
+
+      messageInput.focus();
+      messageInput.setRangeText(emoji, start, end, "end");
+      messageInput.dispatchEvent(new Event("input", { bubbles: true }));
+      setEmojiPickerOpen(false);
+    });
+  });
+
+  document.addEventListener("pointerdown", event => {
+    if (emojiPicker.hidden) return;
+    const target = event.target;
+    if (
+      target instanceof Node &&
+      !emojiPicker.contains(target) &&
+      !emojiButton.contains(target)
+    ) {
+      setEmojiPickerOpen(false);
+    }
+  });
 
   messageInput.addEventListener("keydown", event => {
     if (event.key !== "Enter" || event.shiftKey ||
@@ -1348,7 +1629,7 @@ let notificationChannelUserId = null;
     messageInput.form?.requestSubmit();
   });
 
-  document.getElementById("vx-chat-send-form").addEventListener("submit", async event => {
+  sendForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     if (!currentSession || !activeConversation) {
@@ -1356,42 +1637,145 @@ let notificationChannelUserId = null;
       return;
     }
 
-    const body = messageInput.value.trim();
-    if (!body) return;
+    const attachmentFile = selectedChatAttachment;
+    const typedBody = messageInput.value.trim();
 
-    const sendButton = event.currentTarget.querySelector('[type="submit"]');
-    if (sendButton.disabled) return;
-    sendButton.disabled = true;
-
-      const { data: sentMessages, error } = await client
-      .from("messages")
-      .insert({
-        conversation_id: activeConversation.id,
-        sender_id: currentSession.user.id,
-        body
-      })
-      .select("id");
-    sendButton.disabled = false;
-
-    if (error) {
-      setStatus("Не удалось отправить сообщение: " + error.message);
+    if (!typedBody && !attachmentFile) {
+      setStatus("Напишите сообщение или прикрепите файл.");
+      messageInput.focus();
       return;
+    }
+
+    const sendButton = sendForm.querySelector('[type="submit"]');
+    if (!sendButton || sendButton.disabled) return;
+
+    const conversationId = activeConversation.id;
+    const senderId = currentSession.user.id;
+    const safeAttachmentName = attachmentFile
+      ? getSafeChatAttachmentName(attachmentFile.name)
+      : "";
+    const body = typedBody || `📎 ${safeAttachmentName}`;
+
+    sendButton.disabled = true;
+    messageInput.disabled = true;
+    attachmentInput.disabled = true;
+    attachButton.disabled = true;
+    emojiButton.disabled = true;
+    setEmojiPickerOpen(false);
+
+    let uploadedPath = "";
+    let cleanupPathOnDatabaseError = "";
+    let sentMessages = null;
+
+    try {
+      const row = {
+        conversation_id: conversationId,
+        sender_id: senderId,
+        body
+      };
+
+      if (attachmentFile) {
+        const extension = chatAttachmentExtensions.get(attachmentFile.type);
+
+        if (
+          !extension ||
+          attachmentFile.size < 1 ||
+          attachmentFile.size > 10 * 1024 * 1024
+        ) {
+          throw new Error("Выберите JPG, PNG, WebP или PDF размером до 10 МБ.");
+        }
+
+        const attachmentId = window.crypto?.randomUUID?.();
+        if (!attachmentId) {
+          throw new Error("Браузер не поддерживает безопасную загрузку файлов.");
+        }
+
+        const path =
+          `${conversationId}/${senderId}/${attachmentId}.${extension}`;
+
+        const { error: uploadError } = await client
+          .storage
+          .from("chat-attachments")
+          .upload(path, attachmentFile, {
+            cacheControl: "3600",
+            contentType: attachmentFile.type,
+            upsert: false
+          });
+
+        if (uploadError) {
+          throw new Error("Не удалось загрузить файл: " + uploadError.message);
+        }
+
+        uploadedPath = path;
+        row.attachment_path = path;
+        row.attachment_name = safeAttachmentName;
+        row.attachment_mime = attachmentFile.type;
+        row.attachment_size = attachmentFile.size;
+      }
+
+      const { data, error } = await client
+        .from("messages")
+        .insert(row)
+        .select("id");
+
+      if (error) {
+        cleanupPathOnDatabaseError = uploadedPath;
+        uploadedPath = "";
+        throw new Error("Не удалось отправить сообщение: " + error.message);
+      }
+
+      sentMessages = data;
+      uploadedPath = "";
+    } catch (error) {
+      if (cleanupPathOnDatabaseError) {
+        try {
+          const { error: cleanupError } = await client
+            .storage
+            .from("chat-attachments")
+            .remove([cleanupPathOnDatabaseError]);
+
+          if (cleanupError) {
+            console.warn("Не удалось убрать неиспользуемое вложение:", cleanupError.message);
+          }
+        } catch (cleanupError) {
+          console.warn("Не удалось убрать неиспользуемое вложение:", cleanupError);
+        }
+      }
+
+      setStatus(error?.message || "Не удалось отправить сообщение.");
+      return;
+    } finally {
+      sendButton.disabled = false;
+      messageInput.disabled = false;
+      attachmentInput.disabled = false;
+      attachButton.disabled = false;
+      emojiButton.disabled = false;
     }
 
     const sentId = Array.isArray(sentMessages) ? sentMessages[0]?.id : null;
     if (sentId && window.VORTEX_PUSH?.notifyMessage) {
-      Promise.resolve(window.VORTEX_PUSH.notifyMessage(sentId)).catch(pushError => {
+      try {
+        Promise.resolve(window.VORTEX_PUSH.notifyMessage(sentId)).catch(pushError => {
+          console.warn("Push не отправлен:", pushError?.message || pushError);
+        });
+      } catch (pushError) {
         console.warn("Push не отправлен:", pushError?.message || pushError);
-      });
+      }
     }
 
     messageInput.value = "";
+    rememberedSelectionStart = 0;
+    rememberedSelectionEnd = 0;
     resizeChatMessageInput();
-    setStatus("Сообщение отправлено внутри ВОРТЕКС.");
-    loadMessages();
-    loadInbox();
+    clearSelectedChatAttachment();
+    setStatus(
+      attachmentFile
+        ? "Сообщение с вложением отправлено внутри ВОРТЕКС."
+        : "Сообщение отправлено внутри ВОРТЕКС."
+    );
+    void loadMessages();
+    void loadInbox();
   });
-
   if (cardsRoot) {
     cardsRoot.addEventListener("click", event => {
       const target = event.target instanceof Element ? event.target : null;
