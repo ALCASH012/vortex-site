@@ -325,3 +325,93 @@ body.vx-reduce-motion .hero::before {
     background: #155e4b !important;
   }
 }
+
+/* Основная боковая панель: кнопки и состояния в стиле панели чата */
+@media (min-width: 900px) {
+  .topbar .nav > .vx-main-nav-item {
+    position:static !important;
+    display:flex !important;
+    flex:0 0 auto !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:12px !important;
+    box-sizing:border-box !important;
+    width:100% !important;
+    min-width:0 !important;
+    height:44px !important;
+    min-height:44px !important;
+    margin:0 !important;
+    padding:0 12px !important;
+    border:1px solid rgba(255,255,255,.06) !important;
+    border-radius:12px !important;
+    color:#e2e8f0 !important;
+    background:rgba(255,255,255,.02) !important;
+    font-family:inherit !important;
+    font-size:14px !important;
+    font-weight:500 !important;
+    line-height:1.2 !important;
+    text-align:left !important;
+    text-decoration:none !important;
+    white-space:nowrap !important;
+    box-shadow:none !important;
+    cursor:pointer !important;
+    transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .1s ease !important;
+  }
+
+  .topbar .nav > .vx-main-nav-item > .vx-main-nav-icon {
+    display:block !important;
+    flex:0 0 22px !important;
+    width:22px !important;
+    height:22px !important;
+    color:#8bcfff !important;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+
+  .topbar .nav > .vx-main-nav-item > .vx-main-nav-label {
+    display:block !important;
+    flex:0 1 auto !important;
+    min-width:0 !important;
+    color:inherit !important;
+    font-family:inherit !important;
+    font-size:14px !important;
+    font-weight:500 !important;
+    line-height:1.2 !important;
+  }
+
+  .topbar .nav > .vx-main-nav-item:hover {
+    border-color:rgba(59,130,246,.4) !important;
+    color:#fff !important;
+    background:linear-gradient(135deg,rgba(29,78,216,.08),rgba(56,189,248,.08)) !important;
+    box-shadow:0 0 0 1px rgba(59,130,246,.2),0 8px 24px rgba(59,130,246,.15) !important;
+    transform:none !important;
+  }
+
+  .topbar .nav > .vx-main-nav-item:active {
+    border-color:rgba(59,130,246,.5) !important;
+    color:#fff !important;
+    background:rgba(59,130,246,.12) !important;
+    transform:translateY(1px) !important;
+  }
+
+  .topbar .nav > .vx-main-nav-item:focus-visible {
+    outline:2px solid rgba(56,189,248,.9) !important;
+    outline-offset:2px !important;
+    border-color:rgba(56,189,248,.6) !important;
+    box-shadow:0 0 0 4px rgba(56,189,248,.15) !important;
+  }
+
+  /* На кнопке Вихря используем SVG, сохраняя исходный элемент и обработчик. */
+  .topbar .nav > #vx-vihor-trigger > .vx-vihor-orb {
+    display:none !important;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .topbar .nav > .vx-main-nav-item {
+    transition:none !important;
+  }
+}
