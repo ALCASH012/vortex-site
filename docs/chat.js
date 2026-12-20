@@ -296,14 +296,28 @@ let notificationChannelUserId = null;
         </div>
       </header>
       <nav class="vx-chat-desktop-nav" aria-label="Навигация">
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="home"><span aria-hidden="true">⌂</span>Главный экран</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="profile"><span aria-hidden="true">◉</span>Профиль</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="support"><span aria-hidden="true">?</span>Поддержка</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="vihor"><span aria-hidden="true">✦</span>Вихрь</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="favorites"><span aria-hidden="true">♡</span>Избранное</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="subscriptions"><span aria-hidden="true">▤</span>Подписки</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="home">
+          <span class="vx-chat-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.5 10.5 12 3.4l8.5 7.1v9a1.2 1.2 0 0 1-1.2 1.2h-4.8v-6H9.5v6H4.7a1.2 1.2 0 0 1-1.2-1.2z" fill="currentColor" stroke="none"/></svg></span>Главный экран
+        </button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="profile">
+          <span class="vx-chat-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5.2 20c.6-3.2 3-5.2 6.8-5.2s6.2 2 6.8 5.2"/></svg></span>Профиль
+        </button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="support">
+          <span class="vx-chat-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.5 13v-1a8.5 8.5 0 0 1 17 0v1"/><rect x="3.2" y="12" width="4.2" height="6.8" rx="2"/><rect x="16.6" y="12" width="4.2" height="6.8" rx="2"/><path d="M20.8 18.2a3.1 3.1 0 0 1-3.1 3.1h-2"/></svg></span>Поддержка
+        </button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="vihor">
+          <span class="vx-chat-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M17.6 8.1c-1.6-2.2-4.6-3.2-7.2-2.3-2.6.9-4.3 3.4-4.1 6.1.2 2.7 2.3 4.7 4.8 4.8 2 .1 3.7-1.4 3.7-3.2 0-1.5-1.2-2.6-2.7-2.5-1 .1-1.8.9-1.8 1.9"/></svg></span>Вихрь
+        </button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="favorites">
+          <span class="vx-chat-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 3.1 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Избранное
+        </button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="subscriptions">
+          <span class="vx-chat-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5.2" width="17" height="13.6" rx="2"/><path d="M4 9.2h16M7.2 14.3h4.5"/></svg></span>Подписки
+        </button>
         <div class="vx-chat-nav-spacer"></div>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="settings"><span aria-hidden="true">⚙</span>Настройки</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="settings">
+          <span class="vx-chat-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M10 3.8h4l.6 2.2a7 7 0 0 1 1.5.9l2.2-.7 2 3.5-1.7 1.4a7 7 0 0 1 0 1.8l1.7 1.4-2 3.5-2.2-.7a7 7 0 0 1-1.5.9l-.6 2.2h-4l-.6-2.2a7 7 0 0 1-1.5-.9l-2.2.7-2-3.5 1.7-1.4a7 7 0 0 1 0-1.8L3.7 9.7l2-3.5 2.2.7a7 7 0 0 1 1.5-.9z"/><circle cx="12" cy="12" r="2.5"/></svg></span>Настройки
+        </button>
         <div class="vx-chat-nav-promo"><strong>ВОРТЕКС</strong><span>Объявления и переписки — рядом</span></div>
       </nav>
       <p id="vx-chat-status" class="vx-chat-status" role="status" aria-live="polite"></p>
