@@ -296,16 +296,14 @@ let notificationChannelUserId = null;
         </div>
       </header>
       <nav class="vx-chat-desktop-nav" aria-label="Навигация">
-        <button type="button" class="vx-chat-nav-item is-active" data-vx-chat-nav="chats"><span>▣</span>Чаты</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="listings"><span>▱</span>Объявления</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="jobs"><span>▤</span>Работа</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="housing"><span>⌂</span>Жильё</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="pets"><span>♧</span>Питомцы</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="sales"><span>▣</span>Продажи</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="home"><span aria-hidden="true">⌂</span>Главный экран</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="profile"><span aria-hidden="true">◉</span>Профиль</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="support"><span aria-hidden="true">?</span>Поддержка</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="vihor"><span aria-hidden="true">✦</span>Вихрь</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="favorites"><span aria-hidden="true">♡</span>Избранное</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="subscriptions"><span aria-hidden="true">▤</span>Подписки</button>
         <div class="vx-chat-nav-spacer"></div>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="settings"><span>⚙</span>Настройки</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="help"><span>?</span>Помощь</button>
-        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="signout"><span>⇥</span>Выход</button>
+        <button type="button" class="vx-chat-nav-item" data-vx-chat-nav="settings"><span aria-hidden="true">⚙</span>Настройки</button>
         <div class="vx-chat-nav-promo"><strong>ВОРТЕКС</strong><span>Объявления и переписки — рядом</span></div>
       </nav>
       <p id="vx-chat-status" class="vx-chat-status" role="status" aria-live="polite"></p>
@@ -1438,46 +1436,48 @@ let notificationChannelUserId = null;
   const desktopChatNav = chatDialog.querySelector(".vx-chat-desktop-nav");
   desktopChatNav?.addEventListener("click", event => {
     const button = event.target.closest("[data-vx-chat-nav]");
-    if (!button) return;
+    if (!button || !desktopChatNav.contains(button)) return;
 
     const action = button.dataset.vxChatNav;
-    if (action === "chats") return;
-
-    if (action === "settings" || action === "help") {
+    if (action === "home") {
       chatDialog.close();
-      const targetId = action === "settings" ? "vx-open" : "vx-support-top";
-      document.getElementById(targetId)?.click();
+      const homeButton = document.querySelector(
+        '#vortex-mobile-nav [data-vortex-action="home"]'
+      );
+      if (homeButton) {
+        homeButton.click();
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
       return;
     }
 
-    if (action === "signout") {
-      document.getElementById("vx-chat-signout")?.click();
-      return;
-    }
-
-    const categoryByAction = {
-      listings: "all",
-      jobs: "jobs",
-      housing: "housing",
-      pets: "pets",
-      sales: "sales"
+    const targetSelectorByAction = {
+      profile: "#vx-profile-top",
+      support: "#vx-support-top, .vx-support-top",
+      vihor: "#vx-vihor-trigger-mobile, #vx-vihor-trigger, [data-vortex-action='vihor']",
+      favorites: "#vx-favorites-top",
+      subscriptions: "#vx-subscriptions-top",
+      settings: "#vx-open, #openSettings, .settings-open-button"
     };
-    const category = categoryByAction[action];
-    const categoryFilter = document.getElementById("categoryFilter");
-    if (!category || !categoryFilter) return;
+    const labelByAction = {
+      profile: "Профиль",
+      support: "Поддержка",
+      vihor: "Вихрь",
+      favorites: "Избранное",
+      subscriptions: "Подписки",
+      settings: "Настройки"
+    };
+    const targetSelector = targetSelectorByAction[action];
+    const target = targetSelector ? document.querySelector(targetSelector) : null;
 
-    const query = document.getElementById("query");
-    const city = document.getElementById("city");
-    if (query) query.value = "";
-    if (city) city.value = "";
-    categoryFilter.value = category;
-    categoryFilter.dispatchEvent(new Event("change", { bubbles: true }));
+    if (!target) {
+      setStatus(`Кнопка «${labelByAction[action] || "Выбранный раздел"}» пока недоступна.`);
+      return;
+    }
 
     chatDialog.close();
-    document.getElementById("cards")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    target.click();
   });
 
 
