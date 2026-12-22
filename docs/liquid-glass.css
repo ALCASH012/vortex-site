@@ -225,9 +225,8 @@ body.vx-reduce-motion .hero::before {
     overflow-x: hidden !important;
     overflow-y: auto !important;
     border: 0 !important;
-    border-right: 1px solid rgba(91, 137, 215, .27) !important;
-    background: rgba(3, 9, 22, .97) !important;
-    box-shadow: 8px 0 30px rgba(0, 0, 0, .25) !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
 
   .topbar > .container.nav {
