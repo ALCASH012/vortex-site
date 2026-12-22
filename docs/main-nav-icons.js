@@ -3,6 +3,28 @@
   const nav = document.querySelector(".topbar > .container.nav");
   if (!nav) return;
 
+  const brandLink = nav.querySelector(".brand");
+  if (brandLink) {
+    brandLink.setAttribute("aria-label", "ВОРТЕКС — Главный экран");
+
+    let heading = brandLink.querySelector(".vx-main-nav-heading");
+    if (!heading) {
+      heading = document.createElement("span");
+      heading.className = "vx-main-nav-heading";
+
+      const eyebrow = document.createElement("span");
+      eyebrow.className = "vx-main-nav-eyebrow";
+      eyebrow.textContent = "ВОРТЕКС";
+
+      const title = document.createElement("span");
+      title.className = "vx-main-nav-title";
+      title.textContent = "Главный экран";
+
+      heading.append(eyebrow, title);
+      brandLink.append(heading);
+    }
+  }
+
   const iconPaths = {
     home: '<path d="M3.5 10.5 12 3.4l8.5 7.1v9a1.2 1.2 0 0 1-1.2 1.2h-4.8v-6H9.5v6H4.7a1.2 1.2 0 0 1-1.2-1.2z" fill="currentColor" stroke="none"/>',
     profile: '<circle cx="12" cy="8" r="3.2"/><path d="M5.2 20c.6-3.2 3-5.2 6.8-5.2s6.2 2 6.8 5.2"/>',

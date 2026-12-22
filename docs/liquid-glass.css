@@ -414,3 +414,118 @@ body.vx-reduce-motion .hero::before {
     transition:none !important;
   }
 }
+
+/* Открытая левая навигация главной страницы */
+@media (min-width: 900px) {
+  html body:not(.light-theme) .topbar,
+  html body.light-theme .topbar {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html body:not(.light-theme) .topbar::before,
+  html body:not(.light-theme) .topbar::after,
+  html body.light-theme .topbar::before,
+  html body.light-theme .topbar::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html body:not(.light-theme) .topbar > .container.nav,
+  html body.light-theme .topbar > .container.nav {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html body:not(.light-theme) .topbar > .container.nav > .brand,
+  html body.light-theme .topbar > .container.nav > .brand {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 72px !important;
+    margin: 0 0 5px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #f6f9ff !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+  }
+
+  html body:not(.light-theme) .topbar > .container.nav > .brand .vortex-full-logo,
+  html body.light-theme .topbar > .container.nav > .brand .vortex-full-logo {
+    display: block !important;
+    flex: 0 0 72px !important;
+    width: 72px !important;
+    height: 72px !important;
+    border-radius: 50% !important;
+  }
+
+  .topbar .brand .vx-main-nav-heading {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  .topbar .brand .vx-main-nav-eyebrow {
+    color: #66baff !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: .12em !important;
+    line-height: 1.2 !important;
+    text-transform: uppercase !important;
+  }
+
+  .topbar .brand .vx-main-nav-title {
+    color: #f6f9ff !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+  }
+
+  html body.light-theme .topbar .brand .vx-main-nav-title {
+    color: #18231f !important;
+  }
+
+  html body.light-theme .topbar .brand .vx-main-nav-eyebrow {
+    color: #176bb3 !important;
+  }
+}
+
+
+/* На широком экране центрируем содержимое относительно всего окна */
+@media (min-width: 1800px) {
+  body > main.container {
+    position: relative !important;
+    left: -116px !important;
+  }
+}
+
+
+/* Круглая подложка логотипа главной, как в окне сообщений */
+@media (min-width: 900px) {
+  .topbar > .container.nav > .brand .vortex-full-logo {
+    box-sizing: border-box !important;
+    border: 1px solid #263b62 !important;
+    border-radius: 50% !important;
+    background: #030918 !important;
+  }
+}
