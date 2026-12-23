@@ -528,6 +528,72 @@
   const topTab = document.createElement("button");
   topTab.type = "button";
   topTab.id = "vx-favorites-top";
+  function syncDesktopCurrentNavFromTitle() {
+    if (!window.matchMedia("(min-width: 900px)").matches) return;
+
+    const nav = document.querySelector(".topbar > .container.nav");
+    if (!nav) return;
+
+    const titleNode = nav.querySelector(".brand .vx-main-nav-title");
+    if (!titleNode) return;
+
+    const selectorByTitle = {
+      "Главный экран": "#vx-home-top",
+      "Профиль": "#vx-profile-top",
+      "Избранное": "#vx-favorites-top",
+      "Подписки": "#vx-subscriptions-top"
+    };
+
+    nav.querySelectorAll("[aria-current='page']").forEach(item => {
+      item.removeAttribute("aria-current");
+    });
+
+    const selector = selectorByTitle[titleNode.textContent.trim()];
+    if (!selector) return;
+
+    const activeItem = nav.querySelector(selector);
+    if (activeItem) activeItem.setAttribute("aria-current", "page");
+  }
+
+  if (!document.getElementById("vx-desktop-section-current-style")) {
+    const sectionStyle = document.createElement("style");
+    sectionStyle.id = "vx-desktop-section-current-style";
+    sectionStyle.textContent = `
+      @media (min-width: 900px) {
+        .topbar > .container.nav [aria-current="page"] {
+          border-color: rgba(73, 151, 239, .42) !important;
+          background-color: rgba(42, 113, 192, .16) !important;
+        }
+      }
+    `;
+    document.head.appendChild(sectionStyle);
+  }
+
+  topTab.addEventListener("click", () => {
+    window.requestAnimationFrame(() => {
+      if (!window.matchMedia("(min-width: 900px)").matches) return;
+
+      const titleNode = document.querySelector(
+        ".topbar > .container.nav > .brand .vx-main-nav-title"
+      );
+      if (titleNode) {
+        titleNode.textContent = page.hidden ? "Главный экран" : "Избранное";
+      }
+
+      syncDesktopCurrentNavFromTitle();
+    });
+  });
+
+  const navForTitleSync = document.querySelector(".topbar > .container.nav");
+  if (navForTitleSync) {
+    const titleObserver = new MutationObserver(syncDesktopCurrentNavFromTitle);
+    titleObserver.observe(navForTitleSync, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+    window.requestAnimationFrame(syncDesktopCurrentNavFromTitle);
+  }
   topTab.className = "vx-favorites-top";
   topTab.innerHTML = "<span aria-hidden='true'>♡</span><span>Избранное</span>";
   topTab.setAttribute("aria-label", "Открыть избранное");

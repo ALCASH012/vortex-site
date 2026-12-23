@@ -287,12 +287,21 @@
     });
   }
 
+  function setDesktopSectionTitle(title) {
+    if (!window.matchMedia("(min-width: 900px)").matches) return;
+    const titleNode = document.querySelector(
+      ".topbar > .container.nav > .brand .vx-main-nav-title"
+    );
+    if (titleNode) titleNode.textContent = title;
+  }
+
   function showSubscriptions() {
     [...main.children].forEach(element => {
       element.hidden = element !== page;
     });
     page.hidden = false;
     setMobileActive("subscriptions");
+    setDesktopSectionTitle("Подписки");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -301,6 +310,7 @@
     homeElements.forEach(element => { element.hidden = false; });
     if (profilePage) profilePage.hidden = true;
     setMobileActive("home");
+    setDesktopSectionTitle("Главный экран");
   }
 
   function toggleSubscriptions() {

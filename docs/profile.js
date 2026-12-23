@@ -248,9 +248,18 @@
     $("vx-profile-avatar").textContent = Array.from(name)[0]?.toUpperCase() || "В";
   }
 
+  function setDesktopSectionTitle(title) {
+    if (!window.matchMedia("(min-width: 900px)").matches) return;
+    const titleNode = document.querySelector(
+      ".topbar > .container.nav > .brand .vx-main-nav-title"
+    );
+    if (titleNode) titleNode.textContent = title;
+  }
+
   function closeProfile() {
     homeContent.forEach(element => { element.hidden = false; });
     page.hidden = true;
+    setDesktopSectionTitle("Главный экран");
     mobileProfile?.classList.remove("active");
   }
 
@@ -262,6 +271,7 @@
     fillProfile();
     homeContent.forEach(element => { element.hidden = true; });
     page.hidden = false;
+    setDesktopSectionTitle("Профиль");
     mobileNav?.querySelectorAll("button").forEach(button => {
       button.classList.toggle("active", button === mobileProfile);
     });
