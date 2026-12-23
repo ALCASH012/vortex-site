@@ -136,6 +136,11 @@ let notificationChannelUserId = null;
       font:inherit; font-weight:700; cursor:pointer;
     }
     .vx-chat-close { width:38px; font-size:20px; }
+    .vx-chat-header-tools {
+      display:flex; align-items:center; gap:8px;
+    }
+    .vx-chat-header-signout { white-space:nowrap; }
+    .vx-chat-header-signout[hidden] { display:none !important; }
     .vx-chat-status { min-height:20px; margin:10px 0; color:#c7d4df; font-size:12px; line-height:1.5; }
     .vx-chat-explainer,.vx-chat-small { color:#a3a8ad; font-size:12px; line-height:1.5; }
     .vx-chat-field { display:grid; gap:5px; margin:12px 0; font-size:12px; font-weight:700; }
@@ -263,6 +268,10 @@ let notificationChannelUserId = null;
     }
     @media(max-width:520px) {
       .vx-chat-dialog { width:100vw; max-width:none; height:100dvh; max-height:100dvh; margin:0; border-radius:0; }
+      .vx-chat-header-tools { gap:6px; }
+      .vx-chat-header-signout {
+        min-height:34px; padding:6px 8px; font-size:12px;
+      }
       .vx-chat-shell { height:100%; max-height:100%; box-sizing:border-box; padding:14px; }
       .vx-chat-messages { max-height:46dvh; }
       .vx-chat-launch { right:12px; }
@@ -292,6 +301,9 @@ let notificationChannelUserId = null;
         </div>
         <div class="vx-chat-header-tools">
           <span class="vx-chat-user-avatar" id="vx-chat-user-avatar" aria-hidden="true">В</span>
+          <button type="button" class="vx-chat-secondary vx-chat-header-signout"
+            id="vx-chat-signout" title="Выйти из аккаунта"
+            aria-label="Выйти из аккаунта" hidden>Выйти</button>
           <button type="button" class="vx-chat-close" data-chat-close aria-label="Закрыть">×</button>
         </div>
       </header>
@@ -347,7 +359,6 @@ let notificationChannelUserId = null;
       <section id="vx-chat-inbox" class="vx-chat-inbox" hidden>
         <div class="vx-chat-account">
           <span id="vx-chat-account-name"></span>
-          <button type="button" class="vx-chat-secondary" id="vx-chat-signout">Выйти</button>
         </div>
         <section id="vx-chat-list-panel" class="vx-chat-list-panel">
           <div class="vx-chat-list-head">
@@ -479,6 +490,18 @@ let notificationChannelUserId = null;
   const statusBox = document.getElementById("vx-chat-status");
   const authPanel = document.getElementById("vx-chat-auth");
   const inboxPanel = document.getElementById("vx-chat-inbox");
+  const headerSignoutButton = document.getElementById("vx-chat-signout");
+  if (inboxPanel && headerSignoutButton) {
+    const syncHeaderSignoutVisibility = () => {
+      headerSignoutButton.hidden = inboxPanel.hidden;
+    };
+    const headerSignoutObserver = new MutationObserver(syncHeaderSignoutVisibility);
+    headerSignoutObserver.observe(inboxPanel, {
+      attributes: true,
+      attributeFilter: ["hidden"]
+    });
+    syncHeaderSignoutVisibility();
+  }
   const inboxListPanel = document.getElementById("vx-chat-list-panel");
   const threadPanel = document.getElementById("vx-chat-thread");
   const inboxList = document.getElementById("vx-chat-list");
