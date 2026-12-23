@@ -276,6 +276,53 @@ let notificationChannelUserId = null;
       .vx-chat-messages { max-height:46dvh; }
       .vx-chat-launch { right:12px; }
     }
+    .vx-chat-message.vx-chat-media-only {
+      max-width:88%;
+      padding:0 !important;
+      border:0 !important;
+      border-radius:0 !important;
+      background:transparent !important;
+      box-shadow:none !important;
+      overflow:visible;
+    }
+    .vx-chat-message.vx-chat-media-only .vx-chat-message-attachment,
+    .vx-chat-message.vx-chat-media-only .vx-chat-message-attachment a {
+      display:block;
+      max-width:min(100%, 520px);
+      margin:0 !important;
+      padding:0 !important;
+      border:0 !important;
+      border-radius:0 !important;
+      background:transparent !important;
+      box-shadow:none !important;
+      overflow:visible;
+    }
+    .vx-chat-message.vx-chat-media-only .vx-chat-message-attachment img {
+      display:block;
+      width:auto;
+      max-width:100%;
+      max-height:42vh;
+      margin:0;
+      padding:0;
+      border:0 !important;
+      border-radius:0 !important;
+      background:transparent !important;
+      box-shadow:none !important;
+      object-fit:contain;
+    }
+    body.light-theme .vx-chat-message.vx-chat-media-only {
+      border:0 !important;
+      background:transparent !important;
+      box-shadow:none !important;
+    }
+    .vx-chat-message.vx-chat-media-only .vx-chat-message-time {
+      margin-top:4px;
+      padding:0;
+      border:0;
+      background:transparent;
+      box-shadow:none;
+      text-align:right;
+    }
   `;
   document.head.appendChild(style);
 
@@ -1097,6 +1144,10 @@ let notificationChannelUserId = null;
       const body = document.createElement("div");
       body.className = "vx-chat-message-body";
       body.textContent = message.body || "";
+      body.hidden =
+        Boolean(message.attachment_path) &&
+        ["image/jpeg", "image/png", "image/webp"].includes(message.attachment_mime) &&
+        String(message.body || "").trim().startsWith("📎 ");
 
       const time = document.createElement("small");
       time.className = "vx-chat-message-time";
@@ -1143,6 +1194,7 @@ let notificationChannelUserId = null;
           attachmentUrl &&
           ["image/jpeg", "image/png", "image/webp"].includes(message.attachment_mime)
         ) {
+          item.classList.add("vx-chat-media-only");
           const link = document.createElement("a");
           link.className = "vx-chat-message-attachment-link";
           link.href = attachmentUrl;
@@ -1157,12 +1209,8 @@ let notificationChannelUserId = null;
           image.loading = "lazy";
           image.decoding = "async";
 
-          const caption = document.createElement("span");
-          caption.className = "vx-chat-message-attachment-name";
-          caption.textContent = attachmentName;
-
           link.append(image);
-          attachment.append(link, caption);
+          attachment.append(link);
         } else if (attachmentUrl && message.attachment_mime === "application/pdf") {
           const link = document.createElement("a");
           link.className = "vx-chat-message-attachment-pdf";
