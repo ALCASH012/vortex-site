@@ -1050,6 +1050,84 @@ body.light-theme #listingDialog form {
   }
 </style>
 
+
+<style id="vx-site-background-video-style">
+  body { isolation: isolate; }
+  #vx-site-background-video {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .42;
+    pointer-events: none;
+  }
+  body.light-theme #vx-site-background-video { opacity: .22; }
+  body:has(#vx-chat-dialog[open]) #vx-site-background-video {
+    display: none;
+  }
+</style>
+
+
+<style id="vx-opaque-site-surfaces">
+.topbar{background:#101316!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero{background:linear-gradient(135deg,#22282e,#191e23)!important}
+.card{background:#20252a!important}
+.vortex-mobile-nav{background:#1d2126!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.site-updates{background:#20252a!important}.site-update{background:#171c20!important}
+.vx-category-trigger,.vx-category-option{background:#252b30!important}
+.vx-category-picker.is-open .vx-category-trigger,.vx-category-option:hover{background:#30363c!important}
+.vx-category-option[aria-selected=true]{background:#244437!important}
+#listingDialog{background:linear-gradient(145deg,#181e23,#11161b)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#listingDialog #listingForm input:not([type=checkbox]),#listingDialog #listingForm select:not(.vx-category-native),#listingDialog #listingForm textarea{background:#252b30!important}
+#vx-dialog{background:linear-gradient(145deg,#181e23,#11161b)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#vx-dialog [class*="glass"]{background-color:#20252a!important;background-image:none!important}
+#vx-dialog .vx-glass-tab[aria-selected=true]{background:#174638!important}
+.vx-profile-card{background:linear-gradient(145deg,#22282e,#191e23)!important}
+.vx-profile-preview-surface{background:#11161b!important}
+.vx-profile-card-icon{background:#30363c!important}
+.vx-profile-redesigned .vx-profile-rating{background:#20252a!important}
+dialog:not(.vx-chat-dialog)::backdrop{background:#101316!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+body.light-theme .topbar{background:#f7faf8!important}
+body.light-theme .hero{background:linear-gradient(135deg,#fff,#f1f7f4)!important}
+body.light-theme .card,body.light-theme .site-updates,body.light-theme .site-update{background:#fff!important}
+body.light-theme .vortex-mobile-nav{background:#f7faf8!important}
+body.light-theme .vx-profile-card{background:#fff!important}
+body.light-theme .vx-profile-preview-surface{background:#f6f8f6!important}
+body.light-theme .vx-profile-card-icon{background:#edf4ef!important}
+body.light-theme .vx-profile-redesigned .vx-profile-rating{background:#fff!important}
+body.light-theme .vx-category-trigger,body.light-theme .vx-category-option{background:#fff!important}
+body.light-theme .vx-category-picker.is-open .vx-category-trigger,body.light-theme .vx-category-option:hover,body.light-theme .vx-category-option[aria-selected=true]{background:#edf4ed!important}
+body.light-theme #listingDialog{background:linear-gradient(145deg,#fffefa,#f1f7f4)!important}
+body.light-theme #listingDialog #listingForm input:not([type=checkbox]),body.light-theme #listingDialog #listingForm select:not(.vx-category-native),body.light-theme #listingDialog #listingForm textarea{background:#fff!important}
+body.light-theme #vx-dialog{background:linear-gradient(145deg,#fff,#f1f7f4)!important}
+body.light-theme #vx-dialog [class*="glass"]{background-color:#f3f6f4!important;background-image:none!important}
+body.light-theme #vx-dialog .vx-glass-tab[aria-selected=true]{background:#eaf4ed!important}
+body.light-theme dialog:not(.vx-chat-dialog)::backdrop{background:#f7f9f7!important}
+
+/* vx-opaque-favorites-subscriptions */
+.vx-favorites-page,
+.vx-subscriptions-page {
+  background:#20252a!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.vx-favorites-page .vx-favorites-grid > .card,
+.vx-subscriptions-page .vx-plan-card {
+  background:#252b30!important;
+}
+body.light-theme .vx-favorites-page,
+body.light-theme .vx-subscriptions-page {
+  background:#fff!important;
+}
+body.light-theme .vx-favorites-page .vx-favorites-grid > .card,
+body.light-theme .vx-subscriptions-page .vx-plan-card {
+  background:#f6f8f6!important;
+}
+</style>
+
 </head>
 <style>
 #filterRooms option,
@@ -1127,6 +1205,13 @@ body.light-theme .site-update time { color: #557b62; }
 @media (max-width: 700px) { .site-updates__grid { grid-template-columns: 1fr; } }
 </style>
 <body>
+
+<video id="vx-site-background-video" autoplay muted loop playsinline
+       preload="metadata" aria-hidden="true" tabindex="-1">
+  <source src="./animated_wallpaper_1920x1080_no_blur.mp4"
+          type="video/mp4">
+</video>
+
   <div id="vx-loading-screen" class="vx-loading-screen" aria-busy="true">
     <img src="./vortex-loading-screen.png" alt="" aria-hidden="true"
          width="952" height="1652" fetchpriority="high">
@@ -2786,7 +2871,7 @@ if (roomsFilterPicker) {
 <script src="./settings-ui.js?v=1" defer></script>
   <script src="./profile.js?v=6" defer></script>
   <script src="./profile-edit.js?v=2" defer></script>
-  <script src="./profile-layout.js?v=8" defer></script>
+  <script src="./profile-layout.js?v=9" defer></script>
   <script src="./aurora.js?v=4" defer></script>
   <script src="./subscriptions.js?v=100" defer></script>
   <script src="./pricing.js?v=99" defer></script>
