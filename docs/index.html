@@ -1022,6 +1022,34 @@ body.light-theme #listingDialog form {
   <style id="vx-hide-open-dialog">
     #openDialog[hidden] { display: none !important; }
   </style>
+
+<style id="vx-profile-no-outer-frame-fix">
+  #vx-profile-page.vx-profile-redesigned {
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Убираем большую подложку общего контейнера только на странице профиля. */
+  body.vx-profile-open main.container,
+  body.vx-profile-open main.container::before,
+  body.vx-profile-open main.container::after {
+    background: transparent !important;
+    background-image: none !important;
+  }
+</style>
+
+
+<style id="vx-profile-transparent-bg-fix">
+  #vx-profile-page.vx-profile-redesigned {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+</style>
+
 </head>
 <style>
 #filterRooms option,
@@ -2758,6 +2786,7 @@ if (roomsFilterPicker) {
 <script src="./settings-ui.js?v=1" defer></script>
   <script src="./profile.js?v=6" defer></script>
   <script src="./profile-edit.js?v=2" defer></script>
+  <script src="./profile-layout.js?v=8" defer></script>
   <script src="./aurora.js?v=4" defer></script>
   <script src="./subscriptions.js?v=100" defer></script>
   <script src="./pricing.js?v=99" defer></script>
