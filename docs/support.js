@@ -246,27 +246,6 @@
       font-size: 23px;
       cursor: pointer;
     }
-    .vx-vihor-voice-toggle {
-      min-height: 38px;
-      padding: 6px 9px;
-      border: 1px solid rgba(163,196,226,.3);
-      border-radius: 11px;
-      color: inherit;
-      background: rgba(255,255,255,.06);
-      font: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .vx-vihor-voice-toggle[aria-pressed="true"] {
-      border-color: #78baff;
-      background: rgba(42,112,177,.28);
-    }
-    .vx-vihor-voice-toggle:disabled {
-      cursor: not-allowed;
-      opacity: .65;
-    }
     .vx-vihor-intro,
     .vx-vihor-content {
       overflow-y: auto;
@@ -369,16 +348,6 @@
     body.light-theme .vx-vihor-header {
       background: linear-gradient(110deg,#e5f1fc,#f7fafc);
     }
-    body.light-theme .vx-vihor-voice-toggle {
-      color: #253549;
-      border-color: #c7d6e4;
-      background: #fff;
-    }
-    body.light-theme .vx-vihor-voice-toggle[aria-pressed="true"] {
-      color: #155e9a;
-      border-color: #4a96d1;
-      background: #e5f2ff;
-    }
     body.light-theme .vx-vihor-intro p,
     body.light-theme .vx-vihor-note,
     body.light-theme .vx-vihor-disclaimer,
@@ -426,7 +395,493 @@
       .vx-vihor-intro .vx-vihor-orb-large,
       .vx-vihor-speech { animation: none !important; }
     }
-  `;
+
+    /* vx-vihor-reference-design-v1 */
+    .vx-vihor-dialog {
+      position:fixed!important;
+      inset:66px 0 0!important;
+      width:auto!important;
+      height:auto!important;
+      max-width:none!important;
+      max-height:none!important;
+      margin:0!important;
+      padding:0!important;
+      overflow:hidden!important;
+      border:0!important;
+      border-radius:0!important;
+      background:transparent!important;
+      box-shadow:none!important;
+    }
+    .vx-vihor-dialog::backdrop {
+      background:rgba(3,7,14,.38)!important;
+      backdrop-filter:brightness(.62)!important;
+      -webkit-backdrop-filter:brightness(.62)!important;
+    }
+    .vx-vihor-shell {
+      width:min(1200px,calc(100vw - 48px));
+      height:100%;
+      max-height:none;
+      min-height:0;
+      margin:0 auto;
+      padding:24px 0 28px;
+      box-sizing:border-box;
+      gap:20px;
+      overflow:hidden;
+    }
+    .vx-vihor-header {
+      flex:0 0 auto;
+      align-items:flex-start;
+      gap:15px;
+      padding:8px 0 0;
+      border:0;
+      background:transparent;
+    }
+    .vx-vihor-header .vx-vihor-orb {
+      --orb-size:46px;
+      flex:none;
+      margin-top:6px;
+    }
+    .vx-vihor-header-copy { flex:1; min-width:0; }
+    .vx-vihor-eyebrow { font-size:11px; }
+    .vx-vihor-header h2 {
+      margin:3px 0 0;
+      font-size:clamp(36px,4vw,46px);
+      line-height:1.08;
+      letter-spacing:-.03em;
+    }
+    .vx-vihor-header-copy::after {
+      display:block;
+      max-width:790px;
+      margin-top:10px;
+      color:#c2cedc;
+      font-size:15px;
+      line-height:1.55;
+      white-space:pre-line;
+      content:"Помощник по работе с ВОРТЕКСОМ.\AВыбери быстрый вопрос или найди проверенную подсказку по аккаунту, сообщениям и объявлениям.";
+    }
+    .vx-vihor-close {
+      flex:none;
+      align-self:flex-start;
+      margin-top:12px;
+      background:#111a24;
+    }
+    .vx-vihor-intro {
+      flex:0 1 auto;
+      width:min(820px,100%);
+      margin:auto;
+      padding:clamp(20px,4vw,36px);
+      border:1px solid #2a3b4d;
+      border-radius:16px;
+      background:#111a24!important;
+      box-shadow:0 18px 50px #0005;
+    }
+    .vx-vihor-content {
+      display:grid!important;
+      flex:1 1 auto;
+      grid-template-columns:minmax(290px,388px) minmax(0,1fr);
+      grid-template-rows:auto minmax(0,1fr);
+      gap:12px;
+      min-height:0;
+      height:100%;
+      padding:0 0 6px;
+      overflow:hidden;
+    }
+    .vx-vihor-note {
+      grid-column:1/-1;
+      grid-row:1;
+      margin:0;
+      color:#c2cedc;
+      font-size:13px;
+    }
+    .vx-vihor-questions-panel,
+    .vx-vihor-chat-panel {
+      min-width:0;
+      min-height:0;
+      border:1px solid #2a3b4d;
+      border-radius:13px;
+      background:#111a24;
+      color:#edf4fc;
+    }
+    .vx-vihor-questions-panel {
+      grid-column:1;
+      grid-row:2;
+      display:flex;
+      flex-direction:column;
+      gap:13px;
+      padding:16px;
+      overflow:hidden;
+    }
+    .vx-vihor-questions-title {
+      flex:none;
+      margin:0;
+      font-size:17px;
+      line-height:1.3;
+    }
+    .vx-vihor-questions {
+      display:grid;
+      grid-template-columns:minmax(0,1fr);
+      align-content:start;
+      gap:8px;
+      min-height:0;
+      overflow-y:auto;
+      scrollbar-color:#455a70 transparent;
+    }
+    .vx-vihor-question {
+      display:flex;
+      align-items:center;
+      gap:11px;
+      min-height:55px;
+      padding:10px 13px;
+      border:1px solid #2c3e51;
+      border-radius:12px;
+      color:#e7eef8;
+      background:#1a2430;
+      font-size:14px;
+      font-weight:600;
+      line-height:1.35;
+      text-align:left;
+      box-shadow:none;
+    }
+    .vx-vihor-question::before {
+      flex:0 0 20px;
+      color:#c4dbf5;
+      font-size:19px;
+      line-height:1;
+      text-align:center;
+    }
+    .vx-vihor-question::after {
+      flex:none;
+      margin-left:auto;
+      color:#b9cbe0;
+      content:"›";
+      font-size:23px;
+      line-height:1;
+    }
+    .vx-vihor-question[data-vx-question="account"]::before { content:"▤"; }
+    .vx-vihor-question[data-vx-question="message"]::before { content:"▷"; }
+    .vx-vihor-question[data-vx-question="clear"]::before { content:"▦"; }
+    .vx-vihor-question[data-vx-question="publish"]::before { content:"＋"; }
+    .vx-vihor-question[data-vx-question="find"]::before { content:"⌕"; }
+    .vx-vihor-question[data-vx-question="manage"]::before { content:"✎"; }
+    .vx-vihor-question:hover,
+    .vx-vihor-question[aria-pressed="true"] {
+      border-color:#5ab8ff;
+      background:#223449;
+    }
+    .vx-vihor-question:focus-visible,
+    .vx-vihor-human:focus-visible,
+    .vx-vihor-faq-form input:focus-visible,
+    .vx-vihor-faq-form button:focus-visible {
+      outline:3px solid #5ab8ff;
+      outline-offset:2px;
+    }
+    .vx-vihor-support-card {
+      flex:none;
+      display:grid;
+      grid-template-columns:34px minmax(0,1fr);
+      align-items:center;
+      gap:10px;
+      padding:13px;
+      border:1px solid #2a3b4d;
+      border-radius:13px;
+      background:#151f2b;
+    }
+    .vx-vihor-support-icon {
+      color:#66baff;
+      font-size:25px;
+      text-align:center;
+    }
+    .vx-vihor-support-copy { min-width:0; }
+    .vx-vihor-support-copy strong { font-size:13px; }
+    .vx-vihor-disclaimer {
+      margin:5px 0 0;
+      color:#b8c5d4;
+      font-size:11px;
+      line-height:1.45;
+    }
+    .vx-vihor-human {
+      grid-column:2;
+      justify-self:start;
+      margin-top:8px;
+      color:#78c2ff;
+      font-size:12px;
+      text-decoration:none;
+    }
+    .vx-vihor-human:hover { text-decoration:underline; }
+    .vx-vihor-chat-panel {
+      grid-column:2;
+      grid-row:2;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+    }
+    .vx-vihor-chat-header {
+      flex:none;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-height:66px;
+      padding:12px 16px;
+      border-bottom:1px solid #263646;
+    }
+    .vx-vihor-chat-header .vx-vihor-orb { --orb-size:40px; flex:none; }
+    .vx-vihor-chat-header h3 { margin:0; font-size:18px; }
+    .vx-vihor-chat-body {
+      display:flex;
+      flex:1 1 auto;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:14px;
+      min-height:0;
+      padding:16px;
+      overflow-y:auto;
+    }
+    .vx-vihor-greeting {
+      width:fit-content;
+      max-width:min(620px,100%);
+      padding:13px 16px;
+      border:1px solid #2a3b4d;
+      border-radius:14px;
+      color:#e5edf7;
+      background:#1b2633;
+      font-size:14px;
+      line-height:1.55;
+    }
+    .vx-vihor-greeting p { margin:0; }
+    .vx-vihor-answer {
+      width:min(680px,100%);
+      margin:0;
+      padding:15px 16px;
+      border-color:#2a3b4d;
+      border-radius:14px;
+      background:#1b2633;
+    }
+    .vx-vihor-answer h3 { font-size:15px; }
+    .vx-vihor-answer-copy { font-size:14px; }
+    .vx-vihor-faq-form {
+      flex:none;
+      display:grid;
+      gap:8px;
+      padding:12px 16px 14px;
+      border-top:1px solid #263646;
+    }
+    .vx-vihor-sr-only {
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
+    }
+    .vx-vihor-faq-controls {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-height:58px;
+      padding:6px;
+      border:1px solid #2a3b4d;
+      border-radius:13px;
+      background:#151f2b;
+    }
+    .vx-vihor-faq-controls input {
+      flex:1;
+      min-width:0;
+      min-height:42px;
+      padding:8px 11px;
+      border:0;
+      outline:none;
+      color:#edf4fc;
+      background:transparent;
+      font:inherit;
+    }
+    .vx-vihor-faq-controls input::placeholder { color:#91a0b2; }
+    .vx-vihor-faq-controls button {
+      flex:none;
+      display:grid;
+      place-items:center;
+      width:44px;
+      height:44px;
+      border:0;
+      border-radius:50%;
+      color:#fff;
+      background:#3564c5;
+      font:inherit;
+      font-size:25px;
+      cursor:pointer;
+    }
+    .vx-vihor-faq-controls button:hover { background:#4778df; }
+    .vx-vihor-faq-status {
+      margin:0;
+      color:#c2cedc;
+      font-size:12px;
+      line-height:1.45;
+    }
+    .vx-vihor-faq-status[hidden] { display:none!important; }
+    .vx-vihor-faq-form small {
+      color:#93a2b3;
+      font-size:11px;
+    }
+    body.light-theme .vx-vihor-dialog::backdrop {
+      background:rgba(28,45,62,.18)!important;
+      backdrop-filter:brightness(.98)!important;
+      -webkit-backdrop-filter:brightness(.98)!important;
+    }
+    body.light-theme .vx-vihor-header-copy::after,
+    body.light-theme .vx-vihor-note { color:#526375; }
+    body.light-theme .vx-vihor-questions-panel,
+    body.light-theme .vx-vihor-chat-panel,
+    body.light-theme .vx-vihor-intro {
+      border-color:#d8e1e9;
+      color:#1d2c3c;
+      background:#fff!important;
+    }
+    body.light-theme .vx-vihor-chat-header,
+    body.light-theme .vx-vihor-faq-form { border-color:#e1e8ef; }
+    body.light-theme .vx-vihor-question,
+    body.light-theme .vx-vihor-support-card,
+    body.light-theme .vx-vihor-faq-controls,
+    body.light-theme .vx-vihor-greeting,
+    body.light-theme .vx-vihor-answer {
+      border-color:#d8e1e9;
+      color:#253549;
+      background:#f1f5f9!important;
+    }
+    body.light-theme .vx-vihor-question:hover,
+    body.light-theme .vx-vihor-question[aria-pressed="true"] {
+      border-color:#4b9fe0;
+      background:#e5f2ff!important;
+    }
+    body.light-theme .vx-vihor-question::before,
+    body.light-theme .vx-vihor-question::after { color:#426584; }
+    body.light-theme .vx-vihor-disclaimer,
+    body.light-theme .vx-vihor-faq-status,
+    body.light-theme .vx-vihor-faq-form small { color:#5e6e7e; }
+    body.light-theme .vx-vihor-faq-controls input { color:#253549; }
+    body.light-theme .vx-vihor-faq-controls input::placeholder { color:#758496; }
+    body.light-theme .vx-vihor-human { color:#155e9a; }
+    @media (max-width:820px) {
+      .vx-vihor-dialog {
+        inset:60px 0 68px!important;
+        overflow-y:auto!important;
+      }
+      .vx-vihor-shell {
+        width:calc(100vw - 28px);
+        height:auto;
+        min-height:100%;
+        padding:18px 0;
+        overflow:visible;
+      }
+      .vx-vihor-header { flex-wrap:wrap; }
+      .vx-vihor-header-copy { flex:1 1 280px; }
+      .vx-vihor-content {
+        display:flex!important;
+        flex:none;
+        flex-direction:column;
+        height:auto;
+        overflow:visible;
+      }
+      .vx-vihor-questions-panel { min-height:0; }
+      .vx-vihor-questions { max-height:min(42vh,320px); }
+      .vx-vihor-chat-panel {
+        flex:none;
+        height:68vh;
+        min-height:440px;
+        max-height:720px;
+      }
+    }
+    @media (max-width:520px) {
+      .vx-vihor-dialog { inset:56px 0 64px!important; }
+      .vx-vihor-shell { width:calc(100vw - 20px); padding:14px 0; gap:14px; }
+      .vx-vihor-header { gap:8px; }
+      .vx-vihor-header .vx-vihor-orb { --orb-size:34px; }
+      .vx-vihor-header-copy { flex:1 1 180px; }
+      .vx-vihor-header h2 { font-size:32px; }
+      .vx-vihor-header-copy::after { font-size:12px; }
+      .vx-vihor-close { width:36px; height:36px; margin-top:8px; }
+      .vx-vihor-questions-panel { padding:13px; }
+      .vx-vihor-chat-panel { height:64vh; min-height:410px; }
+      .vx-vihor-faq-form { padding:10px; }
+    }
+
+    /* vx-vihor-background-v1 */
+    .vx-vihor-dialog,
+    body.light-theme .vx-vihor-dialog {
+      background-color: #070b14;
+      background-image:
+        linear-gradient(rgba(5, 9, 18, .30), rgba(5, 9, 18, .38)),
+        url("./vihor-background.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .vx-vihor-shell,
+    body.light-theme .vx-vihor-shell {
+      background: transparent;
+    }
+
+    /* vx-vihor-background-visibility-v2:start */
+    .vx-vihor-dialog {
+      background:
+        linear-gradient(rgba(4, 8, 18, .25), rgba(4, 8, 18, .34)),
+        url("./vihor-background.png") center / cover no-repeat !important;
+    }
+
+    body.light-theme .vx-vihor-dialog {
+      background:
+        linear-gradient(rgba(241, 246, 252, .45), rgba(232, 240, 250, .55)),
+        url("./vihor-background.png") center / cover no-repeat !important;
+    }
+
+    .vx-vihor-shell,
+    body.light-theme .vx-vihor-shell {
+      background: transparent !important;
+    }
+
+    .vx-vihor-header,
+    .vx-vihor-intro,
+    .vx-vihor-intro-stage,
+    .vx-vihor-content,
+    .vx-vihor-questions-panel,
+    .vx-vihor-chat-panel,
+    #vx-vihor-answer,
+    .vx-vihor-faq-form {
+      background: rgba(7, 12, 22, .62) !important;
+    }
+
+    body.light-theme .vx-vihor-header,
+    body.light-theme .vx-vihor-intro,
+    body.light-theme .vx-vihor-intro-stage,
+    body.light-theme .vx-vihor-content,
+    body.light-theme .vx-vihor-questions-panel,
+    body.light-theme .vx-vihor-chat-panel,
+    body.light-theme #vx-vihor-answer,
+    body.light-theme .vx-vihor-faq-form {
+      background: rgba(245, 249, 253, .72) !important;
+    }
+
+    /* vx-vihor-backdrop-image-v1 */
+    .vx-vihor-dialog::backdrop,
+    body.light-theme .vx-vihor-dialog::backdrop {
+      background:
+        linear-gradient(rgba(4, 8, 18, .34), rgba(4, 8, 18, .42)),
+        url("./vihor-background.png") center / cover no-repeat !important;
+    }
+/* vx-vihor-background-visibility-v2:end */
+
+    /* vx-vihor-background-final-v1 */
+    .vx-vihor-dialog,
+    body.light-theme .vx-vihor-dialog {
+      position: fixed !important;
+      inset: 0 !important;
+      background:
+        linear-gradient(rgba(4, 8, 18, .30), rgba(4, 8, 18, .38)),
+        url("./vihor-background.png") center / cover no-repeat !important;
+    }
+`;
   document.head.appendChild(style);
 
   const trigger = document.createElement("button");
@@ -474,9 +929,7 @@
           <span class="vx-vihor-eyebrow">ПОМОЩНИК ВОРТЕКСА</span>
           <h2 id="vx-vihor-title">Вихрь</h2>
         </div>
-        <button type="button" class="vx-vihor-voice-toggle" data-vx-voice-toggle aria-pressed="false">
-          Голос: выкл.
-        </button>
+
         <button type="button" class="vx-vihor-close" data-vx-close aria-label="Закрыть">×</button>
       </header>
 
@@ -486,7 +939,7 @@
           <div class="vx-vihor-speech"><strong>К вашим услугам, сэр.</strong></div>
         </div>
         <h3>Привет! Давай познакомимся.</h3>
-        <p>Я помогу разобраться с аккаунтом, сообщениями, поиском и созданием понятного объявления. Нажми «Начать» и выбери вопрос.</p>
+        <p>Я помогу разобраться с аккаунтом, сообщениями, поиском и созданием понятного объявления. Задай вопрос своими словами — отвечу по проверенной информации.</p>
         <div class="vx-vihor-actions">
           <button type="button" class="vx-vihor-primary" data-vx-start>Начать</button>
           <button type="button" class="vx-vihor-secondary" data-vx-skip>Пропустить знакомство</button>
@@ -494,23 +947,50 @@
       </section>
 
       <section class="vx-vihor-content" id="vx-vihor-content" hidden>
-        <p class="vx-vihor-note">Выбери вопрос — Вихрь покажет проверенную подсказку.</p>
-        <div class="vx-vihor-questions" role="group" aria-label="Частые вопросы">
-          <button type="button" class="vx-vihor-question" data-vx-question="account" aria-pressed="false">Как создать аккаунт, чтобы связаться с автором объявления?</button>
-          <button type="button" class="vx-vihor-question" data-vx-question="message" aria-pressed="false">Как написать автору объявления?</button>
-          <button type="button" class="vx-vihor-question" data-vx-question="clear" aria-pressed="false">Как составить понятное объявление?</button>
-          <button type="button" class="vx-vihor-question" data-vx-question="publish" aria-pressed="false">Как создать и опубликовать объявление?</button>
-          <button type="button" class="vx-vihor-question" data-vx-question="find" aria-pressed="false">Как найти нужное объявление?</button>
-          <button type="button" class="vx-vihor-question" data-vx-question="manage" aria-pressed="false">Как управлять своим объявлением после публикации?</button>
-        </div>
-
-        <section class="vx-vihor-answer" id="vx-vihor-answer" aria-live="polite" hidden>
-          <h3 id="vx-vihor-answer-title"></h3>
-          <p class="vx-vihor-answer-copy" id="vx-vihor-answer-copy"></p>
+        <p class="vx-vihor-note">Задай вопрос о ВОРТЕКСЕ — Вихрь найдёт подходящую проверенную инструкцию.</p>
+        <aside class="vx-vihor-questions-panel" aria-label="Быстрые вопросы">
+          <h3 class="vx-vihor-questions-title">Быстрые вопросы</h3>
+          <div class="vx-vihor-questions" role="group" aria-label="Частые вопросы">
+            <button type="button" class="vx-vihor-question" data-vx-question="account" aria-pressed="false">Как создать аккаунт, чтобы связаться с автором объявления?</button>
+            <button type="button" class="vx-vihor-question" data-vx-question="message" aria-pressed="false">Как написать автору объявления?</button>
+            <button type="button" class="vx-vihor-question" data-vx-question="clear" aria-pressed="false">Как составить понятное объявление?</button>
+            <button type="button" class="vx-vihor-question" data-vx-question="publish" aria-pressed="false">Как создать и опубликовать объявление?</button>
+            <button type="button" class="vx-vihor-question" data-vx-question="find" aria-pressed="false">Как найти нужное объявление?</button>
+            <button type="button" class="vx-vihor-question" data-vx-question="manage" aria-pressed="false">Как управлять своим объявлением после публикации?</button>
+          </div>
+          <div class="vx-vihor-support-card">
+            <span class="vx-vihor-support-icon" aria-hidden="true">➤</span>
+            <div class="vx-vihor-support-copy">
+              <strong>Автор объявления обманул?</strong>
+              <p class="vx-vihor-disclaimer">Сообщи об этом в поддержку ВОРТЕКСА в Telegram. Укажи объявление и кратко опиши ситуацию.</p>
+            </div>
+            <a class="vx-vihor-human" href="https://t.me/v0rtex_help" target="_blank" rel="noopener noreferrer" aria-label="Сообщить об обмане автора объявления">Сообщить об обмане <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+        <section class="vx-vihor-chat-panel" aria-label="Диалог с Вихрем">
+          <div class="vx-vihor-chat-header">
+            <span class="vx-vihor-orb" aria-hidden="true"><span class="vx-vihor-face"><i></i><i></i></span></span>
+            <h3>Вихрь</h3>
+          </div>
+          <div class="vx-vihor-chat-body">
+            <div class="vx-vihor-greeting">
+              <p>Привет! Я Вихрь — помощник ВОРТЕКСА. Подскажу по аккаунту, сообщениям, поиску и объявлениям. Задай вопрос о возможностях ВОРТЕКСА своими словами.</p>
+            </div>
+            <section class="vx-vihor-answer" id="vx-vihor-answer" aria-live="polite" hidden>
+              <h3 id="vx-vihor-answer-title"></h3>
+              <p class="vx-vihor-answer-copy" id="vx-vihor-answer-copy"></p>
+            </section>
+          </div>
+          <form class="vx-vihor-faq-form" data-vx-faq-form>
+            <label class="vx-vihor-sr-only" for="vx-vihor-faq-input">Найти вопрос среди быстрых вопросов Вихря</label>
+            <div class="vx-vihor-faq-controls">
+              <input id="vx-vihor-faq-input" data-vx-faq-input type="search" maxlength="200" autocomplete="off" placeholder="Спроси о функциях ВОРТЕКСА…">
+              <button type="submit" aria-label="Найти ответ">↑</button>
+            </div>
+            <p class="vx-vihor-faq-status" data-vx-faq-status aria-live="polite" hidden></p>
+            <small>Ответы основаны на проверенной информации о сайте.</small>
+          </form>
         </section>
-
-        <p class="vx-vihor-disclaimer">Сейчас Вихрь отвечает на вопросы из списка. Для другого вопроса можно написать человеку в поддержку.</p>
-        <a class="vx-vihor-human" href="https://t.me/v0rtex_help" target="_blank" rel="noopener noreferrer">Связаться с поддержкой в Telegram</a>
       </section>
     </div>
   `;
@@ -577,12 +1057,687 @@
   const intro = dialog.querySelector("#vx-vihor-intro");
   const content = dialog.querySelector("#vx-vihor-content");
   const closeButton = dialog.querySelector("[data-vx-close]");
-  const voiceToggleButton = dialog.querySelector("[data-vx-voice-toggle]");
   const startButton = dialog.querySelector("[data-vx-start]");
   const answerPanel = dialog.querySelector("#vx-vihor-answer");
   const answerTitle = dialog.querySelector("#vx-vihor-answer-title");
   const answerCopy = dialog.querySelector("#vx-vihor-answer-copy");
   const questionButtons = [...dialog.querySelectorAll("[data-vx-question]")];
+  const faqForm = dialog.querySelector("[data-vx-faq-form]");
+  const faqInput = dialog.querySelector("[data-vx-faq-input]");
+  const faqStatus = dialog.querySelector("[data-vx-faq-status]");
+  // vx-vihor-local-knowledge-v2
+  if (faqForm && faqInput && faqStatus) {
+    const normalizeFaq = value => String(value || "")
+      .toLocaleLowerCase("ru")
+      .replace(/ё/g, "е")
+      .replace(/[^a-zа-я0-9]+/g, " ")
+      .trim();
+
+    const stopWords = new Set([
+      "как", "что", "где", "когда", "мне", "моя", "мое", "мой",
+      "можно", "нужно", "пожалуйста", "подскажите", "после",
+      "чтобы", "для", "или", "про", "это", "есть", "свой", "свои",
+      "в", "на", "и", "с", "по", "у", "к", "из", "об", "о",
+      "вортекс"
+    ]);
+
+    const localKnowledge = [
+      {
+        id: "about",
+        title: "Что такое ВОРТЕКС?",
+        text: "ВОРТЕКС — площадка объявлений о работе, жилье, питомцах и других предложениях. Здесь можно искать объявления, размещать свои и связываться с авторами через сообщения на сайте.",
+        phrases: [
+          "что такое вортекс",
+          "что такое сайт вортекс",
+          "что за сайт",
+          "для чего нужен вортекс",
+          "как работает вортекс",
+          "что ты знаешь о вортекс",
+          "что ты знаешь про вортекс",
+          "что знаешь о вортекс",
+          "расскажи о вортекс",
+          "расскажи про вортекс",
+          "расскажи мне о вортекс",
+          "что представляет собой вортекс",
+          "какие возможности у вортекс",
+          "что можно делать в вортекс",
+          "чем полезен вортекс"
+        ],
+        terms: ["площадка", "сервис"]
+      },
+      {
+        id: "account",
+        title: answers.account.title,
+        text: answers.account.text,
+        phrases: [
+          "создать аккаунт", "зарегистрироваться", "регистрация аккаунта"
+        ],
+        terms: ["аккаунт", "регистрац", "зарегистр"]
+      },
+      {
+        id: "login",
+        title: "Как войти в аккаунт?",
+        text: "Открой окно «Войти или создать аккаунт» и выбери вход. Не отправляй пароль Вихрю. Если забыл пароль или войти не получается, обратись в поддержку Telegram.",
+        phrases: [
+          "войти в аккаунт", "не могу войти", "забыл пароль",
+          "восстановить пароль", "не получается войти"
+        ],
+        terms: ["войти", "вход", "авторизац"]
+      },
+      {
+        id: "message",
+        title: answers.message.title,
+        text: answers.message.text,
+        phrases: [
+          "написать автору", "связаться с автором",
+          "отправить сообщение", "написать в чат"
+        ],
+        terms: ["сообщен", "переписк", "автор", "продавц", "чат"]
+      },
+      {
+        id: "clear",
+        title: answers.clear.title,
+        text: answers.clear.text,
+        phrases: [
+          "понятное объявление", "составить объявление",
+          "написать текст объявления", "оформить объявление",
+          "шаблон объявления"
+        ],
+        terms: ["понятн", "состав", "описан", "заголов", "формулиров", "шаблон"],
+        requiresListing: true
+      },
+      {
+        id: "publish",
+        title: answers.publish.title,
+        text: answers.publish.text,
+        phrases: [
+          "создать объявление", "опубликовать объявление",
+          "разместить объявление", "добавить объявление",
+          "новое объявление"
+        ],
+        terms: ["созда", "опубликов", "публик", "размест", "добав"],
+        requiresListing: true
+      },
+      {
+        id: "find",
+        title: answers.find.title,
+        text: answers.find.text,
+        phrases: [
+          "найти объявление", "поиск объявлений", "искать объявление",
+          "найти работу", "искать работу", "найти жилье",
+          "искать жилье", "фильтры объявлений"
+        ],
+        terms: ["найт", "поиск", "искать", "ищу", "фильтр", "результат", "категор"]
+      },
+      {
+        id: "manage",
+        title: answers.manage.title,
+        text: answers.manage.text,
+        phrases: [
+          "редактировать объявление", "изменить объявление",
+          "удалить объявление", "поднять объявление",
+          "снять объявление"
+        ],
+        terms: ["редакт", "измен", "удал", "поднят", "управля", "исправ", "продвиг"],
+        requiresListing: true
+      },
+      {
+        id: "favorites",
+        title: "Как пользоваться избранным?",
+        text: "Нажми кнопку со значком избранного на карточке объявления, чтобы сохранить его. Сохранённые объявления можно посмотреть в разделе «Избранное». Этот список хранится в текущем браузере, поэтому на другом устройстве он может отличаться.",
+        phrases: [
+          "добавить в избранное", "сохранить объявление",
+          "сохраненные объявления", "список избранного",
+          "где мое избранное"
+        ],
+        terms: ["избран", "сохран", "звезд", "сердц", "заклад"]
+      },
+      {
+        id: "plans",
+        title: "Тарифы и оплата",
+        text: "Обычная версия бесплатна. Цены остальных тарифов на сайте пока примерные, приём оплаты ещё не подключён, деньги не списываются. Некоторые возможности тарифов пока демонстрационные или сохраняются только в этом браузере; аналитика и приоритетная поддержка ещё не подключены.",
+        phrases: [
+          "какие есть тарифы", "сколько стоит тариф",
+          "сколько стоит премиум", "как оплатить подписку",
+          "можно ли оплатить", "отличие тарифов"
+        ],
+        terms: ["тариф", "подпис", "оплат", "платеж", "стоим", "цен", "эконом", "делюкс", "премиум"]
+      },
+      {
+        id: "sections",
+        title: "Какие разделы есть в ВОРТЕКСЕ?",
+        text: "На главной странице выбери подходящий раздел объявлений: работа, жильё, питомцы или другие предложения. Затем можно уточнить результаты поиском, городом и доступными фильтрами.",
+        phrases: [
+          "какие есть разделы", "какие есть категории",
+          "какие объявления есть на сайте"
+        ],
+        terms: ["раздел", "категор", "работ", "жиль", "питомц"]
+      },
+      {
+        id: "settings",
+        title: "Как изменить настройки сайта?",
+        text: "Открой «Настройки». Там можно задать город по умолчанию, выбрать тёмную, светлую или системную тему, а также переключить отображение объявлений между сеткой и списком.",
+        phrases: [
+          "город по умолчанию", "изменить тему",
+          "светлая тема", "темная тема", "вид сетка или список"
+        ],
+        terms: ["настройк", "тема", "светл", "темн", "системн", "сетка", "список"]
+      },
+      {
+        id: "profile",
+        title: "Как изменить профиль?",
+        text: "Открой свой профиль, нажми «Редактировать профиль» или «Заполнить профиль», измени данные и выбери «Сохранить изменения». Чтобы выйти без сохранения, нажми «Отмена». Для отображения имени и аватара собеседникам войди в аккаунт.",
+        phrases: [
+          "редактировать профиль", "изменить профиль",
+          "поменять аватар", "изменить имя в профиле"
+        ],
+        terms: ["профил", "аватар", "имя"]
+      },
+      {
+        id: "reviews",
+        title: "Как оставить отзыв продавцу?",
+        text: "Открой профиль продавца и раздел «Отзывы». Чтобы оставить отзыв, войди в аккаунт. На собственном профиле оставить отзыв нельзя.",
+        phrases: [
+          "оставить отзыв", "оценить продавца",
+          "отзыв о продавце", "рейтинг продавца"
+        ],
+        terms: ["отзыв", "оценк", "рейтинг", "продавц"]
+      },
+      {
+        id: "voice",
+        title: "Есть ли голос у Вихря?",
+        text: "Нет. Вихрь отвечает только текстом; голосовая озвучка отключена.",
+        phrases: [
+          "включить голос", "выключить голос",
+          "как работает голос", "озвучивание вихря",
+          "может ли вихрь говорить", "есть ли у вихря голос",
+          "почему вихрь не говорит"
+        ],
+        terms: ["голос", "озвуч", "аудио", "звук"]
+      },
+      // vx-vihor-support-for-fraud-v1
+      {
+        id: "support",
+        title: "Что делать, если автор объявления обманул?",
+        text: "Если автор объявления обманул тебя, сообщи об этом в поддержку ВОРТЕКСА в Telegram: https://t.me/v0rtex_help. Укажи объявление и кратко опиши ситуацию. Не отправляй пароли и коды подтверждения.",
+        phrases: [
+          "автор объявления обманул",
+          "автор объявления меня обманул",
+          "меня обманул автор объявления",
+          "продавец объявления обманул",
+          "продавец меня обманул",
+          "автор объявления оказался мошенником",
+          "мошенничество со стороны автора объявления",
+          "как сообщить об обмане автора объявления",
+          "пожаловаться на обман автора объявления",
+          "автор объявления прислал мошенническую ссылку"
+        ],
+        terms: ["обман", "мошен", "развод", "скам", "обманул", "обманули"],
+        requiresListing: true
+      }
+    ];
+
+    // vx-vihor-semantic-matcher-v3
+    const matcherNoise = new Set([
+      "как", "что", "где", "когда", "почему", "зачем",
+      "мне", "меня", "моя", "мое", "мои", "мой", "тебе",
+      "ты", "вы", "ваш", "ваша", "ваше", "свой", "свои",
+      "про", "об", "о", "в", "на", "и", "или", "ли", "с",
+      "по", "у", "к", "из", "за", "от", "до", "это", "этот",
+      "эта", "эти", "того", "есть", "можно", "нужно",
+      "пожалуйста", "подскажите", "подскажи", "расскажите",
+      "расскажи", "скажи", "объясни", "объясните", "можешь",
+      "можете", "хочу", "узнать", "знаешь", "знаю", "знать",
+      "добрый", "день", "утро", "вечер", "привет", "приветик",
+      "здравствуйте", "здравствуй", "слушай", "какой", "какая",
+      "какие", "какое", "каких", "чем", "спасибо", "вот", "тут",
+      "там", "будет", "рассказать"
+    ]);
+
+    const semanticAliases = {
+      about: {
+        phrases: [
+          "что ты знаешь о вортекс",
+          "что ты знаешь про вортекс",
+          "что ты знаешь о vortex",
+          "что ты знаешь про vortex",
+          "что знаешь о вортекс",
+          "что знаешь про вортекс",
+          "расскажи о вортекс",
+          "расскажи про вортекс",
+          "расскажи мне о вортекс",
+          "что такое вортекс",
+          "что такое vortex",
+          "что представляет собой вортекс",
+          "чем занимается вортекс",
+          "какие возможности у вортекс",
+          "что умеет вортекс",
+          "что можно делать в вортекс",
+          "расскажи о себе",
+          "что ты умеешь",
+          "чем ты можешь помочь",
+          "что за платформа",
+          "what is vortex",
+          "what do you know about vortex"
+        ],
+        terms: [
+          "вортекс", "vortex", "vorteks", "сайт", "площадк",
+          "сервис", "платформ", "возможност", "назначен"
+        ]
+      },
+      account: {
+        phrases: [
+          "создать аккаунт", "создать учетную запись",
+          "создать личный кабинет", "как зарегистрироваться",
+          "зарегистрироваться на сайте"
+        ],
+        terms: [
+          "аккаунт", "учетн", "регистрац", "зарегистр",
+          "логин", "почт", "парол", "подтвержд"
+        ]
+      },
+      login: {
+        phrases: [
+          "войти в аккаунт", "не могу войти", "не получается войти",
+          "забыл пароль", "восстановить пароль", "сбросить пароль",
+          "код не приходит"
+        ],
+        terms: [
+          "войти", "вход", "авторизац", "парол", "забыл",
+          "восстанов", "сброс", "код", "подтвержд"
+        ]
+      },
+      message: {
+        phrases: [
+          "написать автору", "связаться с автором",
+          "отправить сообщение", "отправить сообщение автору",
+          "написать в чат", "ответить собеседнику"
+        ],
+        terms: [
+          "сообщен", "чат", "переписк", "диалог", "автор",
+          "напис", "отправ", "контакт", "собеседник"
+        ]
+      },
+      clear: {
+        phrases: [
+          "составить понятное объявление",
+          "написать текст объявления",
+          "оформить объявление", "шаблон объявления",
+          "придумать заголовок объявления"
+        ],
+        terms: [
+          "понятн", "состав", "описан", "заголов",
+          "шаблон", "формулиров", "текст"
+        ]
+      },
+      publish: {
+        phrases: [
+          "создать объявление", "опубликовать объявление",
+          "разместить объявление", "добавить объявление",
+          "создать новое объявление"
+        ],
+        terms: [
+          "созда", "опубликов", "публик", "размест",
+          "добав", "форма", "заполн"
+        ]
+      },
+      find: {
+        phrases: [
+          "найти объявление", "найти объявления",
+          "поиск объявлений", "искать объявление",
+          "найти работу", "искать работу", "найти жилье",
+          "фильтры объявлений"
+        ],
+        terms: [
+          "найт", "поиск", "искать", "ищу", "фильтр",
+          "город", "категор", "сортиров", "результат"
+        ]
+      },
+      manage: {
+        phrases: [
+          "редактировать объявление", "изменить объявление",
+          "исправить объявление", "удалить объявление",
+          "поднять объявление"
+        ],
+        terms: [
+          "редакт", "измен", "исправ", "удал",
+          "поднят", "продвиж", "управля"
+        ]
+      },
+      favorites: {
+        phrases: [
+          "добавить в избранное", "где избранное",
+          "где сохраненные объявления", "мои сохраненные объявления",
+          "список избранного"
+        ],
+        terms: [
+          "избран", "сохран", "заклад", "звезд", "сердц"
+        ]
+      },
+      plans: {
+        phrases: [
+          "какие есть тарифы", "сколько стоит тариф",
+          "сколько стоит премиум", "как оплатить подписку",
+          "можно ли оплатить", "чем отличаются тарифы"
+        ],
+        terms: [
+          "тариф", "подпис", "оплат", "платеж",
+          "стоим", "цен", "эконом", "делюкс", "премиум"
+        ]
+      },
+      sections: {
+        phrases: [
+          "какие есть разделы", "какие есть категории",
+          "какие объявления есть на сайте"
+        ],
+        terms: [
+          "раздел", "категор", "работ", "жиль",
+          "питомц", "продаж"
+        ]
+      },
+      settings: {
+        phrases: [
+          "открыть настройки", "изменить тему",
+          "светлая тема", "темная тема",
+          "город по умолчанию", "вид сетка или список"
+        ],
+        terms: [
+          "настройк", "тема", "светл", "темн", "системн",
+          "сетк", "список", "умолчан", "отображ"
+        ]
+      },
+      profile: {
+        phrases: [
+          "редактировать профиль", "изменить профиль",
+          "поменять аватар", "изменить имя в профиле",
+          "изменить фото профиля"
+        ],
+        terms: ["профил", "аватар", "имя", "фото"]
+      },
+      reviews: {
+        phrases: [
+          "оставить отзыв", "оценить продавца",
+          "отзыв о продавце", "рейтинг продавца"
+        ],
+        terms: ["отзыв", "оценк", "рейтинг", "продавц"]
+      },
+      voice: {
+        phrases: [
+          "включить голос", "выключить голос",
+          "как работает голос", "озвучивание вихря"
+        ],
+        terms: ["голос", "озвуч", "аудио", "звук"]
+      },
+      support: {
+        phrases: [
+          "автор объявления обманул",
+          "меня обманул автор объявления",
+          "продавец объявления обманул",
+          "автор оказался мошенником",
+          "мошенничество в объявлении",
+          "обман с объявлением",
+          "пожаловаться на обман автора"
+        ],
+        terms: ["обман", "мошен", "развод", "скам"]
+      }
+    };
+
+    function isOneEditApart(leftValue, rightValue) {
+      const left = [...leftValue];
+      const right = [...rightValue];
+      if (Math.abs(left.length - right.length) > 1) return false;
+
+      let previous = Array.from(
+        { length: right.length + 1 },
+        (_, index) => index
+      );
+
+      for (let i = 1; i <= left.length; i++) {
+        const current = [i];
+        let rowMinimum = i;
+
+        for (let j = 1; j <= right.length; j++) {
+          const cost = left[i - 1] === right[j - 1] ? 0 : 1;
+          current[j] = Math.min(
+            current[j - 1] + 1,
+            previous[j] + 1,
+            previous[j - 1] + cost
+          );
+          rowMinimum = Math.min(rowMinimum, current[j]);
+        }
+
+        if (rowMinimum > 1) return false;
+        previous = current;
+      }
+
+      return previous[right.length] <= 1;
+    }
+
+    function tokenMatches(token, term) {
+      if (token === term) return true;
+      if (term.length >= 3 && token.startsWith(term)) return true;
+      if (token.length >= 4 && term.startsWith(token)) return true;
+      return token.length >= 5 &&
+        term.length >= 5 &&
+        isOneEditApart(token, term);
+    }
+
+    function findLocalAnswer(question) {
+      const normalized = normalizeFaq(question);
+      const tokens = normalized
+        .split(" ")
+        .filter(word => word.length >= 3 && !matcherNoise.has(word));
+
+      if (!tokens.length && !normalized) return { kind: "unknown" };
+
+      const hasListingContext =
+        /объявлен|публик|карточк|размещ|автор|продавц/.test(normalized);
+      const hasSettingsContext =
+        /настройк|умолчан|тем|светл|темн|системн|сетка|список/.test(normalized);
+      const hasBrand = tokens.some(token =>
+        ["вортекс", "vortex", "vorteks"].some(brand =>
+          tokenMatches(token, brand)
+        )
+      );
+      const hasAboutIntent =
+        /что такое|что ты зна|что зна|расскаж|представ|возможност|что умеет|что предлагает|чем занимается|как работает|what is|what do you know/.test(normalized);
+      const hasSpecificFeature =
+        /аккаунт|регистрац|парол|сообщен|чат|объявлен|поиск|избран|тариф|оплат|профил|отзыв|рейтинг|настройк|голос|аватар|редакт/.test(normalized);
+
+      const ranked = localKnowledge.map(topic => {
+        const aliases = semanticAliases[topic.id] || {};
+        const phrases = [
+          ...(topic.phrases || []),
+          ...(aliases.phrases || [])
+        ];
+
+        let score = 0;
+        let phraseMatched = false;
+
+        for (const phrase of phrases) {
+          const normalizedPhrase = normalizeFaq(phrase);
+          if (normalizedPhrase && normalized.includes(normalizedPhrase)) {
+            phraseMatched = true;
+            score = Math.max(score, 16);
+          }
+        }
+
+        const terms = new Set([
+          ...(topic.terms || []),
+          ...(aliases.terms || [])
+        ].map(term => normalizeFaq(term)).filter(Boolean));
+
+        let termHits = 0;
+        for (const term of terms) {
+          if (tokens.some(token => tokenMatches(token, term))) {
+            termHits++;
+          }
+        }
+        score += Math.min(termHits, 5) * 4;
+
+        if (
+          topic.id === "about" &&
+          !phraseMatched &&
+          !(hasAboutIntent && (!hasSpecificFeature || hasBrand)) &&
+          !(hasBrand && tokens.length === 1)
+        ) {
+          score = 0;
+        }
+
+        if (
+          topic.requiresListing &&
+          !hasListingContext &&
+          !phraseMatched
+        ) {
+          score = 0;
+        }
+
+        if (topic.id === "support") {
+          const fraudIntent =
+            /обман|мошен|развод|скам/.test(normalized);
+          if (!fraudIntent || !hasListingContext) score = 0;
+        }
+
+        if (
+          topic.id === "account" &&
+          /войти|вход|парол|забыл|восстанов|сброс/.test(normalized) &&
+          !/регистрац|зарегистр|создать аккаунт/.test(normalized)
+        ) {
+          score -= 4;
+        }
+
+        if (
+          topic.id === "login" &&
+          /регистрац|зарегистр|создать аккаунт/.test(normalized)
+        ) {
+          score -= 4;
+        }
+
+        if (
+          topic.id === "profile" &&
+          /отзыв|рейтинг/.test(normalized)
+        ) {
+          score -= 6;
+        }
+
+        if (
+          topic.id === "reviews" &&
+          /аватар|фото профиля|имя в профиле/.test(normalized)
+        ) {
+          score = 0;
+        }
+
+        if (
+          topic.id === "settings" &&
+          /поиск|найти|фильтр/.test(normalized) &&
+          !hasSettingsContext
+        ) {
+          score -= 4;
+        }
+
+        if (topic.id === "find" && hasSettingsContext) {
+          score -= 4;
+        }
+
+        if (
+          topic.id === "plans" &&
+          /уведом|push/.test(normalized) &&
+          !/тариф|цен|оплат|премиум|делюкс|эконом/.test(normalized)
+        ) {
+          score = 0;
+        }
+
+        if (
+          topic.id === "publish" &&
+          /шаблон|понятн|заголов|описан/.test(normalized)
+        ) {
+          score -= 4;
+        }
+
+        if (
+          topic.id === "clear" &&
+          /опубликов|размест|добавить объявлен/.test(normalized)
+        ) {
+          score -= 4;
+        }
+
+        return { topic, score };
+      }).sort((a, b) => b.score - a.score);
+
+      const best = ranked[0];
+      const runnerUp = ranked[1];
+
+      if (!best || best.score < 4) return { kind: "unknown" };
+
+      if (
+        runnerUp &&
+        runnerUp.score >= 4 &&
+        best.score - runnerUp.score <= 3
+      ) {
+        return {
+          kind: "clarify",
+          first: best.topic,
+          second: runnerUp.topic
+        };
+      }
+
+      return { kind: "answer", topic: best.topic };
+    }
+
+    faqForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const question = faqInput.value.trim();
+      if (!question) {
+        faqStatus.textContent = "Напиши вопрос о ВОРТЕКСЕ.";
+        faqStatus.hidden = false;
+        faqInput.focus();
+        return;
+      }
+
+      const result = findLocalAnswer(question);
+
+      if (result.kind === "clarify") {
+        faqStatus.textContent =
+          `Уточни, пожалуйста: тебя интересует «${result.first.title}» или «${result.second.title}»?`;
+        faqStatus.hidden = false;
+        return;
+      }
+
+      if (result.kind === "unknown") {
+        faqStatus.textContent =
+          "В проверенной базе пока нет точного ответа на этот вопрос о ВОРТЕКСЕ. Уточни, пожалуйста, какую функцию сайта ты имеешь в виду, или переформулируй вопрос.";
+        faqStatus.hidden = false;
+        return;
+      }
+
+      const topic = result.topic;
+      const quickQuestion = questionButtons.find(
+        button => button.dataset.vxQuestion === topic.id
+      );
+
+      faqStatus.textContent = "";
+      faqStatus.hidden = true;
+      faqInput.value = "";
+
+      if (quickQuestion) {
+        quickQuestion.click();
+        return;
+      }
+
+      questionButtons.forEach(button => {
+        button.setAttribute("aria-pressed", "false");
+      });
+      answerTitle.textContent = topic.title;
+      answerCopy.textContent = topic.text;
+      answerPanel.hidden = false;
+    });
+
+    faqInput.addEventListener("input", () => {
+      faqStatus.hidden = true;
+      faqStatus.textContent = "";
+    });
+  }
   const introKey = "vortex-vihor-intro-v1";
 
   function hasSeenIntro() {
@@ -601,135 +1756,6 @@
     }
   }
 
-  const voicePreferenceKey = "vortex-vihor-voice-v1";
-  const voiceFiles = Object.freeze({
-    intro: "./audio/vihor/robotized/intro-sir.mp3",
-    greeting1: "./audio/vihor/robotized/greeting-01.mp3",
-    greeting2: "./audio/vihor/robotized/greeting-02.mp3",
-    greeting3: "./audio/vihor/robotized/greeting-03.mp3",
-    greeting4: "./audio/vihor/robotized/greeting-04.mp3",
-    greeting5: "./audio/vihor/robotized/greeting-05.mp3",
-    account: "./audio/vihor/robotized/account-sir.mp3",
-    message: "./audio/vihor/robotized/message-sir.mp3",
-    clear: "./audio/vihor/robotized/clear-sir.mp3",
-    publish: "./audio/vihor/robotized/publish-sir.mp3",
-    find: "./audio/vihor/robotized/find-sir.mp3",
-    manage: "./audio/vihor/robotized/manage-sir-v2.mp3"
-  });
-  const greetingKeys = Object.freeze([
-    "intro", "greeting1", "greeting2", "greeting3",
-    "greeting4", "greeting5"
-  ]);
-  let lastGreetingKey = "";
-  function randomGreetingKey() {
-    const candidates = greetingKeys.filter(key => key !== lastGreetingKey);
-    const selected = candidates[Math.floor(Math.random() * candidates.length)];
-    lastGreetingKey = selected;
-    return selected;
-  }
-  const voiceAudio =
-    typeof window.Audio === "function" ? new window.Audio() : null;
-  const voiceSupported = Boolean(
-    voiceAudio &&
-    typeof voiceAudio.canPlayType === "function" &&
-    voiceAudio.canPlayType("audio/mpeg")
-  );
-  if (voiceAudio) {
-    voiceAudio.preload = "none";
-    voiceAudio.volume = 1;
-  }
-
-  function getVoicePreference() {
-    try {
-      return window.localStorage.getItem(voicePreferenceKey) === "1";
-    } catch {
-      return false;
-    }
-  }
-
-  let voiceEnabled = voiceSupported && getVoicePreference();
-
-  function updateVoiceToggle() {
-    voiceToggleButton.disabled = !voiceSupported;
-    voiceToggleButton.setAttribute("aria-pressed", String(voiceEnabled));
-
-    if (!voiceSupported) {
-      voiceToggleButton.textContent = "Голос недоступен";
-      voiceToggleButton.setAttribute(
-        "aria-label",
-        "Воспроизведение аудио недоступно в этом браузере"
-      );
-      return;
-    }
-
-    voiceToggleButton.textContent = voiceEnabled ? "Голос: вкл." : "Голос: выкл.";
-    voiceToggleButton.setAttribute(
-      "aria-label",
-      voiceEnabled ? "Выключить голос Вихря" : "Включить голос Вихря"
-    );
-  }
-
-  function stopSpeaking() {
-    if (!voiceAudio) return;
-    voiceAudio.pause();
-    try {
-      voiceAudio.currentTime = 0;
-    } catch {
-      // Аудио может ещё не успеть загрузиться.
-    }
-  }
-
-  function playVoice(key) {
-    const file = voiceFiles[key];
-    if (!voiceEnabled || !voiceSupported || !file) return;
-
-    stopSpeaking();
-    try {
-      voiceAudio.src = new URL(file, document.baseURI).href;
-      voiceAudio.load();
-      const playback = voiceAudio.play();
-      if (playback && typeof playback.catch === "function") {
-        playback.catch(error => {
-          if (error?.name !== "AbortError") {
-            console.warn("Вихрь: не удалось воспроизвести аудиозапись.", error);
-          }
-        });
-      }
-    } catch (error) {
-      console.warn("Вихрь: не удалось воспроизвести аудиозапись.", error);
-    }
-  }
-
-  function playCurrentAnswer() {
-    const selected = questionButtons.find(
-      button => button.getAttribute("aria-pressed") === "true"
-    );
-    if (selected) playVoice(selected.dataset.vxQuestion);
-  }
-
-  updateVoiceToggle();
-
-  voiceToggleButton.addEventListener("click", () => {
-    if (!voiceSupported) return;
-
-    voiceEnabled = !voiceEnabled;
-    try {
-      window.localStorage.setItem(voicePreferenceKey, voiceEnabled ? "1" : "0");
-    } catch {
-      // Без хранилища настройка действует до перезагрузки страницы.
-    }
-
-    updateVoiceToggle();
-
-    if (!voiceEnabled) {
-      stopSpeaking();
-    } else if (!intro.hidden) {
-      playVoice(randomGreetingKey());
-    } else {
-      playCurrentAnswer();
-    }
-  });
-
   let activeTrigger = trigger;
   triggers.forEach(item => {
     item.addEventListener("click", () => {
@@ -738,13 +1764,11 @@
       intro.hidden = seen;
       content.hidden = !seen;
       dialog.showModal();
-      if (voiceEnabled) playVoice(randomGreetingKey());
       requestAnimationFrame(() => (seen ? closeButton : startButton).focus());
     });
   });
 
   function finishIntro() {
-    stopSpeaking();
     markIntroSeen();
     intro.hidden = true;
     content.hidden = false;
@@ -759,7 +1783,6 @@
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    stopSpeaking();
     activeTrigger.focus();
   });
 
@@ -774,7 +1797,6 @@
       answerTitle.textContent = answer.title;
       answerCopy.textContent = answer.text;
       answerPanel.hidden = false;
-      if (voiceEnabled) playVoice(button.dataset.vxQuestion);
     });
   });
 
