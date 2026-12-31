@@ -1,0 +1,17 @@
+<!-- vx-chat-thread-liquid-glass-filter-v1 -->
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="vx-liquid-glass"
+          x="-15%" y="-15%" width="130%" height="130%"
+          color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise"
+                  baseFrequency="0.012 0.018"
+                  numOctaves="1"
+                  seed="8"
+                  result="glassNoise"/>
+    <feDisplacementMap in="SourceGraphic"
+                       in2="glassNoise"
+                       scale="10"
+                       xChannelSelector="R"
+                       yChannelSelector="G"/>
+  </filter>
+</svg>

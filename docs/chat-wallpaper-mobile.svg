@@ -1,0 +1,55 @@
+<!-- vx-chat-mobile-wallpaper-v1 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="night" cx="68%" cy="48%" r="82%">
+      <stop offset="0" stop-color="#071b3c"/>
+      <stop offset=".48" stop-color="#030d20"/>
+      <stop offset="1" stop-color="#01040b"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#061846" stop-opacity=".15"/>
+      <stop offset=".3" stop-color="#0758ff" stop-opacity=".78"/>
+      <stop offset=".52" stop-color="#16baff" stop-opacity=".95"/>
+      <stop offset=".7" stop-color="#164cff" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#03102a" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="spiral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#063cff" stop-opacity=".2"/>
+      <stop offset=".48" stop-color="#087dff" stop-opacity=".95"/>
+      <stop offset=".62" stop-color="#22c8ff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#1241e8" stop-opacity=".22"/>
+    </linearGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="blueGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1600" fill="url(#night)"/>
+  <ellipse cx="690" cy="780" rx="440" ry="500" fill="#075dff" opacity=".10" filter="url(#softGlow)"/>
+
+  <path d="M-170 1260 C45 1160 145 1035 260 820 C390 575 545 490 735 420 C885 365 985 230 1080 55"
+        fill="none" stroke="#0752ff" stroke-width="145" opacity=".27" filter="url(#softGlow)"/>
+  <path d="M-170 1260 C45 1160 145 1035 260 820 C390 575 545 490 735 420 C885 365 985 230 1080 55"
+        fill="none" stroke="url(#ribbon)" stroke-width="76" opacity=".82"/>
+  <path d="M-145 1270 C70 1168 164 1040 278 827 C408 585 558 504 748 433 C895 378 992 248 1088 72"
+        fill="none" stroke="#159dff" stroke-width="8" opacity=".88" filter="url(#blueGlow)"/>
+
+  <path d="M1030 870 C875 744 722 730 594 827 C464 926 464 1092 594 1156 C718 1216 854 1146 861 1034 C867 945 793 887 714 913 C657 932 632 986 654 1033"
+        fill="none" stroke="#064dff" stroke-width="112" opacity=".23" filter="url(#softGlow)"/>
+  <path d="M1030 870 C875 744 722 730 594 827 C464 926 464 1092 594 1156 C718 1216 854 1146 861 1034 C867 945 793 887 714 913 C657 932 632 986 654 1033"
+        fill="none" stroke="url(#spiral)" stroke-width="48" opacity=".83" filter="url(#blueGlow)"/>
+  <path d="M1020 880 C865 758 724 750 605 840 C488 930 482 1072 602 1131 C706 1182 822 1127 831 1032"
+        fill="none" stroke="#147dff" stroke-width="7" opacity=".9" filter="url(#blueGlow)"/>
+
+  <path d="M-100 1510 C170 1390 260 1240 330 1080 C405 910 510 825 650 805 C800 784 920 680 1010 530"
+        fill="none" stroke="#083bdd" stroke-width="46" opacity=".24" filter="url(#softGlow)"/>
+  <path d="M-100 1510 C170 1390 260 1240 330 1080 C405 910 510 825 650 805 C800 784 920 680 1010 530"
+        fill="none" stroke="url(#ribbon)" stroke-width="21" opacity=".68" filter="url(#blueGlow)"/>
+</svg>
