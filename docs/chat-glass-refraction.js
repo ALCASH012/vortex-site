@@ -383,6 +383,13 @@
   }
 
   function collectTargets(threadOpen) {
+    if (dialog.id === 'vx-vihor-dialog') {
+      return Array.from(dialog.querySelectorAll(
+        '.vx-vihor-content, .vx-vihor-question, .vx-vihor-support-card, ' +
+        '.vx-vihor-greeting, .vx-vihor-answer, .vx-vihor-faq-controls'
+      ));
+    }
+
     const selectors = threadOpen ? THREAD_SELECTORS : LIST_SELECTORS;
     const result = [];
     const seen = new Set();
@@ -578,10 +585,13 @@
   function render() {
     if (!active || !dialog || !renderer || !mobile.matches) return;
 
-    const threadOpen = dialog.classList.contains('vx-chat-thread-open');
-    const nextHost = threadOpen
-      ? dialog.querySelector('.vx-chat-thread:not([hidden])')
-      : dialog.querySelector('.vx-chat-shell');
+    const isVihor = dialog.id === 'vx-vihor-dialog';
+    const threadOpen = !isVihor && dialog.classList.contains('vx-chat-thread-open');
+    const nextHost = isVihor
+      ? dialog
+      : threadOpen
+        ? dialog.querySelector('.vx-chat-thread:not([hidden])')
+        : dialog.querySelector('.vx-chat-shell');
 
     if (!nextHost) {
       clearFrame();
@@ -723,7 +733,9 @@
   }
 
   function scan() {
-    const found = document.getElementById('vx-chat-dialog');
+    const chatDialog = document.getElementById('vx-chat-dialog');
+    const vihorDialog = document.getElementById('vx-vihor-dialog');
+    const found = vihorDialog && vihorDialog.open ? vihorDialog : chatDialog;
 
     if (active && (!mobile.matches || found !== dialog)) {
       deactivate();
@@ -741,6 +753,14 @@
   bootObserver = new MutationObserver(scan);
   bootObserver.observe(document.documentElement, {
     childList: true,
+    subtree: true
+  });
+
+  // vx-vihor-webgl-open-state-v1
+  const openDialogObserver = new MutationObserver(scan);
+  openDialogObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['open'],
     subtree: true
   });
 

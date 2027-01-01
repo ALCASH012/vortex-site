@@ -50,6 +50,7 @@
       }
       .vx-support-top span:last-child { display: none; }
     }
+
   `;
   document.head.appendChild(style);
 
@@ -223,7 +224,7 @@
       align-items: center;
       gap: 12px;
       padding: 13px 17px;
-      border-bottom: 1px solid rgba(149,189,225,.17);
+      border-bottom: 0;
       background: linear-gradient(110deg,#0c1b2c,#07111f);
     }
     .vx-vihor-header-copy { flex: 1; min-width: 0; }
@@ -381,6 +382,7 @@
     @media (max-width: 520px) {
       .vx-vihor-dialog {
         width: calc(100vw - 16px);
+        margin: 8px auto auto;
         border-radius: 17px;
       }
       .vx-vihor-intro,
@@ -457,7 +459,7 @@
       font-size:15px;
       line-height:1.55;
       white-space:pre-line;
-      content:"Помощник по работе с ВОРТЕКСОМ.\AВыбери быстрый вопрос или найди проверенную подсказку по аккаунту, сообщениям и объявлениям.";
+      content:none;
     }
     .vx-vihor-close {
       flex:none;
@@ -625,6 +627,12 @@
       border-bottom:1px solid #263646;
     }
     .vx-vihor-chat-header .vx-vihor-orb { --orb-size:40px; flex:none; }
+    /* vx-vihor-hide-second-avatar-mobile-v1 */
+    @media (max-width:820px) {
+      .vx-vihor-chat-header > .vx-vihor-orb {
+        display:none !important;
+      }
+    }
     .vx-vihor-chat-header h3 { margin:0; font-size:18px; }
     .vx-vihor-chat-body {
       display:flex;
@@ -881,6 +889,216 @@
         linear-gradient(rgba(4, 8, 18, .30), rgba(4, 8, 18, .38)),
         url("./vihor-background.png") center / cover no-repeat !important;
     }
+
+    /* vx-vihor-mobile-layout-v1 */
+    @media (max-width: 820px) {
+      .vx-vihor-dialog,
+      body.light-theme .vx-vihor-dialog {
+        inset: 60px 0 68px !important;
+        border-radius: 16px !important;
+        overflow-y: auto !important;
+      }
+
+      .vx-vihor-shell,
+      body.light-theme .vx-vihor-shell {
+        width: calc(100vw - 28px);
+        height: auto;
+        min-height: 100%;
+        max-height: none;
+        padding: 18px 0;
+        overflow: visible;
+      }
+
+      .vx-vihor-header {
+        flex-wrap: wrap;
+      }
+
+      .vx-vihor-content {
+        display: flex !important;
+        flex: none;
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+
+      .vx-vihor-questions-panel {
+        min-height: 0;
+      }
+
+      .vx-vihor-chat-panel {
+        flex: none;
+        height: 60vh;
+        height: 60dvh;
+        min-height: 320px;
+        max-height: 560px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .vx-vihor-dialog,
+      body.light-theme .vx-vihor-dialog {
+        inset: 56px 0 64px !important;
+        border-radius: 17px !important;
+        overflow-y: auto !important;
+      }
+
+      .vx-vihor-shell,
+      body.light-theme .vx-vihor-shell {
+        width: calc(100vw - 20px);
+        padding: 14px 0;
+        gap: 14px;
+      }
+
+      .vx-vihor-questions-panel {
+        padding: 13px;
+      }
+
+      .vx-vihor-questions {
+        grid-template-columns: 1fr;
+        max-height: min(36vh, 260px);
+        overflow-y: auto;
+      }
+
+      .vx-vihor-chat-panel {
+        height: 56vh;
+        height: 56dvh;
+        min-height: 300px;
+        max-height: 480px;
+      }
+
+      .vx-vihor-faq-form {
+        padding: 10px;
+      }
+    }
+
+    /* vx-vihor-mobile-unified-v7 */
+    @media (max-width: 820px) {
+      .vx-vihor-dialog,
+      body.light-theme .vx-vihor-dialog {
+        inset: 0 !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        border-radius: 0 !important;
+      }
+
+      .vx-vihor-content,
+      body.light-theme .vx-vihor-content {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        overflow: visible !important;
+        border: 1px solid rgba(149,189,225,.22) !important;
+        border-radius: 16px !important;
+        background: rgba(7,12,22,.78) !important;
+        box-sizing: border-box !important;
+      }
+
+      body.light-theme .vx-vihor-content {
+        border-color: #d8e1e9 !important;
+        background: rgba(245,249,253,.94) !important;
+      }
+
+      .vx-vihor-questions-panel,
+      body.light-theme .vx-vihor-questions-panel,
+      .vx-vihor-chat-panel,
+      body.light-theme .vx-vihor-chat-panel {
+        flex: 0 0 auto !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+      }
+
+      .vx-vihor-questions-panel,
+      body.light-theme .vx-vihor-questions-panel {
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .vx-vihor-chat-panel,
+      body.light-theme .vx-vihor-chat-panel {
+        display: flex !important;
+        width: 100% !important;
+        overflow: hidden !important;
+      }
+
+      .vx-vihor-chat-header {
+        display: none !important;
+      }
+
+      .vx-vihor-faq-form,
+      body.light-theme .vx-vihor-faq-form {
+        background: transparent !important;
+      }
+    }
+
+
+    /* vx-vihor-webgl-liquid-glass-v1 */
+    @media (max-width: 899px) {
+      .vx-vihor-dialog.vx-glass-refraction-host {
+        isolation: isolate !important;
+      }
+
+      .vx-vihor-dialog.vx-glass-refraction-host > .vx-glass-refraction-canvas {
+        position: absolute !important;
+        inset: 0 !important;
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        opacity: .58 !important;
+        z-index: 0 !important;
+        pointer-events: none !important;
+      }
+
+      .vx-vihor-dialog.vx-glass-refraction-host > .vx-vihor-shell {
+        position: relative !important;
+        z-index: 1 !important;
+      }
+
+      .vx-vihor-dialog .vx-vihor-content.vx-glass-refraction-surface,
+      .vx-vihor-dialog .vx-vihor-question.vx-glass-refraction-surface,
+      .vx-vihor-dialog .vx-vihor-support-card.vx-glass-refraction-surface,
+      .vx-vihor-dialog .vx-vihor-greeting.vx-glass-refraction-surface,
+      .vx-vihor-dialog .vx-vihor-answer.vx-glass-refraction-surface,
+      .vx-vihor-dialog .vx-vihor-faq-controls.vx-glass-refraction-surface {
+        border-color: rgba(155,210,255,.42) !important;
+        background:
+          linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.025) 48%, rgba(20,110,255,.13)),
+          rgba(3,16,40,.38) !important;
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.22),
+          0 7px 22px rgba(0,12,40,.20) !important;
+      }
+
+      body.light-theme .vx-vihor-dialog .vx-vihor-content.vx-glass-refraction-surface,
+      body.light-theme .vx-vihor-dialog .vx-vihor-question.vx-glass-refraction-surface,
+      body.light-theme .vx-vihor-dialog .vx-vihor-support-card.vx-glass-refraction-surface,
+      body.light-theme .vx-vihor-dialog .vx-vihor-greeting.vx-glass-refraction-surface,
+      body.light-theme .vx-vihor-dialog .vx-vihor-answer.vx-glass-refraction-surface,
+      body.light-theme .vx-vihor-dialog .vx-vihor-faq-controls.vx-glass-refraction-surface {
+        border-color: rgba(80,145,205,.38) !important;
+        background:
+          linear-gradient(135deg, rgba(255,255,255,.82), rgba(255,255,255,.34) 48%, rgba(75,160,255,.10)),
+          rgba(235,244,252,.42) !important;
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.82),
+          0 7px 22px rgba(30,80,140,.12) !important;
+      }
+    }
 `;
   document.head.appendChild(style);
 
@@ -947,7 +1165,7 @@
       </section>
 
       <section class="vx-vihor-content" id="vx-vihor-content" hidden>
-        <p class="vx-vihor-note">Задай вопрос о ВОРТЕКСЕ — Вихрь найдёт подходящую проверенную инструкцию.</p>
+
         <aside class="vx-vihor-questions-panel" aria-label="Быстрые вопросы">
           <h3 class="vx-vihor-questions-title">Быстрые вопросы</h3>
           <div class="vx-vihor-questions" role="group" aria-label="Частые вопросы">
