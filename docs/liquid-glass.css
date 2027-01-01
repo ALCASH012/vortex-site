@@ -530,3 +530,78 @@ body.vx-reduce-motion .hero::before {
     background: #030918 !important;
   }
 }
+/* vx-main-header-reference-fix-v1 */
+@media (max-width: 899px) {
+  html body:not(.light-theme) .topbar > .container.nav,
+  html body.light-theme .topbar > .container.nav {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 0 !important;
+  }
+
+  html body:not(.light-theme) .topbar > .container.nav > .brand,
+  html body.light-theme .topbar > .container.nav > .brand {
+    display: flex !important;
+    flex: 0 1 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+    min-height: 72px !important;
+    margin: 0 !important;
+  }
+
+  html body:not(.light-theme) .topbar > .container.nav > .brand > .vortex-full-logo,
+  html body.light-theme .topbar > .container.nav > .brand > .vortex-full-logo {
+    display: block !important;
+    box-sizing: border-box !important;
+    flex: 0 0 62px !important;
+    width: 62px !important;
+    height: 62px !important;
+    border: 1px solid #263b62 !important;
+    border-radius: 50% !important;
+    background: #030918 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+  html body:not(.light-theme) .topbar > .container.nav > .brand .vx-main-nav-heading,
+  html body.light-theme .topbar > .container.nav > .brand .vx-main-nav-heading {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  html body:not(.light-theme) .topbar > .container.nav > .brand .vx-main-nav-eyebrow,
+  html body.light-theme .topbar > .container.nav > .brand .vx-main-nav-eyebrow {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  html body:not(.light-theme) .topbar > .container.nav > .brand .vx-main-nav-title,
+  html body.light-theme .topbar > .container.nav > .brand .vx-main-nav-title {
+    font-size: 17px !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+  }
+
+  html body:not(.light-theme) .topbar > .container.nav > .nav-caption,
+  html body.light-theme .topbar > .container.nav > .nav-caption {
+    display: none !important;
+  }
+}
+/* vx-main-header-color-v1 */
+@media (max-width: 899px) {
+  html body:not(.light-theme) .topbar > .container.nav > .brand .vx-main-nav-eyebrow {
+    color: #35b6ff !important;
+  }
+}
