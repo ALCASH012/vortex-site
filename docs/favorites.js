@@ -91,6 +91,17 @@
       title: card.querySelector("h3")?.textContent.trim() || "Объявление",
       location: card.querySelector(".location")?.textContent.trim() || "",
       description: card.querySelector(".description")?.textContent.trim() || "",
+      fullDescription: card.dataset.vxDescription || card.querySelector(".description")?.textContent.trim() || "",
+      listingId: card.dataset.vxListingId || "",
+      ownerId: card.dataset.vxOwnerId || "",
+      highlights: (() => {
+        try {
+          const values = JSON.parse(card.dataset.vxHighlights || "[]");
+          return Array.isArray(values) ? values : [];
+        } catch {
+          return [];
+        }
+      })(),
       price: card.querySelector(".price")?.textContent.trim() || "",
       contact: contactLink?.textContent.trim()
         || card.querySelector(".card-bottom .muted")?.textContent.trim()
@@ -169,7 +180,7 @@
     }
 
     #cards > .card,
-    .vx-favorites-grid > .card { position:relative; }
+    .vx-favorites-grid > .card { position:relative; cursor:pointer; }
 
     .vx-favorites-page {
       max-width:1000px; margin:26px auto; padding:24px;
@@ -251,7 +262,7 @@
       .vx-favorites-page { padding:18px 14px; }
       .vx-favorites-heading { align-items:flex-start; flex-direction:column; }
       .vx-favorites-grid {
-        display:grid !important; grid-template-columns:1fr !important;
+        display:grid !important;
         overflow:visible !important;
       }
       .vx-favorites-grid .card { max-width:none; }
@@ -286,7 +297,92 @@
     @media(prefers-reduced-motion:reduce) {
       .vx-favorites-page { animation:none; }
     }
-  `;
+
+    /* VX_FAVORITES_LAYOUT_SYNC_V2: мобильная раскладка как на главной */
+    #vx-favorites-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+    @media (max-width: 760px) {
+      html body #vx-favorites-grid.cards {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: stretch !important;
+        align-content: flex-start !important;
+        gap: 8px !important;
+        width: 100% !important;
+        overflow: visible !important;
+        padding-bottom: 8px !important;
+        scroll-snap-type: none !important;
+      }
+      html body #vx-favorites-grid.cards > .card {
+        align-self: stretch !important;
+        box-sizing: border-box !important;
+        flex: 0 0 calc(50% - 4px) !important;
+        width: calc(50% - 4px) !important;
+        max-width: calc(50% - 4px) !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        border-radius: 12px !important;
+      }
+      #vx-favorites-grid > .card::before {
+        box-sizing: border-box !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        flex: 0 0 auto !important;
+        aspect-ratio: 6 / 5 !important;
+      }
+      #vx-favorites-grid > .card.has-custom-image::before {
+        display: none !important;
+      }
+      #vx-favorites-grid > .card > .card-image {
+        position: relative !important;
+        inset: auto !important;
+        display: block !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        flex: 0 0 auto !important;
+        aspect-ratio: 6 / 5 !important;
+        object-fit: cover !important;
+      }
+      #vx-favorites-grid > .card h3 {
+        margin: 8px 9px 4px !important;
+        font-size: 15px !important;
+        line-height: 1.25 !important;
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical !important;
+        -webkit-line-clamp: 2 !important;
+        overflow: hidden !important;
+      }
+      #vx-favorites-grid > .card .description {
+        margin: 0 9px 6px !important;
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical !important;
+        -webkit-line-clamp: 2 !important;
+        overflow: hidden !important;
+      }
+      #vx-favorites-grid > .card .card-bottom {
+        margin: auto 9px 9px !important;
+        padding: 7px 0 9px !important;
+        gap: 6px !important;
+      }
+      #vx-favorites-grid > .card .vx-card-highlights {
+        display: none !important;
+      }
+      #vx-favorites-grid > .card .price {
+        font-size: 14px !important;
+        line-height: 1.2 !important;
+      }
+    }
+`;
   document.head.appendChild(style);
 
   const page = document.createElement("section");
@@ -326,7 +422,13 @@
         : "";
 
     return `
-      <article class="card${image ? " has-custom-image" : ""}">
+      <article class="card${image ? " has-custom-image" : ""}"
+        data-vx-listing-id="${escapeHTML(item.listingId || "")}"
+        data-vx-owner-id="${escapeHTML(item.ownerId || "")}"
+        data-vx-description="${escapeHTML(item.fullDescription || item.description || "")}"
+        data-vx-highlights="${escapeHTML(JSON.stringify(item.highlights || []))}"
+        tabindex="0"
+        aria-label="Открыть объявление: ${escapeHTML(item.title)}">
         ${image ? `<img class="card-image" src="${escapeHTML(image)}" alt="" loading="lazy" decoding="async">` : ""}
         <button class="vx-favorite-toggle is-active"
           type="button" data-vx-fav-toggle="${escapeHTML(item.id)}"
@@ -353,8 +455,48 @@
       : "Добавляйте объявления в избранное бесплатно.";
   }
 
+
+  // VX_FAVORITES_DATA_SYNC_V1
+  function resolveFavoriteItem(item) {
+    const sourceCard = Array.from(listingCards.children).find(card =>
+      card.matches(".card") && extractCard(card).id === item.id
+    );
+    if (!sourceCard) return item;
+
+    const source = extractCard(sourceCard);
+    const enriched = { ...item };
+    let changed = false;
+
+    if (!enriched.listingId && source.listingId) {
+      enriched.listingId = source.listingId;
+      changed = true;
+    }
+    if (!enriched.ownerId && source.ownerId) {
+      enriched.ownerId = source.ownerId;
+      changed = true;
+    }
+    if (!enriched.fullDescription && source.fullDescription) {
+      enriched.fullDescription = source.fullDescription;
+      changed = true;
+    }
+    if (
+      (!Array.isArray(enriched.highlights) || !enriched.highlights.length) &&
+      Array.isArray(source.highlights) &&
+      source.highlights.length
+    ) {
+      enriched.highlights = source.highlights;
+      changed = true;
+    }
+
+    return changed ? enriched : item;
+  }
+
   function renderFavorites() {
-    favorites = readFavorites();
+    const storedFavorites = readFavorites();
+    favorites = storedFavorites.map(resolveFavoriteItem);
+    if (favorites.some((item, index) => item !== storedFavorites[index])) {
+      saveFavorites(favorites);
+    }
     favoritesGrid.innerHTML = favorites.map(renderFavoriteCard).join("");
     document.getElementById("vx-favorites-empty").hidden = favorites.length > 0;
     updateFavoriteStatus();
@@ -454,7 +596,10 @@
     if (button) saveOrRemoveFavorite(button);
   });
 
-  new MutationObserver(decorateCards).observe(listingCards, { childList: true });
+  new MutationObserver(() => {
+    decorateCards();
+    renderFavorites();
+  }).observe(listingCards, { childList: true });
   decorateCards();
   renderFavorites();
 

@@ -297,7 +297,10 @@
     if (target.closest('a,button,input,select,textarea,[role="button"]')) return null;
 
     const card = target.closest(".card");
-    return card?.parentElement === cards ? card : null;
+    return card && (
+      card.parentElement === cards ||
+      card.parentElement?.id === "vx-favorites-grid"
+    ) ? card : null;
   }
 
   cards.addEventListener("click", event => {
@@ -309,6 +312,21 @@
     if (event.key !== "Enter" && event.key !== " ") return;
     const card = clickableCard(event.target);
     if (!card || event.target !== card) return;
+    event.preventDefault();
+    openDetails(card).catch(console.error);
+  });
+
+  // Избранное создаётся динамически, поэтому используем делегирование от document.
+  document.addEventListener("click", event => {
+    const card = clickableCard(event.target);
+    if (card?.parentElement?.id !== "vx-favorites-grid") return;
+    openDetails(card).catch(console.error);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const card = clickableCard(event.target);
+    if (card?.parentElement?.id !== "vx-favorites-grid" || event.target !== card) return;
     event.preventDefault();
     openDetails(card).catch(console.error);
   });
