@@ -35,7 +35,7 @@
   }
 
   function hasUsualFeatures() {
-    return !["econom", "deluxe", "premium"].includes(selectedPlan());
+    return true;
   }
 
   function getFieldValue(name) {

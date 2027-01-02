@@ -303,7 +303,6 @@
     </div>
     <div class="vx-favorites-status">
       <p id="vx-favorites-status-text"></p>
-      <button id="vx-favorites-choose-plan" type="button">Выбрать тариф</button>
     </div>
     <div id="vx-favorites-grid" class="cards vx-favorites-grid"></div>
     <p id="vx-favorites-empty" class="vx-favorites-empty" hidden>
@@ -312,26 +311,9 @@
   `;
   main.append(page);
 
-  const gate = document.createElement("dialog");
-  gate.id = "vx-favorite-gate";
-  gate.innerHTML = `
-    <h2>Нужна подписка</h2>
-    <p>
-      Добавлять объявления в избранное можно на тарифах
-      «Эконом», «Делюкс» и «Премиум».
-      Бесплатная «Обычная версия» эту функцию не включает.
-    </p>
-    <p>Сейчас оплата в приложении не подключена. Выбор тарифа ниже сохраняется только в этом браузере; деньги не списываются.</p>
-    <div class="vx-gate-actions">
-      <button id="vx-gate-later" type="button">Позже</button>
-      <button id="vx-gate-plans" type="button">К тарифам</button>
-    </div>
-  `;
-  document.body.append(gate);
 
   const favoritesGrid = document.getElementById("vx-favorites-grid");
   const favoritesStatus = document.getElementById("vx-favorites-status-text");
-  const choosePlanButton = document.getElementById("vx-favorites-choose-plan");
 
   function renderFavoriteCard(item) {
     const category = ["jobs", "housing", "pets", "sales"].includes(item.category)
@@ -367,9 +349,8 @@
     const plan = getSelectedPlan();
     const planName = PLAN_NAMES[plan];
     favoritesStatus.textContent = planName
-      ? `Тариф «${planName}» выбран на этом устройстве. Избранное доступно на всех тарифах.`
-      : "Избранное доступно на всех тарифах, включая «Обычную» версию.";
-    choosePlanButton.hidden = true;
+      ? `Избранное доступно бесплатно.`
+      : "Добавляйте объявления в избранное бесплатно.";
   }
 
   function renderFavorites() {
@@ -416,13 +397,13 @@
           ? "Удалить из избранного"
           : unlocked
             ? "Добавить в избранное"
-            : "Для добавления нужна платная подписка"
+            : "Добавить в избранное"
       );
       button.title = selected
         ? "Удалить из избранного"
         : unlocked
           ? "Добавить в избранное"
-          : "Нужен тариф Эконом, Делюкс или Премиум";
+          : "Добавить в избранное бесплатно";
     });
   }
 
@@ -453,12 +434,6 @@
     if (existingIndex >= 0) {
       current.splice(existingIndex, 1);
       if (saveFavorites(current)) renderFavorites();
-      return;
-    }
-
-    if (!hasFavoritesAccess()) {
-      if (typeof gate.showModal === "function") gate.showModal();
-      else alert("Для избранного нужен тариф Эконом, Делюкс или Премиум.");
       return;
     }
 
@@ -623,28 +598,6 @@
 
   mobileTab?.addEventListener("click", toggleFavorites);
 
-  choosePlanButton.addEventListener("click", () => {
-    if (subscriptionPage) {
-      showOnly(subscriptionPage);
-      setMobileActive("subscriptions");
-    } else if (subscriptionsTop) {
-      subscriptionsTop.click();
-    } else {
-      alert("Страница тарифов пока не найдена.");
-    }
-  });
-
-  document.getElementById("vx-gate-later").addEventListener("click", () => gate.close());
-  document.getElementById("vx-gate-plans").addEventListener("click", () => {
-    gate.close();
-    if (subscriptionPage) {
-      showOnly(subscriptionPage);
-      setMobileActive("subscriptions");
-    } else if (subscriptionsTop) {
-      subscriptionsTop.click();
-    }
-  });
-
   profileTop?.addEventListener("click", () => { page.hidden = true; });
   subscriptionsTop?.addEventListener("click", () => { page.hidden = true; });
 
@@ -665,49 +618,11 @@
   mobileNav?.querySelector('[data-vortex-action="subscriptions"]')
     ?.addEventListener("click", () => { page.hidden = true; });
 
-  function refreshPaidPlanButtons() {
-    if (!subscriptionPage) return;
-
-    subscriptionPage.querySelectorAll(".vx-plan-card").forEach(card => {
-      const id = card.dataset.plan;
-      if (!PAID_PLANS.has(id)) return;
-
-      const button = card.querySelector("[data-select-plan]");
-      if (!button) return;
-
-      button.disabled = false;
-      button.textContent = getSelectedPlan() === id
-        ? "Тариф выбран"
-        : "Выбрать тариф";
-      button.title = "Выбор тарифа хранится только в этом браузере; оплата не подключена.";
-    });
-
-    const note = subscriptionPage.querySelector(".vx-plans-note");
-    if (note) {
-      note.textContent =
-        "Выбор платного тарифа сохраняется только в этом браузере. " +
-        "Оплата не подключена. Для подписок нужен платёжный сервис и серверная проверка.";
-    }
-
-    updateFavoriteStatus();
-    updateFavoriteButtons();
-  }
-
-  if (subscriptionPage) {
-    subscriptionPage.addEventListener("click", event => {
-      if (event.target.closest("[data-select-plan]")) {
-        setTimeout(refreshPaidPlanButtons, 0);
-      }
-    });
-  }
-
   window.addEventListener("storage", event => {
     if (event.key === FAVORITES_KEY || event.key === PLAN_KEY) {
       favorites = readFavorites();
       renderFavorites();
-      refreshPaidPlanButtons();
     }
   });
 
-  refreshPaidPlanButtons();
 })();

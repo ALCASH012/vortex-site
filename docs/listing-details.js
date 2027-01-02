@@ -235,7 +235,7 @@
       : "⚡ Поднять объявление";
     hint.textContent = bumpButton.disabled
       ? `Продвижение активно до ${formatDate(item.bumpExpiresAt)}.`
-      : "Лимит и срок поднятия проверяются сервером по вашему тарифу.";
+      : "Проверка поднятия объявления выполняется сервером по общим правилам.";
 
     bumpButton.onclick = async () => {
       if (!db) return;

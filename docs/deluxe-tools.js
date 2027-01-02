@@ -31,7 +31,7 @@
     }
   };
 
-  const isDeluxe = () => selectedPlan() === "deluxe";
+  const isDeluxe = () => true;
 
   const currentMonth = () => {
     const date = new Date();

@@ -1053,6 +1053,21 @@ body.light-theme #listingDialog form {
   </style>
 
   <script defer src="./chat-mobile-call-position.js?v=3"></script>
+
+  <!-- VX_FREE_TARIFF_UI_V1 -->
+  <style id="vx-free-tariff-ui-v1">
+    #vx-subscriptions-top,
+    #vx-subscriptions-page,
+    [data-vx-chat-nav="subscriptions"],
+    [data-vortex-action="subscriptions"],
+    #vx-favorites-choose-plan,
+    #vx-favorite-gate,
+    #vx-gate-plans,
+    #vx-premium-plans,
+    #vx-deluxe-plans {
+      display: none !important;
+    }
+  </style>
 </head>
 <style>
 #filterRooms option,
@@ -2656,9 +2671,8 @@ if (roomsFilterPicker) {
     document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
     document.getElementById("cancelDialog").addEventListener("click", () => dialog.close());
 
-    function calculateListingExpiry(createdAt, planId) {
-      const monthsByPlan = { usual: 1, econom: 2, deluxe: 5, premium: 12 };
-      const months = monthsByPlan[planId] || 1;
+    function calculateListingExpiry(createdAt) {
+      const months = 12;
       const date = new Date(createdAt);
       const originalDay = date.getDate();
 
@@ -2692,13 +2706,6 @@ if (roomsFilterPicker) {
       const get = name => String(data.get(name) || "").trim();
 
       const createdAt = Date.now();
-      const planAtCreation = (() => {
-        try {
-          return localStorage.getItem("vortex-subscription-demo-v1") || "usual";
-        } catch {
-          return "usual";
-        }
-      })();
 
       const listing = {
         category: get("category"),
@@ -2709,9 +2716,8 @@ if (roomsFilterPicker) {
         contact: get("contact"),
                 highlights: data.getAll("highlights"),
         image: get("image"),
-        planAtCreation,
         createdAt,
-        expiresAt: calculateListingExpiry(createdAt, planAtCreation)
+        expiresAt: calculateListingExpiry(createdAt)
       };
 
       const updatedListings = [listing, ...listings];
@@ -2795,8 +2801,6 @@ if (roomsFilterPicker) {
   <script src="./profile-edit.js?v=2" defer></script>
   <script src="./profile-layout.js?v=8" defer></script>
   <script src="./aurora.js?v=4" defer></script>
-  <script src="./subscriptions.js?v=100" defer></script>
-  <script src="./pricing.js?v=99" defer></script>
   <script src="./sections.js?v=3" defer></script>
   <script src="./listing-image.js?v=3" defer></script>
   <script src="./profile-avatar.js?v=2" defer></script>

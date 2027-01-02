@@ -19,12 +19,6 @@
     return;
   }
 
-  const plans = {
-    usual: ["Обычный", 3],
-    econom: ["Эконом", 5],
-    deluxe: ["Делюкс", 7],
-    premium: ["Премиум", 15]
-  };
   let requestId = 0;
 
   async function refresh() {
@@ -41,12 +35,6 @@
         return;
       }
 
-      let planId = "usual";
-      try {
-        planId = localStorage.getItem("vortex-subscription-demo-v1") || "usual";
-      } catch {}
-
-      const [planName, limit] = plans[planId] || plans.usual;
       const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
       const { count, error: queryError } = await db
         .from("listings")
@@ -58,9 +46,7 @@
       if (currentRequest !== requestId) return;
 
       const used = Number(count) || 0;
-      panel.textContent =
-        `Тариф «${planName}»: за последние 7 дней — ${used} из ${limit} объявлений (справочный счётчик). ` +
-        `Осталось по счётчику: ${Math.max(0, limit - used)}. Выбор тарифа хранится только в этом браузере; сервер не ограничивает количество публикаций.`;
+      panel.textContent = `За последние 7 дней опубликовано объявлений: ${used}.`;
     } catch (error) {
       console.warn("ВОРТЕКС: не удалось загрузить счётчик объявлений.", error);
       if (currentRequest === requestId) {

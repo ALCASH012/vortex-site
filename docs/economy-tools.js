@@ -20,13 +20,7 @@
     }
   };
 
-  const isEconomy = () => {
-    try {
-      return localStorage.getItem(PLAN_KEY) === "econom";
-    } catch {
-      return false;
-    }
-  };
+  const isEconomy = () => true;
 
   const currentMonth = () => {
     const date = new Date();
